@@ -278,6 +278,17 @@ html[data-theme="dark"] .note-h { color: #e7d3a8; }
 .ghost-btn { white-space: nowrap; }
 .sheet-head .ghost-btn { margin-right: 6px; }
 
+a.cite-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--gold) 75%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+a.cite-link:hover, a.cite-link:focus-visible { color: var(--navy-2); text-decoration-color: var(--gold); }
+html[data-theme="dark"] a.cite-link:hover, html[data-theme="dark"] a.cite-link:focus-visible { color: #f0dcb4; }
+a.cite-link mark { cursor: pointer; }
 </style>
 </head>
 <body>
@@ -333,6 +344,687 @@ html[data-theme="dark"] .note-h { color: #e7d3a8; }
   const searchInput = $("#globalSearch");
   const searchPanel = $("#searchPanel");
 
+  /* ---------- citation hyperlinks (verified sources only) ---------- */
+  var CITE_BOOKS = {
+    "genesis": 1, "gen": 1,
+    "exodus": 2, "exod": 2, "ex": 2,
+    "leviticus": 3, "lev": 3,
+    "numbers": 4, "num": 4,
+    "deuteronomy": 5, "deut": 5,
+    "joshua": 6, "josue": 6, "josh": 6, "jos": 6,
+    "judges": 7, "judg": 7, "judic": 7,
+    "ruth": 8,
+    "1 samuel": 9, "1 sam": 9, "1 kings": 11, "1 kgs": 11, "1 kg": 11,
+    "2 samuel": 10, "2 sam": 10, "2 kings": 12, "2 kgs": 12, "2 kg": 12,
+    "3 kings": 11, "3 kgs": 11, "4 kings": 12, "4 kgs": 12,
+    "1 reg": 9, "2 reg": 10, "3 reg": 11, "4 reg": 12,
+    "1 chronicles": 13, "1 chr": 13, "1 paralipomenon": 13, "1 paral": 13,
+    "2 chronicles": 14, "2 chr": 14, "2 paralipomenon": 14, "2 paral": 14,
+    "ezra": 15, "1 esdras": 15,
+    "nehemiah": 16, "neh": 16,
+    "tobit": 17, "tob": 17, "tobias": 17, "tobiam": 17,
+    "judith": 18, "jdt": 18,
+    "esther": 19, "esth": 19,
+    "job": 20,
+    "psalm": 21, "psalms": 21, "ps": 21, "pss": 21,
+    "proverbs": 22, "prov": 22,
+    "ecclesiastes": 23, "eccl": 23,
+    "wisdom": 25, "wis": 25,
+    "sirach": 26, "sir": 26, "ecclesiasticus": 26, "ecclus": 26,
+    "isaiah": 27, "isa": 27, "isaias": 27,
+    "jeremiah": 28, "jer": 28, "jeremias": 28,
+    "lamentations": 29, "lam": 29,
+    "baruch": 30, "bar": 30,
+    "ezekiel": 31, "ezek": 31, "ezech": 31, "ez": 31,
+    "daniel": 32, "dan": 32,
+    "hosea": 33, "hos": 33, "osee": 33,
+    "joel": 34,
+    "amos": 35,
+    "obadiah": 36,
+    "jonah": 37,
+    "micah": 38,
+    "nahum": 39,
+    "habakkuk": 40,
+    "zephaniah": 41,
+    "haggai": 42, "hag": 42,
+    "zechariah": 43, "zech": 43, "zach": 43,
+    "malachi": 44, "mal": 44,
+    "1 maccabees": 45, "1 macc": 45, "2 maccabees": 46, "2 macc": 46,
+    "matthew": 47, "matt": 47, "mt": 47,
+    "mark": 48, "mk": 48,
+    "luke": 49, "lk": 49, "luc": 49,
+    "john": 50, "jn": 50, "ioan": 50, "ioann": 50,
+    "acts": 51, "act": 51, "acta": 51,
+    "romans": 52, "rom": 52,
+    "1 corinthians": 53, "1 cor": 53, "2 corinthians": 54, "2 cor": 54,
+    "galatians": 55, "gal": 55,
+    "ephesians": 56, "eph": 56,
+    "philippians": 57, "phil": 57,
+    "colossians": 58, "col": 58,
+    "1 thessalonians": 59, "1 thess": 59, "2 thessalonians": 60, "2 thess": 60,
+    "1 timothy": 61, "1 tim": 61, "2 timothy": 62, "2 tim": 62,
+    "titus": 63, "tit": 63,
+    "philemon": 64,
+    "hebrews": 65, "heb": 65,
+    "james": 66, "jas": 66,
+    "1 peter": 67, "1 pet": 67, "2 peter": 68, "2 pet": 68,
+    "1 john": 69, "2 john": 70, "3 john": 71,
+    "jude": 72,
+    "revelation": 73, "rev": 73, "apocalypse": 73, "apoc": 73
+  };
+  // Last chapter present on drbo.org for each book (checked live).
+  var CITE_MAXCH = {1:50,2:40,3:27,4:36,5:34,6:24,7:21,8:4,9:31,10:24,11:22,12:25,13:29,14:36,15:10,16:13,17:14,18:16,19:16,20:42,21:150,22:31,23:12,24:8,25:19,26:51,27:66,28:52,29:5,30:6,31:48,32:14,33:14,34:3,35:9,36:1,37:4,38:7,39:3,40:3,41:3,42:2,43:14,44:4,45:16,46:15,47:28,48:16,49:24,50:21,51:28,52:16,53:16,54:13,55:6,56:6,57:4,58:4,59:5,60:3,61:6,62:4,63:3,64:1,65:13,66:5,67:5,68:3,69:5,70:1,71:1,72:1,73:22};
+  var CITE_BOOK_ALT = Object.keys(CITE_BOOKS).sort(function (a, b) { return b.length - a.length; }).map(function (k) { return k.replace(/ /g, "\\s+"); }).join("|");
+
+  function citePad(n, w) { var s = String(n); while (s.length < w) s = "0" + s; return s; }
+  function citeDrbo(book, ch) {
+    if (!book || !ch || ch < 1 || ch > (CITE_MAXCH[book] || 0)) return null;
+    return "https://www.drbo.org/chapter/" + citePad(book, 2) + citePad(ch, 3) + ".htm";
+  }
+  // Hebrew (NABRE) psalm number -> Vulgate/Douay-Rheims psalm number
+  function citeHebToVulg(n, verse) {
+    if (n < 1 || n > 150) return null;
+    if (n <= 8) return n;
+    if (n <= 10) return 9;
+    if (n <= 113) return n - 1;
+    if (n <= 115) return 113;
+    if (n === 116) return verse && verse >= 10 ? 115 : 114;
+    if (n <= 146) return n - 1;
+    if (n === 147) return verse && verse >= 12 ? 147 : 146;
+    return n;
+  }
+  var CITE_ROMAN = { i: 1, ii: 2, iii: 3, iv: 4, v: 5, vi: 6, vii: 7, viii: 8, ix: 9, x: 10, xi: 11, xii: 12, xiii: 13, xiv: 14, xv: 15, xvi: 16, xvii: 17, xviii: 18, xix: 19, xx: 20, xxi: 21, xxii: 22, xxiii: 23, xxiv: 24, xxv: 25, xxvi: 26, xxvii: 27, xxviii: 28, xxix: 29, xxx: 30, xxxi: 31, xxxii: 32, xxxiii: 33, xxxiv: 34, xxxv: 35 };
+  function citeNum(s) {
+    if (!s) return null;
+    if (/^\d+$/.test(s)) return Number(s);
+    var r = CITE_ROMAN[s.toLowerCase()];
+    return r || null;
+  }
+  var CITE_ST_PART = { "i": 1, "i-ii": 2, "ii-ii": 3, "iii": 4, "suppl": 5, "supplement": 5 };
+  var CITE_ST_MAXQ = { 1: 119, 2: 114, 3: 189, 4: 90, 5: 99 };
+  function citeST(part, q, a) {
+    var p = CITE_ST_PART[String(part).toLowerCase().replace(/\s+/g, "")];
+    if (!p || !q || q < 1 || q > CITE_ST_MAXQ[p]) return null;
+    var url = "https://www.newadvent.org/summa/" + p + citePad(q, 3) + ".htm";
+    if (a && a >= 1 && a <= 20) url += "#article" + a;
+    return url;
+  }
+
+  // Each rule: regex on plain text, resolver(match, plain, start) -> {url, cat, len} or null.
+  // len optionally shortens the linked span.
+  function citeRules() {
+    var B = CITE_BOOK_ALT;
+    var rules = [];
+    // Scripture: Book chapter[:verse...]
+    rules.push({
+      cat: "scripture",
+      re: new RegExp("(^|[^A-Za-z0-9])(4\\s+Ezra|1\\s+Enoch|" + B + ")\\.?[\\s\\u00a0]+(\\d{1,3})(?![\\d])(?:\\s*[:,]\\s*(\\d{1,3})(?:\\s*[/\u2013-]\\s*\\d{1,3})?)?", "gi"),
+      fn: function (m, text, at) {
+        var name = m[2].toLowerCase().replace(/\s+/g, " ").replace(/\.$/, "");
+        var start = at + m[1].length;
+        var len = m[0].length - m[1].length;
+        if (name === "4 ezra" || name === "1 enoch") return null;
+        if (/\bQuaest\w*\.?\s+in\s+$/i.test(text.slice(Math.max(0, start - 16), start))) return null;
+        var book = CITE_BOOKS[name];
+        if (!book) return null;
+        var ch = Number(m[3]);
+        var verse = m[4] ? Number(m[4]) : null;
+        // "4 Ezra / 2 Esdras" is the apocryphal book, not Nehemiah
+        if (book === 21) {
+          var tail = text.slice(start + len, start + len + 22);
+          var head = text.slice(Math.max(0, start - 30), start);
+          var vulg = false;
+          if (/^\s*(?:Vg\b|Vulg\.(?!\s*\d)|Vulgate\b)/.test(tail)) vulg = true; // "Ps 79:2 Vg"; not "Ps 91:11 (Vulg. 90:11)"
+          else if (/^\s*\[\s*\d/.test(tail)) vulg = true; // "Ps 71:18 [72:18]"
+          else if (/^\s*\/\s*\d/.test(tail)) return null; // "Ps. 33/43" ambiguous
+          else if (/\b(?:on|in)\s*$/i.test(head) && /\b(?:hom|serm|tract|enarr|exposit)[a-z.]*\s*(?:on|in)\s*$/i.test(head)) vulg = true;
+          else if (/\b(?:Basil|Hilary|Ambrose|Augustine|Cassiodorus|Chrysostom)\b[^;\n]{0,25}\b(?:on|in)\s*$/i.test(head)) vulg = true;
+          else if (ch === 90 && /qui habitat/i.test(text.slice(start, start + len + 40))) vulg = true;
+          else if (ch === 71 && verse === 18) vulg = true;
+          else if (ch === 135 && (verse === 4 || verse == null)) vulg = true;
+          else if (ch === 79 && verse === 2) vulg = true;
+          var target = vulg ? ch : citeHebToVulg(ch, verse);
+          var url = citeDrbo(21, target);
+          return url ? { url: url, start: start, len: len, scrBook: 21, scrVulg: vulg } : null;
+        }
+        var url2 = citeDrbo(book, ch);
+        return url2 ? { url: url2, start: start, len: len, scrBook: book, scrVulg: false } : null;
+      }
+    });
+    // Summa Theologiae: "ST I, q. 50, a. 1", "ST I q. 108 a. 5", "ST I.51.2", "ST Suppl., q. 76"
+    rules.push({
+      cat: "aquinas",
+      re: /\bST\s+(Suppl(?:ement)?\.?|II-II|I-II|III|II|I)\s*(?:,\s*|\.\s*|\s+)(?:qq?\.\s*|q\s+)?(\d{1,3})(?:\.(\d{1,2}))?/gi,
+      fn: function (m, text, at) {
+        var part = m[1].replace(/\.$/, "");
+        if (/^ii$/i.test(part)) return null; // "ST II" would be ambiguous; not used
+        var a = m[3] ? Number(m[3]) : null;
+        if (a == null) {
+          var tail = text.slice(at + m[0].length, at + m[0].length + 14);
+          var am = tail.match(/^\s*,?\s*(?:aa?\.\s*|a\s+)(\d{1,2})/);
+          if (am) a = Number(am[1]);
+        }
+        var url = citeST(part, Number(m[2]), a);
+        var len = m[0].length;
+        if (a != null && !m[3]) {
+          var tail2 = text.slice(at + len, at + len + 22);
+          var am2 = tail2.match(/^\s*,?\s*(?:aa?\.\s*|a\s+)\d{1,2}(?:\s*[\u2013-]\s*\d{1,2})?/);
+          if (am2) len += am2[0].length;
+        }
+        return url ? { url: url, start: at, len: len, stPart: part } : null;
+      }
+    });
+    // "Summa Theologiae I, qq. 50-64" / "Summa Theologiae, Prima Pars, q. 108"
+    rules.push({
+      cat: "aquinas",
+      re: /\bSumma Theologiae,?\s+(Prima Pars|I-II|II-II|III|I),?\s+(?:qq?\.\s*)(\d{1,3})/gi,
+      fn: function (m, text, at) {
+        var part = /prima/i.test(m[1]) ? "I" : m[1];
+        var url = citeST(part, Number(m[2]), null);
+        return url ? { url: url, start: at, len: m[0].length, stPart: part } : null;
+      }
+    });
+    // Summa contra Gentiles
+    rules.push({
+      cat: "aquinas",
+      re: /\bSCG\s+(IV|III|II|I)\s*,?\s*(?:cc?\.\s*)(\d{1,3})/g,
+      fn: function (m, text, at) {
+        var b = citeNum(m[1]);
+        var c = Number(m[2]);
+        var page = null;
+        if (b === 1 && c >= 1 && c <= 102) page = "ContraGentiles1.htm";
+        if (b === 2 && c >= 1 && c <= 101) page = "ContraGentiles2.htm";
+        if (b === 3 && c >= 1 && c <= 83) page = "ContraGentiles3a.htm";
+        if (b === 3 && c >= 84 && c <= 163) page = "ContraGentiles3b.htm";
+        if (b === 4 && c >= 1 && c <= 97) page = "ContraGentiles4.htm";
+        if (!page) return null;
+        return { url: "https://isidore.co/aquinas/english/" + page + "#" + c, start: at, len: m[0].length };
+      }
+    });
+    // De potentia
+    rules.push({
+      cat: "aquinas",
+      re: /\bDe Pot(?:entia|\.)\s*,?\s*q\.\s*(\d{1,2})(?:\s*,\s*(?:aa?\.\s*)(\d{1,2}))?/g,
+      fn: function (m, text, at) {
+        var q = Number(m[1]);
+        if (q < 1 || q > 10) return null;
+        var url = "https://isidore.co/aquinas/english/QDdePotentia.htm";
+        if (m[2]) url += "#" + q + ":" + Number(m[2]);
+        return { url: url, start: at, len: m[0].length };
+      }
+    });
+    // De veritate
+    rules.push({
+      cat: "aquinas",
+      re: /\bDe Veritate\s*,?\s*q\.\s*(\d{1,2})(?:\s*,\s*(?:aa?\.\s*)(\d{1,2}))?/g,
+      fn: function (m, text, at) {
+        var q = Number(m[1]);
+        if (q < 1 || q > 29) return null;
+        var url = "https://isidore.co/aquinas/english/QDdeVer" + q + ".htm";
+        if (m[2]) url += "#" + Number(m[2]);
+        return { url: url, start: at, len: m[0].length };
+      }
+    });
+    // De spiritualibus creaturis
+    rules.push({
+      cat: "aquinas",
+      re: /\bDe Spir\. Creat\.\s*,?\s*(?:a\.\s*)?(\d{1,2})?/g,
+      fn: function (m, text, at) {
+        var url = "https://isidore.co/aquinas/english/QDdeSpirCreat.htm";
+        if (m[1] && Number(m[1]) >= 2 && Number(m[1]) <= 11) url += "#" + Number(m[1]);
+        return { url: url, start: at, len: m[0].length };
+      }
+    });
+    // Pseudo-Dionysius, Celestial Hierarchy
+    rules.push({
+      cat: "fathers",
+      re: /\bCH\s+(X|IX|VIII|VII|VI|V|IV|III|II|I|XV|XIV|XIII|XII|XI|\d{1,2})(?![\dA-Za-z])/g,
+      fn: function (m, text, at) {
+        var c = citeNum(m[1]);
+        if (!c || c < 1 || c > 15) return null;
+        return { url: "https://www.tertullian.org/fathers/areopagite_13_heavenly_hierarchy.htm#c" + c, start: at, len: m[0].length };
+      }
+    });
+    rules.push({
+      cat: "fathers",
+      re: /\b(?:Celestial|Heavenly) Hierarchy\s*,?\s*(?:(?:c|ch|chs)\.\s*)?(X|IX|VIII|VII|VI|V|IV|III|II|I|\d{1,2})?(?![\dA-Za-z])/g,
+      fn: function (m, text, at) {
+        var url = "https://www.tertullian.org/fathers/areopagite_13_heavenly_hierarchy.htm";
+        var c = m[1] ? citeNum(m[1]) : null;
+        if (c && c >= 1 && c <= 15) url += "#c" + c;
+        return { url: url, start: at, len: m[0].length };
+      }
+    });
+    // Augustine, City of God
+    rules.push({
+      cat: "fathers",
+      re: /\b(?:De Civ\.?\s*Dei|City of God)\s*,?\s*(XXII|XXI|XX|XIX|XVIII|XVII|XVI|XV|XIV|XIII|XII|XI|X|IX|VIII|VII|VI|V|IV|III|II|I|\d{1,2})?(?![\dA-Za-z])/g,
+      fn: function (m, text, at) {
+        var url = "https://www.newadvent.org/fathers/1201.htm";
+        var b = m[1] ? citeNum(m[1]) : null;
+        if (b && b >= 1 && b <= 22) url = "https://www.newadvent.org/fathers/1201" + citePad(b, 2) + ".htm";
+        return { url: url, start: at, len: m[0].length };
+      }
+    });
+    // Augustine, Enchiridion (not the Enchiridion Indulgentiarum)
+    rules.push({
+      cat: "fathers",
+      re: /\bEnchir(?:idion|\.)\b(?!\s+Indulgentiarum)/g,
+      fn: function (m, text, at) {
+        return { url: "https://www.newadvent.org/fathers/1302.htm", start: at, len: m[0].length };
+      }
+    });
+    // Augustine, De Trinitate (only when attributed to Augustine nearby)
+    rules.push({
+      cat: "fathers",
+      re: /\bDe Trin(?:itate|\.)\s*,?\s*(XV|XIV|XIII|XII|XI|X|IX|VIII|VII|VI|V|IV|III|II|I|\d{1,2})?(?![\dA-Za-z])/g,
+      fn: function (m, text, at) {
+        var head = text.slice(Math.max(0, at - 45), at);
+        if (!/Augustine/i.test(head)) return null;
+        if (/\b(?:Hilary|Petavius|Novatian)\b/i.test(head.slice(head.lastIndexOf("Augustine")))) return null;
+        var url = "https://www.newadvent.org/fathers/1301.htm";
+        var b = m[1] ? citeNum(m[1]) : null;
+        if (b && b >= 1 && b <= 15) url = "https://www.newadvent.org/fathers/1301" + citePad(b, 2) + ".htm";
+        return { url: url, start: at, len: m[0].length };
+      }
+    });
+    // John of Damascus, De Fide Orthodoxa
+    rules.push({
+      cat: "fathers",
+      re: /\bDe Fide Orth(?:odoxa|\.)\s*,?\s*(IV|III|II|I|\d)?(?![\dA-Za-z])/g,
+      fn: function (m, text, at) {
+        var url = "https://www.newadvent.org/fathers/3304.htm";
+        var b = m[1] ? citeNum(m[1]) : null;
+        if (b && b >= 1 && b <= 4) url = "https://www.newadvent.org/fathers/3304" + b + ".htm";
+        return { url: url, start: at, len: m[0].length };
+      }
+    });
+    // Gregory the Great, Moralia in Job
+    rules.push({
+      cat: "fathers",
+      re: /\bMoralia(?:\s+in\s+Job)?\b\s*,?\s*(?:(?:Bk|Book|Lib)\.?\s*)?(XXXV|XXXIV|XXXIII|XXXII|XXXI|XXX|XXIX|XXVIII|XXVII|XXVI|XXV|XXIV|XXIII|XXII|XXI|XX|XIX|XVIII|XVII|XVI|XV|XIV|XIII|XII|XI|X|IX|VIII|VII|VI|V|IV|III|II|I|\d{1,2})?(?![\dA-Za-z])/g,
+      fn: function (m, text, at) {
+        var url = "https://www.lectionarycentral.com/gregorymoraliaindex.html";
+        var b = m[1] ? citeNum(m[1]) : null;
+        if (m[1] && (!b || b < 1 || b > 35)) return null;
+        if (b) url = "https://www.lectionarycentral.com/GregoryMoralia/Book" + citePad(b, 2) + ".html";
+        return { url: url, start: at, len: m[0].length };
+      }
+    });
+    // Councils
+    rules.push({
+      cat: "councils",
+      re: /\b(?:Fourth Lateran Council|Lateran IV|Lateran Council IV)\b/g,
+      fn: function (m, text, at) { return { url: "https://www.papalencyclicals.net/councils/ecum12-2.htm", start: at, len: m[0].length }; }
+    });
+    rules.push({
+      cat: "councils",
+      re: /\b(?:Second Council of Nic(?:a)?ea|Nic(?:a)?ea II)\b/g,
+      fn: function (m, text, at) { return { url: "https://www.newadvent.org/fathers/3819.htm", start: at, len: m[0].length }; }
+    });
+    rules.push({
+      cat: "councils",
+      re: /\b(?:Council of Trent|Trent)\b(?!\s*(?:'|’))/g,
+      fn: function (m, text, at) {
+        var tail = text.slice(at + m[0].length, at + m[0].length + 16);
+        var url = "https://www.papalencyclicals.net/councils/trent.htm";
+        if (/^[\s,]*(?:Sess\.|Session)\s*XXV\b/.test(tail)) url = "https://www.papalencyclicals.net/councils/trent/twenty-fifth-session.htm";
+        return { url: url, start: at, len: m[0].length, trent: true };
+      }
+    });
+    rules.push({
+      cat: "councils",
+      re: /\b(?:First Vatican Council|Vatican I)\b(?!I)/g,
+      fn: function (m, text, at) { return { url: "https://www.papalencyclicals.net/councils/ecum20.htm", start: at, len: m[0].length }; }
+    });
+    // Catechism of the Catholic Church
+    rules.push({
+      cat: "councils",
+      re: /\bCCC\s*(?:§|nn?\.\s*|nos\.\s*)?\s*(\d{1,4})/g,
+      fn: function (m, text, at) {
+        var n = Number(m[1]);
+        if (n < 325 || n > 354) return null; // only the verified angels section page
+        return { url: "https://www.scborromeo.org/ccc/p1s2c1p5.htm#" + n, start: at, len: m[0].length };
+      }
+    });
+    var DS_ANCHORS = {125:"a2y",150:"a3n",403:"bey",411:"bfa",451:"bgd",455:"bgh",457:"bgj",458:"bgk",464:"bgq",600:"bjz",601:"bj0",800:"bpa",895:"brg",902:"brn",1330:"b1p",1333:"b1s",1335:"b1u",1440:"b3m",1511:"b5l",1821:"chg",1825:"chk",1901:"cig",1903:"cii",1921:"ci0",1923:"ci2",1926:"ci5",1955:"cj2",1980:"ckv",2001:"clh",2007:"cln",3002:"ddu",3025:"del"};
+    // Bare Supplement citations: "Suppl. q. 72, a. 2"
+    rules.push({
+      cat: "aquinas",
+      re: /(^|[^A-Za-z])Suppl\.\s*q\.\s*(\d{1,3})/g,
+      fn: function (m, text, at) {
+        var start = at + m[1].length;
+        var len = m[0].length - m[1].length;
+        var a = null;
+        var tail = text.slice(start + len, start + len + 16);
+        var am = tail.match(/^\s*,?\s*(?:aa?\.\s*|a\s+)(\d{1,2})/);
+        if (am) {
+          a = Number(am[1]);
+          var am2 = tail.match(/^\s*,?\s*(?:aa?\.\s*|a\s+)\d{1,2}(?:\s*[\u2013-]\s*\d{1,2})?/);
+          if (am2) len += am2[0].length;
+        }
+        var url = citeST("Suppl", Number(m[2]), a);
+        return url ? { url: url, start: start, len: len, stPart: "Suppl" } : null;
+      }
+    });
+    // Aquinas, De malo (Corpus Thomisticum, Latin)
+    rules.push({
+      cat: "aquinas",
+      re: /\bDe [Mm]alo\s*,?\s*q\.\s*(\d{1,2})/g,
+      fn: function (m, text, at) {
+        var q = Number(m[1]);
+        var url = null;
+        if (q === 1) url = "https://www.corpusthomisticum.org/qdm01.html";
+        if (q === 16) url = "https://www.corpusthomisticum.org/qdm16.html";
+        if (!url) return null;
+        var len = m[0].length;
+        var tail = text.slice(at + len, at + len + 18);
+        var am = tail.match(/^\s*,\s*(?:aa?\.\s*)\d{1,2}(?:\s*[\u2013-]\s*\d{1,2})?/);
+        if (am) len += am[0].length;
+        return { url: url, start: at, len: len };
+      }
+    });
+    // Gregory the Great, Dialogues (1911 English), book-level. Not Justin's Dialogue.
+    rules.push({
+      cat: "fathers",
+      re: /\b(?:Dialogues|Dial\.)\s+(IV|III|II|I)\b/g,
+      fn: function (m, text, at) {
+        var head = text.slice(Math.max(0, at - 40), at);
+        if (!/Gregory/i.test(head)) return null;
+        var b = citeNum(m[1]);
+        if (!b || b < 1 || b > 4) return null;
+        return { url: "https://www.tertullian.org/fathers/gregory_0" + b + "_dialogues_book" + b + ".htm", start: at, len: m[0].length };
+      }
+    });
+    // Gregory the Great, Homily 34 on the Gospels
+    rules.push({
+      cat: "fathers",
+      re: /\b(?:Homiliae in Evangelia|Homilies on the Gospels|Homily|Hom\.)\s*,?\s*(?:in\s+Ev(?:ang)?\.\s*)?34\b(?:\s+in\s+Evang\.)?/g,
+      fn: function (m, text, at) {
+        return { url: "https://sermonindex.net/fathers/gregory-the-great-40-homilies-on-the-gospels/#s2-119", start: at, len: m[0].length };
+      }
+    });
+    // Augustine, De Genesi ad litteram (Migne, Latin)
+    rules.push({
+      cat: "fathers",
+      re: /\b(?:De\s+)?Gen(?:esi|\.)\s+ad\s+litt(?:eram|\.)\s*,?\s*(XII|XI|X|IX|VIII|VII|VI|V|IV|III|II|I|\d{1,2})?\b/g,
+      fn: function (m, text, at) {
+        var b = m[1] ? citeNum(m[1]) : null;
+        var url = "https://la.wikisource.org/wiki/De_Genesi_ad_litteram_(ed._Migne)";
+        if (b && b >= 1 && b <= 12) url += "/" + b;
+        else if (m[1]) return null;
+        return { url: url, start: at, len: m[0].length };
+      }
+    });
+    // Denzinger DS numbers, Latin new numbering
+    rules.push({
+      cat: "councils",
+      re: /\bDS\s+(\d{1,4})(?:\s*[\u2013-]\s*(\d{1,4}))?/g,
+      fn: function (m, text, at) {
+        var a = DS_ANCHORS[m[1]];
+        if (!a) return null;
+        if (m[2] && !DS_ANCHORS[m[2]]) return null;
+        return { url: "https://patristica.net/denzinger/enchiridion-symbolorum.html#" + a, start: at, len: m[0].length };
+      }
+    });
+    // 1 Enoch, R. H. Charles
+    rules.push({
+      cat: "scripture",
+      re: /\b1\s+Enoch\b(?:\s+(\d{1,3})(?!\d)(?::\d{1,3}(?:\s*[\u2013-]\s*\d{1,3})?)?)?/g,
+      fn: function (m, text, at) {
+        var url = "https://en.wikisource.org/wiki/The_Book_of_Enoch_(Charles)";
+        if (m[1]) {
+          var ch = Number(m[1]);
+          if ([10, 20, 40, 61, 71].indexOf(ch) < 0) return null;
+          url += "/Chapter_" + ch;
+        }
+        return { url: url, start: at, len: m[0].length, enoch: !!m[1] };
+      }
+    });
+    // 4 Ezra = KJV 2 Esdras
+    rules.push({
+      cat: "scripture",
+      re: /\b4\s+Ezra(?:\s*\/\s*2\s+Esdras)?\s+(\d{1,2}):\d{1,3}/g,
+      fn: function (m, text, at) {
+        var ch = Number(m[1]);
+        if ([4, 5, 10].indexOf(ch) < 0) return null;
+        return { url: "https://www.kingjamesbibleonline.org/2-Esdras-Chapter-" + ch + "/", start: at, len: m[0].length, ezra: true };
+      }
+    });
+    // Suarez, De Angelis, Vives Opera omnia vol. 2
+    rules.push({
+      cat: "scholastic",
+      re: /\bDe Angelis\b/g,
+      fn: function (m, text, at) {
+        var head = text.slice(Math.max(0, at - 30), at);
+        if (!/Su[a\u00e1]rez/i.test(head)) return null;
+        return { url: "https://archive.org/details/rpfranciscisuare02su", start: at, len: m[0].length };
+      }
+    });
+    // Bonaventure, Sentences commentary
+    rules.push({
+      cat: "scholastic",
+      re: /\b(?:In\s+)?(IV|III|II|I)\s+Sent\./g,
+      fn: function (m, text, at) {
+        var head = text.slice(Math.max(0, at - 36), at);
+        if (!/Bonaventure/i.test(head)) return null;
+        var after = head.slice(head.toLowerCase().lastIndexOf("bonaventure"));
+        if (/\b(?:Aquinas|Albert|Durandus|Scotus|Lombard|Ockham|Biel|Giles|Olivi|Rimini|Capreolus)\b/i.test(after)) return null;
+        var urls = {
+          I: "https://archive.org/details/doctorisseraphic11bona",
+          II: "https://franciscan-archive.org/bonaventura/II-Sent.html",
+          III: "https://archive.org/details/doctorisseraphic03bona",
+          IV: "https://archive.org/details/doctorisseraphic04bona"
+        };
+        return { url: urls[m[1]], start: at, len: m[0].length, bonBook: m[1] };
+      }
+    });
+    rules.push({
+      cat: "scholastic",
+      re: /\bBreviloquium\b/g,
+      fn: function (m, text, at) {
+        return { url: "https://archive.org/details/doctorisseraphic05bona", start: at, len: m[0].length };
+      }
+    });
+    // Scotus Ordinatio / Lectura
+    rules.push({
+      cat: "scholastic",
+      re: /\b(?:Ordinatio|Ord\.|Lectura)\s*(?:\/\s*Ord\.\s*)?(IV|III|II|I)\b/g,
+      fn: function (m, text, at) {
+        var head = text.slice(Math.max(0, at - 28), at);
+        if (!/Scotus/i.test(head) && m[0].indexOf("Lectura/Ord") < 0) return null;
+        if (m[1] === "II") return { url: "https://archive.org/details/bioannisdunsscot02duns", start: at, len: m[0].length };
+        if (m[1] === "I") return { url: "https://archive.org/details/bioannisdunsscot01duns", start: at, len: m[0].length };
+        return null;
+      }
+    });
+    // Peter Lombard, Sentences
+    rules.push({
+      cat: "scholastic",
+      re: /\b(?:Sent\.|Sentences)\s*,?\s*(IV|III|II|I)\b|\b(IV|III|II|I)\s+Sent\./g,
+      fn: function (m, text, at) {
+        var head = text.slice(Math.max(0, at - 32), at);
+        if (!/Lombard/i.test(head)) return null;
+        var book = m[1] || m[2];
+        var url = "https://archive.org/details/petrilombardisen01pete";
+        if (book === "I") url = "https://franciscan-archive.org/lombardus/I-Sent.html";
+        if (book === "II") url = "https://franciscan-archive.org/lombardus/II-Sent.html";
+        return { url: url, start: at, len: m[0].length };
+      }
+    });
+    return rules;
+  }
+  var CITE_RULES = null;
+
+  // Continuation citations inside an ST citation list, e.g. "ST I, q. 43, a. 7; I, q. 51, a. 2; III, q. 30, a. 3"
+  var CITE_CONT_RE = /(?:^|[\s;,(&])(?:(Suppl(?:ement)?\.?|II-II|I-II|III|I)\s*,?\s*(?:qq?\.\s*|q\s+)(\d{1,3})|qq?\.\s*(\d{1,3})|(Suppl(?:ement)?\.?)\s*,?\s*q\.\s*(\d{1,3}))(?:\s*,?\s*(?:aa?\.\s*|a\s+)(\d{1,2}))?/gi;
+
+  function citeCollect(text) {
+    if (!CITE_RULES) CITE_RULES = citeRules();
+    var found = [];
+    CITE_RULES.forEach(function (rule) {
+      rule.re.lastIndex = 0;
+      var m;
+      while ((m = rule.re.exec(text))) {
+        var r = rule.fn(m, text, m.index);
+        if (r && r.url) { r.cat = rule.cat; r.trent = !!r.trent; found.push(r); }
+        if (m[0].length === 0) rule.re.lastIndex++;
+      }
+    });
+    found.sort(function (a, b) { return a.start - b.start || b.len - a.len; });
+    // continuations: only after an ST citation, separated by list punctuation
+    var conts = [];
+    var stFound = found.filter(function (f) { return f.stPart; });
+    stFound.forEach(function (st) {
+      var part = st.stPart;
+      var pos = st.start + st.len;
+      for (var guard = 0; guard < 12; guard++) {
+        var rest = text.slice(pos, pos + 60);
+        var sep = rest.match(/^(?:\s*,\s*(?:ad\s*\d+(?:\s*[\u2013-]\s*\d+)?)?|\s*[\u2013-]\s*\d+)*(?:\s*[;,]\s*|\s*&\s*|\s+and\s+)?/);
+        if (!sep) break;
+        var after = pos + sep[0].length;
+        CITE_CONT_RE.lastIndex = 0;
+        var seg = text.slice(after, after + 40);
+        var cm = CITE_CONT_RE.exec(" " + seg);
+        if (!cm || cm.index !== 0) break;
+        var cpart = cm[1] || cm[4] || part;
+        var q = Number(cm[2] || cm[3] || cm[5]);
+        var a = cm[6] ? Number(cm[6]) : null;
+        var matchedLen = cm[0].length - 1; // leading boundary char
+        // don't swallow a following "q." that belongs to another work
+        var url = citeST(cpart, q, a);
+        if (!url) break;
+        conts.push({ url: url, start: after, len: matchedLen, cat: "aquinas" });
+        part = cpart;
+        pos = after + matchedLen;
+      }
+    });
+    // Scripture continuations: "Gen 18:1, 19:1" / "Exod 3:2; 14:19"
+    var scrFound = found.filter(function (f) { return f.scrBook; });
+    scrFound.forEach(function (sc) {
+      var book = sc.scrBook;
+      var vulg = !!sc.scrVulg;
+      var pos = sc.start + sc.len;
+      for (var guard = 0; guard < 8; guard++) {
+        var rest = text.slice(pos, pos + 48);
+        var sep = rest.match(/^(?:\s*[\u2013-]\s*\d{1,3}[a-z]?)?(?:\s*\([^)]{0,24}\))?\s*[,;]\s*/);
+        if (!sep) break;
+        var after = pos + sep[0].length;
+        var seg = text.slice(after, after + 24);
+        var cm = seg.match(/^(\d{1,3})\s*:\s*(\d{1,3})/);
+        if (!cm) break;
+        var ch = Number(cm[1]);
+        var verse = Number(cm[2]);
+        var url;
+        if (book === 21) {
+          var tail = text.slice(after + cm[0].length, after + cm[0].length + 16);
+          var useV = vulg || /^\s*(?:Vg\b|Vulg\.(?!\s*\d))/.test(tail);
+          url = citeDrbo(21, useV ? ch : citeHebToVulg(ch, verse));
+        } else {
+          url = citeDrbo(book, ch);
+        }
+        if (!url) break;
+        conts.push({ url: url, start: after, len: cm[0].length, cat: "scripture", scrBook: book, scrVulg: vulg });
+        pos = after + cm[0].length;
+      }
+    });
+    // 4 Ezra continuation
+    found.filter(function (f) { return f.ezra; }).forEach(function (ez) {
+      var pos = ez.start + ez.len;
+      for (var guard = 0; guard < 6; guard++) {
+        var rest = text.slice(pos, pos + 30);
+        var sep = rest.match(/^\s*[,;]\s*/);
+        if (!sep) break;
+        var after = pos + sep[0].length;
+        var cm = text.slice(after, after + 16).match(/^(\d{1,2}):\d{1,3}/);
+        if (!cm) break;
+        var ch = Number(cm[1]);
+        if ([4, 5, 10].indexOf(ch) < 0) break;
+        conts.push({ url: "https://www.kingjamesbibleonline.org/2-Esdras-Chapter-" + ch + "/", start: after, len: cm[0].length, cat: "scripture" });
+        pos = after + cm[0].length;
+      }
+    });
+    // 1 Enoch continuation: "1 Enoch 10, 20, and 40"
+    found.filter(function (f) { return f.enoch; }).forEach(function (en) {
+      var pos = en.start + en.len;
+      for (var guard = 0; guard < 6; guard++) {
+        var rest = text.slice(pos, pos + 24);
+        var sep = rest.match(/^\s*(?:,\s*(?:and\s+)?|;\s*|\s+and\s+)/);
+        if (!sep) break;
+        var after = pos + sep[0].length;
+        var cm = text.slice(after, after + 8).match(/^(\d{1,3})(?!\d)/);
+        if (!cm) break;
+        var ch = Number(cm[1]);
+        if ([10, 20, 40, 61, 71].indexOf(ch) < 0) break;
+        conts.push({ url: "https://en.wikisource.org/wiki/The_Book_of_Enoch_(Charles)/Chapter_" + ch, start: after, len: cm[0].length, cat: "scripture" });
+        pos = after + cm[0].length;
+      }
+    });
+    var all = found.concat(conts).sort(function (a, b) { return a.start - b.start || b.len - a.len; });
+    var out = [];
+    var end = -1;
+    all.forEach(function (f) {
+      if (f.start < end) return;
+      out.push(f);
+      end = f.start + f.len;
+    });
+    return out;
+  }
+
+  function linkifyCitations(escapedHtml) {
+    var html = String(escapedHtml == null ? "" : escapedHtml);
+    if (!/\d|Lateran|Nic|Trent|Vatican|Hierarchy|Moralia|Enchir|City of God/.test(html)) return html;
+    // Build plain text (tags removed, basic entities decoded) with index map back to html.
+    var plain = "";
+    var map = [];
+    var i = 0;
+    while (i < html.length) {
+      var c = html.charAt(i);
+      if (c === "<") {
+        var j = html.indexOf(">", i);
+        if (j < 0) j = html.length - 1;
+        i = j + 1;
+        continue;
+      }
+      if (c === "&") {
+        var ent = html.slice(i, i + 8).match(/^&(amp|lt|gt|quot|#39|nbsp);/);
+        if (ent) {
+          var dec = { amp: "&", lt: "<", gt: ">", quot: "\"", "#39": "'", nbsp: "\u00a0" }[ent[1]];
+          plain += dec;
+          for (var k = 0; k < dec.length; k++) map.push(i);
+          i += ent[0].length;
+          continue;
+        }
+      }
+      plain += c;
+      map.push(i);
+      i++;
+    }
+    map.push(html.length);
+    var hits = citeCollect(plain);
+    if (!hits.length) return html;
+    var out = "";
+    var cursor = 0;
+    hits.forEach(function (h) {
+      var hs = map[h.start];
+      var he = map[h.start + h.len];
+      // Keep <mark> highlight tags properly nested with the anchor.
+      var om = html.lastIndexOf("<mark>", hs);
+      var cm = html.lastIndexOf("</mark>", hs);
+      if (om > cm && om >= 0) hs = om; // citation starts inside a highlight
+      var om2 = html.lastIndexOf("<mark>", he - 1);
+      var cm2 = html.lastIndexOf("</mark>", he - 1);
+      if (om2 > cm2 && om2 >= hs) { var close = html.indexOf("</mark>", he); if (close >= 0) he = close + 7; } // citation ends inside a highlight
+      // include trailing closing </mark> so the anchor never splits oddly? keep simple: extend over immediate </mark>
+      if (hs < cursor) return;
+      out += html.slice(cursor, hs);
+      out += '<a class="cite-link" data-cite="' + h.cat + '" href="' + h.url + '" target="_blank" rel="noopener noreferrer">' + html.slice(hs, he) + "</a>";
+      cursor = he;
+    });
+    out += html.slice(cursor);
+    return out;
+  }
+
   function esc(s) {
     return String(s == null ? "" : s)
       .replace(/&/g, "&amp;")
@@ -345,9 +1037,9 @@ html[data-theme="dark"] .note-h { color: #e7d3a8; }
     return q.toLowerCase().split(/\s+/).map((t) => t.trim()).filter(Boolean);
   }
 
-  function highlight(text, toks) {
+  function highlight(text, toks, noLinks) {
     const raw = String(text == null ? "" : text);
-    if (!toks || !toks.length) return esc(raw);
+    if (!toks || !toks.length) return noLinks ? esc(raw) : linkifyCitations(esc(raw));
     const lower = raw.toLowerCase();
     const ranges = [];
     toks.forEach((t) => {
@@ -374,7 +1066,7 @@ html[data-theme="dark"] .note-h { color: #e7d3a8; }
       pos = b;
     });
     out += esc(raw.slice(pos));
-    return out;
+    return noLinks ? out : linkifyCitations(out);
   }
 
   function colClass(header) {
@@ -519,7 +1211,7 @@ html[data-theme="dark"] .note-h { color: #e7d3a8; }
       const sheet = byName.get(name);
       html += '<div class="search-group"><h3><span>' + sheet.i + ". " + esc(name) + "</span><span>" + list.length + "</span></h3>";
       list.slice(0, 6).forEach((h) => {
-        html += '<button class="search-hit" data-sheet="' + esc(name) + '" data-row="' + h.row + '"><div class="where">' + esc(h.label) + '</div><div class="snip">' + highlight(snippet(h.text, toks), toks) + "</div></button>";
+        html += '<button class="search-hit" data-sheet="' + esc(name) + '" data-row="' + h.row + '"><div class="where">' + esc(h.label) + '</div><div class="snip">' + highlight(snippet(h.text, toks), toks, true) + "</div></button>";
       });
       if (list.length > 6) {
         html += '<button class="search-hit" data-sheet="' + esc(name) + '" data-row=""><div class="where">Open sheet · ' + (list.length - 6) + " more matches</div></button>";
@@ -594,7 +1286,7 @@ html[data-theme="dark"] .note-h { color: #e7d3a8; }
           if (row.gold && row.gold.indexOf(ci) >= 0) cls = (cls ? cls + " " : "") + "gold";
           let inner = highlight(val, toks);
           if (block.linkCol === ci && byName.has(val)) {
-            inner = '<button class="jump" data-sheet="' + esc(val) + '">' + highlight(val, toks) + "</button>";
+            inner = '<button class="jump" data-sheet="' + esc(val) + '">' + highlight(val, toks, true) + "</button>";
           }
           html += '<td class="' + cls + '">' + inner + "</td>";
         });
@@ -614,7 +1306,7 @@ html[data-theme="dark"] .note-h { color: #e7d3a8; }
           if (row.gold && row.gold.indexOf(ci) >= 0) cls = (cls ? cls + " " : "") + "gold";
           let inner = highlight(val, toks);
           if (block.linkCol === ci && byName.has(val)) {
-            inner = '<button class="jump" data-sheet="' + esc(val) + '">' + highlight(val, toks) + "</button>";
+            inner = '<button class="jump" data-sheet="' + esc(val) + '">' + highlight(val, toks, true) + "</button>";
           }
           html += '<div class="field ' + cls + '"><div class="k">' + esc(headers[ci] || "") + '</div><div class="v">' + inner + "</div></div>";
         });
@@ -749,9 +1441,9 @@ html[data-theme="dark"] .note-h { color: #e7d3a8; }
     html += "</div></div>";
     if (sheet.scope || sheet.fault) {
       html += '<div class="scope">';
-      if (sheet.phase) html += "<p><strong>" + esc(sheet.phase) + "</strong></p>";
-      if (sheet.scope) html += "<p>" + esc(sheet.scope) + "</p>";
-      if (sheet.fault) html += "<p><em>Fault line:</em> " + esc(sheet.fault) + "</p>";
+      if (sheet.phase) html += "<p><strong>" + linkifyCitations(esc(sheet.phase)) + "</strong></p>";
+      if (sheet.scope) html += "<p>" + linkifyCitations(esc(sheet.scope)) + "</p>";
+      if (sheet.fault) html += "<p><em>Fault line:</em> " + linkifyCitations(esc(sheet.fault)) + "</p>";
       html += "</div>";
     }
     html += '<div class="toolbar">';
@@ -853,6 +1545,7 @@ html[data-theme="dark"] .note-h { color: #e7d3a8; }
 
   document.addEventListener("click", (ev) => {
     if (ev.target.closest("input, textarea, select")) return;
+    if (ev.target.closest("a.cite-link")) { ev.stopPropagation(); return; }
     const t = ev.target.closest("button, [data-sheet], [data-home], [data-more], [data-view], [data-theme], [data-sort]");
     if (!t) {
       if (!ev.target.closest(".search-wrap")) searchPanel.classList.remove("open");
