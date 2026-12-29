@@ -509,6 +509,40 @@ span.w7-detail>img{position:absolute!important;display:block!important;width:183
  tr.w10-row-art .card-art{width:min(100%,calc(100vw - 52px))}
 }
 </style>
+<link rel="icon" href="data:,"><style id="wave12-upgrades">
+/* 1. Compact table-view thumbnails */
+.tbl-thumb{display:inline-flex;align-items:center;gap:8px;margin-top:7px;padding:4px 8px 4px 4px;border:1px solid var(--line);border-radius:8px;background:color-mix(in srgb,var(--card) 85%,var(--gold) 15%);color:var(--ink);font:inherit;font-size:12px;line-height:1.25;text-align:left;cursor:pointer;max-width:100%;vertical-align:top;transition:border-color .15s,transform .15s}
+.tbl-thumb:hover,.tbl-thumb:focus-visible{border-color:var(--gold);transform:translateY(-1px);outline:none}
+.tbl-thumb img{width:46px;height:46px;object-fit:cover;border-radius:5px;flex:0 0 46px;display:block}
+.tbl-thumb span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:600}
+
+/* 2. Episode icons & badges */
+.ep-badge{display:inline-flex;align-items:center;gap:4px;margin:4px 6px 2px 0;padding:2px 7px;border-radius:999px;font-family:ui-sans-serif,system-ui,sans-serif;font-size:11px;font-weight:600;letter-spacing:.01em;border:1px solid color-mix(in srgb,var(--ep-c,var(--gold)) 40%,var(--line));background:color-mix(in srgb,var(--ep-c,var(--gold)) 13%,var(--card));color:var(--ink);vertical-align:middle;white-space:nowrap}
+.ep-badge svg{width:13px;height:13px;flex:0 0 13px;color:var(--ep-c,var(--gold))}
+html[data-theme="dark"] .ep-badge{background:color-mix(in srgb,var(--ep-c,var(--gold)) 20%,var(--card))}
+.ep-dream{--ep-c:#5b6ea6}.ep-vision{--ep-c:#8a5a9e}.ep-annunciation{--ep-c:#a67c37}.ep-protection{--ep-c:#2e7d63}.ep-judgment{--ep-c:#9a4438}.ep-battle{--ep-c:#a83838}.ep-healing{--ep-c:#2e7d7d}.ep-deliverance{--ep-c:#4a76a8}.ep-theophany{--ep-c:#c26a1b}
+
+/* 3. Scene gallery strip */
+.scene-strip-wrap{margin:12px 0 14px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);max-width:100%;box-sizing:border-box}
+.scene-strip-head{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 8px;display:flex;justify-content:space-between;align-items:center}
+.scene-strip{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.scene-chip{flex:0 0 118px;display:flex;flex-direction:column;gap:4px;padding:5px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit;font-size:11.5px;line-height:1.25;text-align:left;cursor:pointer;transition:border-color .15s,transform .15s}
+.scene-chip:hover,.scene-chip:focus-visible{border-color:var(--gold);transform:translateY(-1px);outline:none}
+.scene-chip img{width:106px;height:72px;object-fit:cover;border-radius:6px;display:block}
+.scene-chip b{font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.scene-pulse{animation:w12pulse 1.5s ease-out}
+@keyframes w12pulse{0%{box-shadow:0 0 0 3px var(--gold)}100%{box-shadow:0 0 0 0 transparent}}
+
+/* 4. Simple SVG maps / timelines (Sheets 43 & 64) */
+.geo-card{margin:12px 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);max-width:100%;box-sizing:border-box}
+.geo-card h3{margin:0 0 4px;font-size:16px;color:var(--navy)}
+html[data-theme="dark"] .geo-card h3{color:var(--gold)}
+.geo-card p{margin:0 0 8px;font-size:12.5px;color:var(--muted)}
+.geo-card svg{display:block;width:100%;height:auto;max-width:860px;margin:0 auto}
+.geo-card text{font-family:ui-sans-serif,system-ui,sans-serif;fill:var(--ink)}
+.geo-card .geo-sub{fill:var(--muted);font-size:10.5px}
+.geo-card .geo-lbl{font-size:11.5px;font-weight:700}
+</style>
 </head>
 <body>
 <div class="app">
@@ -1899,7 +1933,7 @@ function renderLb(){
   var k=lbList[lbIdx];if(!k||!M[k])return;
   var m=M[k];
   var cnt=lbList.length>1?'<div class="lb-count">'+(lbIdx+1)+' / '+lbList.length+' · Swipe or use ‹ ›</div>':'';
-  lb.querySelector(".lb-body").innerHTML='<img src="'+S[k]+'" alt="'+e(m.depicts)+'"><div class="lb-cap">'+cnt+'<b>'+e(m.caption?m.caption.split(" — ")[0]:m.depicts)+'</b>'+e(m.artist)+(m.date?" · "+e(m.date):"")+(m.location?" · "+e(m.location):"")+'<br>License: '+e(m.license)+((k.indexOf('w4_')==0||k.indexOf('w5_')==0||k.indexOf('w6_')==0||k.indexOf('w7_')==0||k.indexOf('w10_')==0||k.indexOf('w11_')==0)?' · '+e(m.title):'')+(m.url?' · <a href="'+e(m.url)+'" target="_blank" rel="noopener">'+((m.sourceLabel&&m.sourceLabel!=="Wikimedia Commons")?e(m.sourceLabel):"Wikimedia Commons file")+'</a>':'')+'</div>';
+  lb.querySelector(".lb-body").innerHTML='<img src="'+S[k]+'" alt="'+e(m.depicts)+'"><div class="lb-cap">'+cnt+'<b>'+e(m.caption?m.caption.split(" — ")[0]:m.depicts)+'</b>'+e(m.artist)+(m.date?" · "+e(m.date):"")+(m.location?" · "+e(m.location):"")+'<br>License: '+e(m.license)+((k.indexOf('w4_')==0||k.indexOf('w5_')==0||k.indexOf('w6_')==0||k.indexOf('w7_')==0||k.indexOf('w10_')==0||k.indexOf('w11_')==0||k.indexOf('w12_')==0)?' · '+e(m.title):'')+(m.url?' · <a href="'+e(m.url)+'" target="_blank" rel="noopener">'+((m.sourceLabel&&m.sourceLabel!=="Wikimedia Commons")?e(m.sourceLabel):"Wikimedia Commons file")+'</a>':'')+'</div>';
   lb.querySelector(".lb-prev").hidden=lbList.length<2;
   lb.querySelector(".lb-next").hidden=lbList.length<2;
 }
@@ -1946,12 +1980,12 @@ function decorate(){if(busy)return;busy=true;try{
   var ac=sh.getAttribute("style")||"";var DATA=window.__EXPLORER_DATA__;
   DATA.themes.forEach(function(t){if(!th&&sh.textContent.indexOf(t.name)>=0)th=t.id;});
   var bk="b_"+(th&&M["b_"+th]?th:(th==="front"?"home":"home"));
-  var featuredSheets={"52": "w4_zechariah", "60": "w4_memling", "39": "w4_bloch", "75": "w4_lyrist", "40": "w4_statue", "70": "w7_delacroix", "41": "w5_michael", "42": "w5_berruguete", "24": "w5_cavarozzi"};
+  var featuredSheets={"52": "w4_zechariah", "60": "w4_memling", "39": "w4_bloch", "75": "w4_lyrist", "40": "w4_statue", "70": "w7_delacroix", "41": "w5_michael", "42": "w5_berruguete", "24": "w5_cavarozzi", "13": "w12_lot_sodom", "20": "w12_tobias_pollaiuolo", "43": "w12_tobias_titian", "49": "w12_ezekiel_vision", "58": "w12_memling_michael", "59": "w12_rebel_angels", "64": "w12_joan", "76": "w12_daniel_vision", "79": "w12_gloria", "80": "w12_peter_prison", "81": "w12_gethsemane"};
 var fml=sh.querySelector(".meta-line"),fsm=fml&&/Sheet ([0-9]+) of/.exec(fml.textContent||"");
    var fk=fsm&&featuredSheets[fsm[1]];
    if(fk&&M[fk]&&S[fk]){
     var fm=M[fk];
-    sh.insertAdjacentHTML("beforebegin",wrap(fk,"ang-banner ang-featured",img(fk)+'<div class="ang-banner-cap"><span class="ang-featured-label">Sacred Art</span><b>'+e(fm.depicts)+'</b><span class="ang-featured-credit">'+e(fm.artist)+(fm.date?" · "+e(fm.date):"")+'</span><span class="ang-featured-note">'+e(fm.note)+'</span><span class="ang-featured-source">'+e(fm.title)+' · Select to enlarge</span></div>'));
+    sh.insertAdjacentHTML("beforebegin",wrap(fk,"ang-banner ang-featured",img(fk)+'<div class="ang-banner-cap"><span class="ang-featured-label">Sacred Art</span><b>'+e(fm.depicts)+'</b><span class="ang-featured-credit">'+e(fm.artist)+(fm.date?" · "+e(fm.date):"")+'</span><span class="ang-featured-note">'+e(fm.note||fm.location||"")+'</span><span class="ang-featured-source">'+e(fm.title)+' · Select to enlarge</span></div>'));
    }else sh.insertAdjacentHTML("beforebegin",wrap(bk,"ang-banner",img(bk)));
   var title=(sh.querySelector("h1,h2")||sh).textContent.toLowerCase();if(fsm&&(fsm[1]==="17"||fsm[1]==="18"))title+=" thomist";var sc0=content.querySelector(".scope p");if(sc0)sc0.classList.add("ang-intro");
   for(var k in M){if(M[k].kind==="portrait"&&(M[k].kw||[]).some(function(w){return title.indexOf(w)>=0;})){sh.insertAdjacentHTML("afterbegin",wrap(k,"ang-port",img(k)));break;}}}
@@ -1965,7 +1999,7 @@ var fml=sh.querySelector(".meta-line"),fsm=fml&&/Sheet ([0-9]+) of/.exec(fml.tex
     (ban||sh).insertAdjacentHTML("afterend",'<div class="era-gallery" aria-label="Era artwork gallery">'+cards+'</div>');}
   }
    /* Card artwork: show the matching embedded artwork inside its Reading Card (Sheets 83-86). */
-   var cardArt={"83": {"3": "era_priscilla", "7": "art_junius", "9": "art_bm_michael", "10": "art_pudenziana", "11": "era_smm", "8": "w10_sariguzel"}, "84": {"7": "era_sinai", "8": "art_hs_bema", "9": "art_hs_seraph", "11": "era_rublev"}, "85": {"5": "era_florence", "6": "art_guariento_full", "7": "era_chartres", "8": "art_reims", "9": "art_lincoln", "12": "art_sanmarco", "13": "w10_barton"}, "86": {"3": "era_angelico", "4": "art_botticini_full", "6": "art_cantoria", "7": "art_sistine", "9": "art_reni_full", "10": "p_gabriel", "11": "art_teresa", "12": "era_ponte", "13": "p_michael", "14": "p_raphael", "15": "art_seven_full"}, "49": {"6": "w5_tetramorph"}, "64": {"4": "w5_francis"}, "27": {"4": "w5_kern"}, "7": {"6": "w4_angelus"}, "70": {"7": "w7_delacroix", "3": "w11_hagar", "4": "w11_mamre", "5": "w11_isaac", "6": "w11_ladder", "8": "w11_bush", "9": "w11_pillar", "10": "w11_balaam", "11": "w11_gideon", "12": "w11_manoah", "13": "w11_david", "14": "w11_zechariah", "15": "w11_incarnation"}, "13": {"5": "w7_delacroix"}, "69": {"5": "w11_mamre"}};
+   var cardArt={"83": {"3": "era_priscilla", "7": "art_junius", "9": "art_bm_michael", "10": "art_pudenziana", "11": "era_smm", "8": "w10_sariguzel"}, "84": {"7": "era_sinai", "8": "art_hs_bema", "9": "art_hs_seraph", "11": "era_rublev"}, "85": {"5": "era_florence", "6": "art_guariento_full", "7": "era_chartres", "8": "art_reims", "9": "art_lincoln", "12": "art_sanmarco", "13": "w10_barton"}, "86": {"3": "era_angelico", "4": "art_botticini_full", "6": "art_cantoria", "7": "art_sistine", "9": "art_reni_full", "10": "p_gabriel", "11": "art_teresa", "12": "era_ponte", "13": "p_michael", "14": "p_raphael", "15": "art_seven_full"}, "49": {"3": "w12_eden_expulsion", "6": "w5_tetramorph", "8": "w12_ezekiel_vision", "10": "art_hs_seraph"}, "64": {"4": "w5_francis", "5": "w12_aquinas_cord", "6": "w12_joan", "7": "w12_frances_rome", "8": "art_teresa", "9": "w12_gargano"}, "27": {"4": "w5_kern"}, "7": {"6": "w4_angelus"}, "70": {"7": "w7_delacroix", "3": "w11_hagar", "4": "w11_mamre", "5": "w11_isaac", "6": "w11_ladder", "8": "w11_bush", "9": "w11_pillar", "10": "w11_balaam", "11": "w11_gideon", "12": "w11_manoah", "13": "w11_david", "14": "w11_zechariah", "15": "w11_incarnation"}, "13": {"3": "w11_mamre", "4": "w12_lot_sodom", "5": "w7_delacroix", "6": "w11_manoah", "7": "w12_elijah_angel", "8": "w12_raphael_leaving", "10": "art_hs_seraph", "11": "w12_ezekiel_vision", "12": "w12_daniel_vision", "14": "w12_tomb", "16": "w12_peter_prison"}, "69": {"5": "w11_mamre"}, "79": {"3": "w4_zechariah", "4": "w5_berruguete", "5": "w12_joseph_dream", "6": "w12_flight_egypt", "7": "w12_shepherds", "8": "w12_gloria", "9": "w12_desert_angels", "10": "w12_bethesda", "11": "w12_gethsemane", "12": "w12_gethsemane", "13": "w4_bloch", "14": "w12_tomb"}, "80": {"3": "w12_ascension", "4": "w12_apostles_prison", "7": "w12_peter_prison", "8": "w12_peter_prison"}, "59": {"3": "w12_seven_trumpets", "4": "w12_seven_trumpets", "5": "w12_mighty_angel", "6": "w12_rebel_angels", "7": "w5_michael", "8": "w12_seven_bowls", "9": "w12_binding_satan", "10": "w12_four_winds"}, "76": {"6": "w12_ancient_days", "8": "w12_daniel_vision", "9": "w12_daniel_vision", "16": "w12_ezekiel_tau", "17": "w12_ezekiel_vision"}, "43": {"3": "w12_tobias_pollaiuolo", "4": "w12_bethesda", "7": "w12_tobias_titian", "9": "w12_raphael_leaving", "10": "w12_raphael_leaving", "13": "w12_tobias_titian"}, "41": {"9": "w12_rebel_angels", "11": "w12_memling_michael", "12": "w12_memling_michael"}, "42": {"7": "w12_daniel_vision", "8": "w4_zechariah", "9": "era_angelico", "11": "w5_berruguete"}, "52": {"3": "w12_sinai_moses"}, "58": {"6": "w12_purgatory", "7": "w12_resurrection_flesh", "9": "w12_memling_michael"}, "81": {"3": "w12_joseph_dream", "4": "w12_shepherds", "5": "w12_desert_angels", "6": "w12_bethesda", "7": "w12_gethsemane", "8": "w4_bloch", "9": "w12_tomb", "10": "w12_ascension", "11": "w12_peter_prison"}, "78": {"3": "w4_zechariah", "4": "w12_joseph_dream", "5": "w12_gloria", "6": "w12_desert_angels", "7": "w12_bethesda", "8": "w12_gethsemane", "11": "w12_tomb", "12": "w12_ascension", "13": "w12_peter_prison"}, "74": {"8": "w12_ancient_days", "9": "w12_daniel_vision", "10": "w12_ezekiel_tau"}, "57": {"4": "w12_purgatory", "5": "w12_resurrection_flesh", "6": "w12_memling_michael", "8": "w12_seven_trumpets", "9": "w12_mighty_angel", "10": "w12_rebel_angels", "11": "w12_binding_satan"}, "61": {"9": "w12_aquinas_cord", "10": "w12_gargano"}};
    var cardCap={"b_home":"The Assumption of the Virgin — Francesco Botticini · c. 1475–76 · National Gallery, London","b_christ":"St Michael the Archangel — Guido Reni · c. 1636 · Santa Maria della Concezione, Rome","b_art":"Angel panel, chapel of the Carrara palace — Guariento di Arpo · 1354 · Musei Civici, Padua","b_hierarchy":"The Seven Archangels — unknown Baroque artist · 17th–18th century","p_gabriel":"St Gabriel, from The Annunciation — Peter Paul Rubens · c. 1609–10","p_michael":"St Michael the Archangel, “Quis sicut Deus” — Master of Calamarca (attrib.), Andean Baroque · c. 1680–1700","p_raphael":"St Raphael, Custos Cordubae — unknown artist, Spanish Baroque · 17th century"};
    if(sh){
     var ml=sh.querySelector(".meta-line"),sm=ml&&/Sheet (\d+) of/.exec(ml.textContent||""),sn=sm?Number(sm[1]):0,cm=cardArt[sn];
@@ -1974,12 +2008,12 @@ var fml=sh.querySelector(".meta-line"),fsm=fml&&/Sheet ([0-9]+) of/.exec(fml.tex
      var mm=M[k],cap=mm.caption||cardCap[k]||mm.depicts,parts=cap.split(" — ");
      var fig='<figure class="card-art" data-lbk="'+k+'" tabindex="0" role="button" aria-label="Enlarge: '+e(mm.depicts)+'">'+img(k)+'<figcaption><b>'+e(parts[0])+'</b>'+e(parts.slice(1).join(" — "))+'</figcaption></figure>';
      var top=card.querySelector(".card-top");if(top)top.insertAdjacentHTML("afterend",fig);else card.insertAdjacentHTML("afterbegin",fig);});}
-    if(["49","64","27","7","69","70","13","83","85"].indexOf(String(sn))>=0){content.querySelectorAll("tr[data-row]").forEach(function(tr){
-     var k=cm[tr.getAttribute("data-row")];if(!k||!S[k]||!(k.indexOf("w5_")===0||k==="w7_delacroix"||k==="w4_angelus"||k.indexOf("w10_")===0||k.indexOf("w11_")===0))return;
-     var nx=tr.nextElementSibling;if(nx&&nx.classList.contains("w5-row-art"))return;
-     var mm=M[k],cap=mm.caption||mm.depicts,parts=cap.split(" — ");
-     var fig='<figure class="card-art" data-lbk="'+k+'" tabindex="0" role="button" aria-label="Enlarge: '+e(mm.depicts)+'">'+img(k)+'<figcaption><b>'+e(parts[0])+'</b>'+e(parts.slice(1).join(" — "))+'</figcaption></figure>';
-     tr.insertAdjacentHTML("afterend",'<tr class="'+ (k.indexOf("w10_")===0||k.indexOf("w11_")===0?"w5-row-art w10-row-art":"w5-row-art") +'"><td colspan="'+tr.children.length+'">'+fig+'</td></tr>');});}
+    if(cm){content.querySelectorAll("tr[data-row]").forEach(function(tr){
+     var k=cm[tr.getAttribute("data-row")];if(!k||!S[k]||tr.querySelector(".tbl-thumb"))return;
+     var mm=M[k],cap=mm.caption||cardCap[k]||mm.depicts,titleTxt=cap.split(" — ")[0];
+     var td=tr.children[2]||tr.children[1]||tr.children[0];if(!td)return;
+     var btn='<button type="button" class="tbl-thumb" data-lbk="'+k+'" aria-label="View artwork: '+e(mm.depicts)+'" title="'+e(cap)+'"><img src="'+S[k]+'" alt="'+e(mm.depicts)+'" loading="lazy"><span>'+e(titleTxt)+'</span></button>';
+     td.insertAdjacentHTML("beforeend",btn);});}
    }
 
 
@@ -2336,5 +2370,140 @@ decorate();
   });
  }
  new MutationObserver(run).observe(c,{childList:true,subtree:true});run();
+})();</script><script id="wave12-runtime">(function(){
+ var c=document.getElementById("content");if(!c)return;
+ var M=null,S=null;
+ var ICONS={
+  dream:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10.8 2.2A5.8 5.8 0 1 0 13.8 11 4.6 4.6 0 0 1 10.8 2.2Z"/></svg>',
+  vision:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1.5 8s2.5-4.2 6.5-4.2S14.5 8 14.5 8s-2.5 4.2-6.5 4.2S1.5 8 1.5 8Z"/><circle cx="8" cy="8" r="1.9"/></svg>',
+  annunciation:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1.8l1.6 4.3 4.4.4-3.4 2.9 1 4.4L8 11.4 4.4 13.8l1-4.4L2 6.5l4.4-.4Z"/></svg>',
+  protection:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1.8 13.2 4v3.8c0 3.2-2.2 5.4-5.2 6.5-3-1.1-5.2-3.3-5.2-6.5V4L8 1.8Z"/></svg>',
+  judgment:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2.2v11.6M4 13.8h8M3 5h10M3 5l-1.6 3.6h3.2L3 5Zm10 0-1.6 3.6h3.2L13 5Z"/></svg>',
+  battle:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12.8 2.2 6.2 8.8m0 0-2-2m2 2-2.6 2.6m1.4-3.8 2.6 2.6M3.2 2.2l9.6 9.6"/></svg>',
+  healing:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3v10M3 8h10"/></svg>',
+  deliverance:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.2" y="7" width="9.6" height="6.8" rx="1.6"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5-.4"/></svg>',
+  theophany:'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8.3 1.8c.2 2.3 3.2 3.8 3.2 7a3.5 3.5 0 1 1-7 0c0-1.6.9-3.1 2-4.2 0 1.2.8 2 1.5 2-.1-1.7.1-3.3.3-4.8Z"/></svg>'
+ };
+ var LABELS={dream:"Dream",vision:"Vision",annunciation:"Annunciation",protection:"Protection",judgment:"Judgment",battle:"Battle",healing:"Healing",deliverance:"Deliverance",theophany:"Theophany"};
+ var SCENE_SHEETS={"13":1,"41":1,"42":1,"43":1,"49":1,"52":1,"57":1,"58":1,"59":1,"61":1,"64":1,"69":1,"70":1,"74":1,"76":1,"78":1,"79":1,"80":1,"81":1};
+ function classify(txt){
+  var t=txt.toLowerCase();
+  if(/dream|bethel|ladder|joseph/.test(t))return "dream";
+  if(/annunciat|zechariah|shepherd|gloria|ave, gratia|gabriel/.test(t))return "annunciation";
+  if(/war in heaven|combat|dragon|satan|asmodeus|binding|sword|wrestling|peniel|destroying|smiting|herod|executioner|expulsion/.test(t))return "battle";
+  if(/judgment|purgatory|resurrection|damned|hell|psychopomp|weigh|trumpet|vial|bowl|seven standing|four winds|harvest/.test(t))return "judgment";
+  if(/prison|freed|liber|lot|sodom|flight|egypt|deliver/.test(t))return "deliverance";
+  if(/bethesda|heal|fish|gall|strengthen|agony|gethsemane|minister|elijah|fed|consol/.test(t))return "healing";
+  if(/burning bush|pillar of|sinai|mamre|manoah|gideon|isaac|akedah|hagar|balaam|theophan/.test(t))return "theophany";
+  if(/guard|protect|cord of chastity|frances of rome|companion|tobias|raphael/.test(t))return "protection";
+  if(/vision|ezekiel|daniel|seraph|cherub|ophanim|chayyot|watcher|ancient of days|zechariah|cornelius|joan|teresa|gargano|francis|la verna|tomb|ascension|mighty angel|golden altar/.test(t))return "vision";
+  return null;
+ }
+ function tobitSvg(){
+  return '<section class="geo-card" id="w12-geo-43"><h3>Biblical &amp; Devotional Geography in Sheet 43</h3><p>Key locations mentioned in this sheet for St. Raphael (Book of Tobit, John 5:4, and the 1578 Córdoba devotion).</p><svg viewBox="0 0 820 220" role="img" aria-label="Diagram of St. Raphael locations mentioned in Sheet 43">'
+  +'<defs><marker id="arr43" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1l8 4-8 4z" fill="var(--gold)"/></marker></defs>'
+  +'<rect x="6" y="6" width="808" height="208" rx="10" fill="none" stroke="var(--line)" stroke-dasharray="4 4"/>'
+  +'<path d="M 110 105 C 175 72, 215 72, 275 82 C 365 96, 445 102, 525 102 L 668 102" fill="none" stroke="var(--gold)" stroke-width="2.2" marker-end="url(#arr43)"/>'
+  +'<path d="M 525 109 Q 480 158 408 164" fill="none" stroke="var(--gold)" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arr43)"/>'
+  +'<g><circle cx="110" cy="105" r="7" fill="var(--gold)"/><text x="110" y="85" text-anchor="middle" class="geo-lbl">Córdoba</text><text x="110" y="130" text-anchor="middle" class="geo-sub">1578 devotion</text></g>'
+  +'<g><circle cx="275" cy="82" r="7" fill="var(--gold)"/><text x="275" y="62" text-anchor="middle" class="geo-lbl">Jerusalem · Bethesda</text><text x="275" y="108" text-anchor="middle" class="geo-sub">John 5:4 (debated)</text></g>'
+  +'<g><circle cx="395" cy="166" r="7" fill="var(--gold)"/><text x="395" y="188" text-anchor="middle" class="geo-lbl">Upper Egypt</text><text x="395" y="203" text-anchor="middle" class="geo-sub">Asmodeus bound (Tob 8:3)</text></g>'
+  +'<g><circle cx="525" cy="102" r="7" fill="var(--gold)"/><text x="525" y="82" text-anchor="middle" class="geo-lbl">Tigris River</text><text x="525" y="128" text-anchor="middle" class="geo-sub">Fish remedy (Tob 6)</text></g>'
+  +'<g><circle cx="680" cy="102" r="7" fill="var(--gold)"/><text x="680" y="82" text-anchor="middle" class="geo-lbl">Media</text><text x="680" y="128" text-anchor="middle" class="geo-sub">Tobias &amp; Sarah (Tob 6–8)</text></g>'
+  +'</svg></section>';
+ }
+ function saintsSvg(){
+  return '<section class="geo-card" id="w12-geo-64"><h3>Timeline of Pre-1900 Angelic Apparition Sites (Sheet 64)</h3><p>Historical sites explicitly named in Sheet 64, ordered chronologically.</p><svg viewBox="0 0 840 190" role="img" aria-label="Chronological timeline of apparition sites in Sheet 64">'
+  +'<line x1="40" y1="95" x2="800" y2="95" stroke="var(--gold)" stroke-width="2.5"/>'
+  +'<g><circle cx="70" cy="95" r="6" fill="var(--gold)"/><text x="70" y="68" text-anchor="middle" class="geo-lbl">c. 490–493</text><text x="70" y="122" text-anchor="middle" class="geo-lbl">Monte Gargano</text><text x="70" y="137" text-anchor="middle" class="geo-sub">Apulia · St. Michael</text></g>'
+  +'<g><circle cx="195" cy="95" r="6" fill="var(--gold)"/><text x="195" y="68" text-anchor="middle" class="geo-lbl">Sept 1224</text><text x="195" y="122" text-anchor="middle" class="geo-lbl">Mount La Verna</text><text x="195" y="137" text-anchor="middle" class="geo-sub">St. Francis · Seraph</text></g>'
+  +'<g><circle cx="320" cy="95" r="6" fill="var(--gold)"/><text x="320" y="68" text-anchor="middle" class="geo-lbl">c. 1244</text><text x="320" y="122" text-anchor="middle" class="geo-lbl">Roccasecca</text><text x="320" y="137" text-anchor="middle" class="geo-sub">St. Thomas Aquinas</text></g>'
+  +'<g><circle cx="445" cy="95" r="6" fill="var(--gold)"/><text x="445" y="68" text-anchor="middle" class="geo-lbl">1384–1440</text><text x="445" y="122" text-anchor="middle" class="geo-lbl">Rome</text><text x="445" y="137" text-anchor="middle" class="geo-sub">St. Frances of Rome</text></g>'
+  +'<g><circle cx="570" cy="95" r="6" fill="var(--gold)"/><text x="570" y="68" text-anchor="middle" class="geo-lbl">1425–1431</text><text x="570" y="122" text-anchor="middle" class="geo-lbl">Domrémy–Rouen</text><text x="570" y="137" text-anchor="middle" class="geo-sub">St. Joan of Arc</text></g>'
+  +'<g><circle cx="690" cy="95" r="6" fill="var(--gold)"/><text x="690" y="68" text-anchor="middle" class="geo-lbl">c. 1559–60</text><text x="690" y="122" text-anchor="middle" class="geo-lbl">Ávila</text><text x="690" y="137" text-anchor="middle" class="geo-sub">St. Teresa · Dart</text></g>'
+  +'<g><circle cx="790" cy="95" r="6" fill="var(--gold)"/><text x="790" y="68" text-anchor="middle" class="geo-lbl">1578</text><text x="790" y="122" text-anchor="middle" class="geo-lbl">Córdoba</text><text x="790" y="137" text-anchor="middle" class="geo-sub">St. Raphael</text></g>'
+  +'</svg></section>';
+ }
+ function run(){
+  var sh=c.querySelector(".sheet-head");if(!sh)return;
+  var ml=sh.querySelector(".meta-line"),sm=ml&&/Sheet (\d+) of/.exec(ml.textContent||""),sn=sm?sm[1]:"";
+  if(!sn)return;
+  if(!M)M=window.__ANG_ART_DATA__||window.__ANG_ART_DATA__;
+  if(!S)S=window.__ANG_ART_SRC__||window.__ANG_ART_SRC__;
+
+  // Source link on w12_ cards
+  c.querySelectorAll('figure.card-art[data-lbk^="w12_"]').forEach(function(f){
+   var m=M[f.getAttribute("data-lbk")],cap=f.querySelector("figcaption");
+   if(!m||!cap||cap.querySelector(".w10-source"))return;
+   var s=document.createElement("span");s.className="w10-source";s.style.display="block";
+   var a=document.createElement("a");a.href=m.url;a.target="_blank";a.rel="noopener";a.textContent="Wikimedia Commons";
+   s.appendChild(document.createTextNode("Source: "));s.appendChild(a);
+   if(m.licenseUrl){
+    s.appendChild(document.createTextNode(" · License: "));
+    var la=document.createElement("a");la.href=m.licenseUrl;la.target="_blank";la.rel="noopener";la.textContent=m.license;
+    s.appendChild(la);
+   }
+   cap.appendChild(s);
+  });
+
+  // Episode badges on scene sheets
+  if(SCENE_SHEETS[sn]){
+   c.querySelectorAll("tr[data-row]").forEach(function(tr){
+    var td=tr.children[2]||tr.children[1];
+    if(!td||td.querySelector(".ep-badge"))return;
+    var kind=classify(td.textContent||"");if(!kind)return;
+    td.insertAdjacentHTML("afterbegin",'<span class="ep-badge ep-'+kind+'">'+ICONS[kind]+LABELS[kind]+'</span><br>');
+   });
+   c.querySelectorAll("article.card[data-row]").forEach(function(card){
+    var top=card.querySelector(".card-top");
+    if(!top||top.querySelector(".ep-badge"))return;
+    var kind=classify(top.textContent||"");if(!kind)return;
+    top.insertAdjacentHTML("beforeend",'<span class="ep-badge ep-'+kind+'">'+ICONS[kind]+LABELS[kind]+'</span>');
+   });
+  }
+
+  // Scene gallery strip at top of illustrated sheets (>=2 unique artworks in rows/cards)
+  if(!c.querySelector(".scene-strip-wrap")){
+   var seen={},chips=[];
+   c.querySelectorAll("[data-row] [data-lbk]").forEach(function(el){
+    var k=el.getAttribute("data-lbk"),rowEl=el.closest("[data-row]");
+    if(!k||!S[k]||!M[k]||!rowEl||seen[k])return;
+    seen[k]=1;
+    var rn=rowEl.getAttribute("data-row"),title=(M[k].caption||M[k].depicts).split(" — ")[0];
+    chips.push({k:k,row:rn,title:title});
+   });
+   if(chips.length>=2){
+    var h='<div class="scene-strip-wrap"><div class="scene-strip-head"><span>Illustrated Scenes on This Sheet ('+chips.length+')</span><span>Select to jump</span></div><div class="scene-strip">';
+    chips.forEach(function(ch){
+     h+='<button type="button" class="scene-chip" data-jump-row="'+ch.row+'"><img src="'+S[ch.k]+'" alt="'+ch.title.replace(/"/g,'&quot;')+'" loading="lazy"><b>'+ch.title+'</b></button>';
+    });
+    h+='</div></div>';
+    var anchor=c.querySelector(".scope")||sh;
+    anchor.insertAdjacentHTML("afterend",h);
+   }
+  }
+
+  // Simple SVG maps/timelines for Sheet 43 and Sheet 64
+  if(sn==="43"&&!c.querySelector("#w12-geo-43")){
+   var a43=c.querySelector(".scene-strip-wrap")||c.querySelector(".scope")||sh;
+   a43.insertAdjacentHTML("afterend",tobitSvg());
+  }
+  if(sn==="64"&&!c.querySelector("#w12-geo-64")){
+   var a64=c.querySelector(".scene-strip-wrap")||c.querySelector(".scope")||sh;
+   a64.insertAdjacentHTML("afterend",saintsSvg());
+  }
+ }
+ document.addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest(".scene-chip[data-jump-row]");
+  if(!b)return;
+  var rn=b.getAttribute("data-jump-row");
+  var target=c.querySelector('article.card[data-row="'+rn+'"], tr[data-row="'+rn+'"]');
+  if(target){
+   target.scrollIntoView({behavior:"smooth",block:"center"});
+   target.classList.remove("scene-pulse");void target.offsetWidth;target.classList.add("scene-pulse");
+  }
+ });
+ new MutationObserver(run).observe(c,{childList:true,subtree:true});
+ run();
 })();</script></body>
 </html>
