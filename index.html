@@ -568,7 +568,7 @@ html[data-theme="dark"] .geo-card h3{color:var(--gold)}
     <main class="content" id="content"></main>
   </div>
 </div>
-<script src="data.js"></script><script src="images.js"></script><script id="explorer-data" type="application/json"></script>
+<script src="data.js?v=14"></script><script src="images.js"></script><script id="explorer-data" type="application/json"></script>
 <script>
 
 (function () {
@@ -1668,14 +1668,14 @@ html[data-theme="dark"] .geo-card h3{color:var(--gold)}
     }
     html += '<h2 class="section-title">Quick jumps</h2><div class="pills">';
     const jumps = [
-      "00 Master Index",
-      "01 Latin Theological Glossary",
-      "02 Theologian Directory",
+      "Master Index",
+      "Latin Theological Glossary",
+      "Theologian Directory",
       "Scripture: Explicit Angel Verses",
       "Scripture: Possible Angel Verses",
       "Scripture Catalog: Method & Notes",
-      "Thomist vs Non-Thomist Overview",
-      "Nine Choirs (T vs NT)",
+      "Thomist vs. Non-Thomist: Overview",
+      "Nine Choirs: Schools Compared",
       "Christology & Mariology",
     ];
     jumps.forEach((name) => {
@@ -1758,7 +1758,7 @@ html[data-theme="dark"] .geo-card h3{color:var(--gold)}
     if (h.indexOf("#sheet/") === 0) {
       const rest = decodeURIComponent(h.slice(7));
       const parts = rest.split("/row/");
-      const renamedSheets = {"Explicit references": "Scripture: Explicit Angel Verses", "Possible references": "Scripture: Possible Angel Verses", "Notes": "Scripture Catalog: Method & Notes", "Nine choirs (Pseudo-Dionysius)": "The Nine Choirs (Pseudo-Dionysius)", "Theologians & Models": "Theologians on the Nine Choirs", "Orderings Compared": "Choir Orderings Compared", "Key Debates & Critiques": "Debates over the Choirs", "Angelic Bodies (Theologians)": "Theologians on Angelic Bodies", "Metaphysics of Manifestation": "How Angels Appear in Bodies", "Nine Choirs (Thomist vs Non-T)": "Nine Choirs (T vs NT)", "Seven Angels (Thomist vs Non-T)": "Seven Angels (T vs NT)", "Guardians & Power (Scripture)": "Guardians & Power in Scripture", "Angelic Power Matter (T vs NT)": "Power over Matter (T vs NT)", "Angelic Power Mind (T vs NT)": "Power over the Mind (T vs NT)", "Personal Guardians Offices": "Duties of Guardian Angels", "Guardians Assignment & After": "Guardians: Assignment & Afterlife", "Personal Guardians Special": "Guardians: Special Cases", "Guardians Liturgy & Devotion": "Guardians: Liturgy & Devotion", "Will, Cult & Christ Overview": "Will, Veneration & Christ Overview", "Cosmic Choirs (T vs NT)": "The Choirs in Cosmic Governance (T vs NT)", "Elements, Weather & Species": "Angels over Elements & Weather", "Phase 14 Overview (T vs NT)": "Choirs, Illumination & Sacraments Overview", "Phase 15 Overview (T vs NT)": "Nations & Miracles Overview", "Angels, Mira & True Miracles": "Wonders vs. True Miracles", "Phase 16 Overview (T vs NT)": "Last Things & Revelation Overview", "Angels in Book of Revelation": "Angels in the Book of Revelation", "Heavenly Communion with Saints": "Angels & Saints in Heaven", "Phase 17 Overview (T vs NT)": "Magisterium & Apparitions Overview", "Dogma vs Open Debate": "Defined Dogma vs. Open Questions", "Phase 18 Overview (T vs NT)": "Souls, Pure Nature & Heresies Overview", "Angels vs Separated Souls": "Angels and the Souls of the Dead", "Angelology vs Heresies": "Angels & the Heresies", "Phase 19 Overview (T vs NT)": "Angel of the Lord & Incarnation Overview", "Malakh YHWH Passage Exegesis": "Angel of the Lord: Key Passages", "Malakh YHWH Theological Shift": "Angel of the Lord: Changing Views", "Angels & Incarnation Mystery": "Angels & the Incarnation", "Phase 20 Overview (T vs NT)": "Prayer, Daniel & Ezekiel Overview", "Future Contingents & Divination": "Angels, the Future & Divination", "Phase 21 Overview (T vs NT)": "Gospels & Acts Overview", "Gospels Angelic Exegesis": "Angels in the Gospels", "Acts Angelic Exegesis": "Angels in Acts", "Unnamed NT Angel Identities": "Who Are the Unnamed NT Angels?", "Attributes & Controversies": "Angel Attributes & Art Controversies", "Angels vs. Souls After Death": "Angels and the Souls of the Dead"};
+      const renamedSheets = {"Explicit references": "Scripture: Explicit Angel Verses", "Possible references": "Scripture: Possible Angel Verses", "Notes": "Scripture Catalog: Method & Notes", "Nine choirs (Pseudo-Dionysius)": "The Nine Choirs (Pseudo-Dionysius)", "Theologians & Models": "Theologians on the Nine Choirs", "Orderings Compared": "Choir Orderings Compared", "Key Debates & Critiques": "Debates over the Choirs", "Angelic Bodies (Theologians)": "Theologians on Angelic Bodies", "Metaphysics of Manifestation": "How Angels Appear in Bodies", "Nine Choirs (Thomist vs Non-T)": "Nine Choirs: Schools Compared", "Seven Angels (Thomist vs Non-T)": "Seven Angels: Schools Compared", "Guardians & Power (Scripture)": "Guardians & Power in Scripture", "Angelic Power Matter (T vs NT)": "Angelic Power over Matter", "Angelic Power Mind (T vs NT)": "Angelic Power over the Mind", "Personal Guardians Offices": "Duties of Guardian Angels", "Guardians Assignment & After": "Guardians: Assignment & Afterlife", "Personal Guardians Special": "Guardians: Special Cases", "Guardians Liturgy & Devotion": "Guardians: Liturgy & Devotion", "Will, Cult & Christ Overview": "Angelic Will & Devotion: Overview", "Cosmic Choirs (T vs NT)": "Choirs in Cosmic Governance", "Elements, Weather & Species": "Angels over Elements & Weather", "Phase 14 Overview (T vs NT)": "Angelic Ministry: Overview", "Phase 15 Overview (T vs NT)": "Nations & Miracles: Overview", "Angels, Mira & True Miracles": "Wonders vs. True Miracles", "Phase 16 Overview (T vs NT)": "Last Things & Revelation: Overview", "Angels in Book of Revelation": "Angels in the Book of Revelation", "Heavenly Communion with Saints": "Angels & Saints in Heaven", "Phase 17 Overview (T vs NT)": "Magisterium & Apparitions: Overview", "Dogma vs Open Debate": "Defined Dogma vs. Open Questions", "Phase 18 Overview (T vs NT)": "Souls, Nature & Heresy: Overview", "Angels vs Separated Souls": "Angels and the Souls of the Dead", "Angelology vs Heresies": "Angels & the Heresies", "Phase 19 Overview (T vs NT)": "Angel of the Lord & Incarnation: Overview", "Malakh YHWH Passage Exegesis": "Angel of the Lord: Key Passages", "Malakh YHWH Theological Shift": "Angel of the Lord: Changing Views", "Angels & Incarnation Mystery": "Angels & the Incarnation", "Phase 20 Overview (T vs NT)": "Prayer & Prophecy: Overview", "Future Contingents & Divination": "Angels, the Future & Divination", "Phase 21 Overview (T vs NT)": "Gospels & Acts: Overview", "Gospels Angelic Exegesis": "Angels in the Gospels", "Acts Angelic Exegesis": "Angels in Acts", "Unnamed NT Angel Identities": "Who Are the Unnamed NT Angels?", "Attributes & Controversies": "Angel Attributes & Art Controversies", "Angels vs. Souls After Death": "Angels and the Souls of the Dead", "00 Master Index": "Master Index", "01 Latin Theological Glossary": "Latin Theological Glossary", "02 Theologian Directory": "Theologian Directory", "Seven Angels vs Nine Choirs": "Seven Angels vs. Nine Choirs", "Thomist vs Non-Thomist Overview": "Thomist vs. Non-Thomist: Overview", "Nine Choirs (T vs NT)": "Nine Choirs: Schools Compared", "Seven Angels (T vs NT)": "Seven Angels: Schools Compared", "Angelic Bodies (Thomist vs NT)": "Angelic Bodies: Schools Compared", "Guardian Angels (T vs NT)": "Guardian Angels: Schools Compared", "Power over Matter (T vs NT)": "Angelic Power over Matter", "Power over the Mind (T vs NT)": "Angelic Power over the Mind", "Creation Timing (T vs NT)": "When Were the Angels Created?", "Creation in Grace (T vs NT)": "Were Angels Created in Grace?", "Angelic Probation (T vs NT)": "Angelic Probation", "Metaphysics Overview (T vs NT)": "Angelic Metaphysics: Overview", "Knowledge & Speech (T vs NT)": "Angelic Knowledge & Speech", "Will, Veneration & Christ Overview": "Angelic Will & Devotion: Overview", "Archangels Overview (T vs NT)": "The Archangels: Overview", "St. Michael (T vs NT)": "St. Michael the Archangel", "St. Gabriel (T vs NT)": "St. Gabriel the Archangel", "St. Raphael (T vs NT)": "St. Raphael the Archangel", "Cosmic Governance Overview": "Cosmic Governance: Overview", "The Choirs in Cosmic Governance (T vs NT)": "Choirs in Cosmic Governance", "Choirs, Illumination & Sacraments Overview": "Angelic Ministry: Overview", "Nations & Miracles Overview": "Nations & Miracles: Overview", "Last Things & Revelation Overview": "Last Things & Revelation: Overview", "Magisterium & Apparitions Overview": "Magisterium & Apparitions: Overview", "Souls, Pure Nature & Heresies Overview": "Souls, Nature & Heresy: Overview", "Angel of the Lord & Incarnation Overview": "Angel of the Lord & Incarnation: Overview", "Prayer, Daniel & Ezekiel Overview": "Prayer & Prophecy: Overview", "Gospels & Acts Overview": "Gospels & Acts: Overview"};
       if (Object.prototype.hasOwnProperty.call(renamedSheets, parts[0])) {
         parts[0] = renamedSheets[parts[0]];
         const canonical = "#sheet/" + encodeURIComponent(parts[0]) + (parts[1] ? "/row/" + parts[1] : "");
@@ -1987,7 +1987,7 @@ var fml=sh.querySelector(".meta-line"),fsm=fml&&/Sheet ([0-9]+) of/.exec(fml.tex
     var fm=M[fk];
     sh.insertAdjacentHTML("beforebegin",wrap(fk,"ang-banner ang-featured",img(fk)+'<div class="ang-banner-cap"><span class="ang-featured-label">Sacred Art</span><b>'+e(fm.depicts)+'</b><span class="ang-featured-credit">'+e(fm.artist)+(fm.date?" · "+e(fm.date):"")+'</span><span class="ang-featured-note">'+e(fm.note||fm.location||"")+'</span><span class="ang-featured-source">'+e(fm.title)+' · Select to enlarge</span></div>'));
    }else sh.insertAdjacentHTML("beforebegin",wrap(bk,"ang-banner",img(bk)));
-  var title=(sh.querySelector("h1,h2")||sh).textContent.toLowerCase();if(fsm&&(fsm[1]==="17"||fsm[1]==="18"))title+=" thomist";var sc0=content.querySelector(".scope p");if(sc0)sc0.classList.add("ang-intro");
+  var title=(sh.querySelector("h1,h2")||sh).textContent.toLowerCase();if(fsm&&(fsm[1]==="17"||fsm[1]==="18"||fsm[1]==="19"))title+=" thomist";var sc0=content.querySelector(".scope p");if(sc0)sc0.classList.add("ang-intro");
   for(var k in M){if(M[k].kind==="portrait"&&(M[k].kw||[]).some(function(w){return title.indexOf(w)>=0;})){sh.insertAdjacentHTML("afterbegin",wrap(k,"ang-port",img(k)));break;}}}
  
   if(sh&&!content.querySelector(".era-gallery")){
@@ -2217,7 +2217,7 @@ var fml=sh.querySelector(".meta-line"),fsm=fml&&/Sheet ([0-9]+) of/.exec(fml.tex
      });
    }
 
-   /* Item 6: Inline Glossary Pop-ups (from Sheet 01: 01 Latin Theological Glossary) */
+   /* Item 6: Inline Glossary Pop-ups (from Sheet 01: Latin Theological Glossary) */
    (function wireGlossary(){
      if (curSheetNum === 2) return; // Don't annotate the Glossary sheet itself
      if (!window.__W3_GLOSS__) {
@@ -2251,7 +2251,7 @@ var fml=sh.querySelector(".meta-line"),fsm=fml&&/Sheet ([0-9]+) of/.exec(fml.tex
        var escRe = function(s){ return s.replace(/[.*+?^$()|[\]\\]/g, "\\$&"); };
        var re = uniq.length ? new RegExp("\\b(" + uniq.map(function(u){ return escRe(u.kw); }).join("|") + ")\\b", "i") : null;
        var kwToGid = {}; uniq.forEach(function(u){ kwToGid[u.kw.toLowerCase()] = u.gid; });
-       window.__W3_GLOSS__ = { entries: entries, re: re, map: kwToGid, sheetName: gSheet ? gSheet.name : "01 Latin Theological Glossary" };
+       window.__W3_GLOSS__ = { entries: entries, re: re, map: kwToGid, sheetName: gSheet ? gSheet.name : "Latin Theological Glossary" };
      }
      var G = window.__W3_GLOSS__;
      if (!G.re) return;
