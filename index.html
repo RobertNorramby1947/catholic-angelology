@@ -472,6 +472,15 @@ tr.w5-row-art>td{padding:6px 10px 10px;background:transparent}
 tr.w5-row-art .card-art{max-width:760px;margin:4px auto 8px}
 tr.w5-row-art .card-art img{max-height:460px}
 </style>
+<style id="wave7-delacroix-style">
+span.w7-detail{display:block;position:relative;overflow:hidden;aspect-ratio:0.981892;width:min(100%,294.57px);margin:0 auto;flex:0 0 auto}
+tr.w5-row-art .card-art span.w7-detail{width:min(100%,451.67px)}
+.ang-banner.ang-featured span.w7-detail{width:382.94px;max-width:58%;height:auto;margin:0;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+span.w7-detail>img{position:absolute!important;display:block!important;width:183.4862%!important;height:263.1579%!important;left:-10.0917%!important;top:-153.9474%!important;max-width:none!important;max-height:none!important;object-fit:fill!important;margin:0!important;box-shadow:none!important;background:none!important;}
+@media(max-width:640px){
+ .ang-banner.ang-featured span.w7-detail{width:100%;max-width:100%;margin:0 auto;box-shadow:none}
+}
+</style>
 </head>
 <body>
 <div class="app">
@@ -1848,7 +1857,7 @@ var fs=document.createElement("div");fs.className="fs-seg";fs.setAttribute("role
 tb.parentNode.insertBefore(fs,tb);
 function fsu(){Array.prototype.forEach.call(fs.children,function(b){b.setAttribute("aria-pressed",String(b.dataset.fs===(de.getAttribute("data-font-size")||"md")));});}
 fs.addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;de.setAttribute("data-font-size",b.dataset.fs);try{localStorage.setItem("angelology-fs",b.dataset.fs);}catch(x){}fsu();});fsu();
-function img(k,cls){var m=M[k];return '<img src="'+S[k]+'" alt="'+e(m.depicts)+'" loading="lazy" data-lb="'+k+'"'+(cls?' class="'+cls+'"':'')+'>';}
+function img(k,cls){var m=M[k];out='<img src="'+S[k]+'" alt="'+e(m.depicts)+'" loading="lazy" data-lb="'+k+'"'+(cls?' class="'+cls+'"':'')+'>';return k==="w7_delacroix"?'<span class="w7-detail">'+out+'</span>':out;}
 var lb=document.createElement("div");lb.className="lightbox";lb.setAttribute("role","dialog");lb.setAttribute("aria-modal","true");lb.setAttribute("aria-label","Image viewer");
 lb.innerHTML='<div class="lb-box"><button class="lb-close" type="button" aria-label="Close">×</button><button class="lb-nav lb-prev" type="button" aria-label="Previous image">‹</button><button class="lb-nav lb-next" type="button" aria-label="Next image">›</button><div class="lb-body"></div></div>';document.body.appendChild(lb);
 var last=null,lbList=[],lbIdx=0,lbTouchX=0;
@@ -1856,7 +1865,7 @@ function renderLb(){
   var k=lbList[lbIdx];if(!k||!M[k])return;
   var m=M[k];
   var cnt=lbList.length>1?'<div class="lb-count">'+(lbIdx+1)+' / '+lbList.length+' · Swipe or use ‹ ›</div>':'';
-  lb.querySelector(".lb-body").innerHTML='<img src="'+S[k]+'" alt="'+e(m.depicts)+'"><div class="lb-cap">'+cnt+'<b>'+e(m.caption?m.caption.split(" — ")[0]:m.depicts)+'</b>'+e(m.artist)+(m.date?" · "+e(m.date):"")+'<br>License: '+e(m.license)+((k.indexOf('w4_')==0||k.indexOf('w5_')==0||k.indexOf('w6_')==0)?' · '+e(m.title):'')+(m.url?' · <a href="'+e(m.url)+'" target="_blank" rel="noopener">'+((m.sourceLabel&&m.sourceLabel!=="Wikimedia Commons")?e(m.sourceLabel):"Wikimedia Commons file")+'</a>':'')+'</div>';
+  lb.querySelector(".lb-body").innerHTML='<img src="'+S[k]+'" alt="'+e(m.depicts)+'"><div class="lb-cap">'+cnt+'<b>'+e(m.caption?m.caption.split(" — ")[0]:m.depicts)+'</b>'+e(m.artist)+(m.date?" · "+e(m.date):"")+(m.location?" · "+e(m.location):"")+'<br>License: '+e(m.license)+((k.indexOf('w4_')==0||k.indexOf('w5_')==0||k.indexOf('w6_')==0||k.indexOf('w7_')==0)?' · '+e(m.title):'')+(m.url?' · <a href="'+e(m.url)+'" target="_blank" rel="noopener">'+((m.sourceLabel&&m.sourceLabel!=="Wikimedia Commons")?e(m.sourceLabel):"Wikimedia Commons file")+'</a>':'')+'</div>';
   lb.querySelector(".lb-prev").hidden=lbList.length<2;
   lb.querySelector(".lb-next").hidden=lbList.length<2;
 }
@@ -1903,7 +1912,7 @@ function decorate(){if(busy)return;busy=true;try{
   var ac=sh.getAttribute("style")||"";var DATA=window.__EXPLORER_DATA__;
   DATA.themes.forEach(function(t){if(!th&&sh.textContent.indexOf(t.name)>=0)th=t.id;});
   var bk="b_"+(th&&M["b_"+th]?th:(th==="front"?"home":"home"));
-  var featuredSheets={"52": "w4_zechariah", "60": "w4_memling", "39": "w4_bloch", "75": "w4_lyrist", "40": "w4_statue", "70": "w6_jacob", "41": "w5_michael", "42": "w5_berruguete", "24": "w5_cavarozzi"};
+  var featuredSheets={"52": "w4_zechariah", "60": "w4_memling", "39": "w4_bloch", "75": "w4_lyrist", "40": "w4_statue", "70": "w7_delacroix", "41": "w5_michael", "42": "w5_berruguete", "24": "w5_cavarozzi"};
 var fml=sh.querySelector(".meta-line"),fsm=fml&&/Sheet ([0-9]+) of/.exec(fml.textContent||"");
    var fk=fsm&&featuredSheets[fsm[1]];
    if(fk&&M[fk]&&S[fk]){
@@ -1922,7 +1931,7 @@ var fml=sh.querySelector(".meta-line"),fsm=fml&&/Sheet ([0-9]+) of/.exec(fml.tex
     (ban||sh).insertAdjacentHTML("afterend",'<div class="era-gallery" aria-label="Era artwork gallery">'+cards+'</div>');}
   }
    /* Card artwork: show the matching embedded artwork inside its Reading Card (Sheets 83-86). */
-   var cardArt={"83": {"3": "era_priscilla", "7": "art_junius", "9": "art_bm_michael", "10": "art_pudenziana", "11": "era_smm"}, "84": {"7": "era_sinai", "8": "art_hs_bema", "9": "art_hs_seraph", "11": "era_rublev"}, "85": {"5": "era_florence", "6": "art_guariento_full", "7": "era_chartres", "8": "art_reims", "9": "art_lincoln", "12": "art_sanmarco"}, "86": {"3": "era_angelico", "4": "art_botticini_full", "6": "art_cantoria", "7": "art_sistine", "9": "art_reni_full", "10": "p_gabriel", "11": "art_teresa", "12": "era_ponte", "13": "p_michael", "14": "p_raphael", "15": "art_seven_full"}, "49": {"6": "w5_tetramorph"}, "64": {"4": "w5_francis"}, "27": {"4": "w5_kern"}, "7": {"6": "w4_angelus"}, "70": {"7": "w6_jacob"}, "13": {"5": "w6_jacob"}};
+   var cardArt={"83": {"3": "era_priscilla", "7": "art_junius", "9": "art_bm_michael", "10": "art_pudenziana", "11": "era_smm"}, "84": {"7": "era_sinai", "8": "art_hs_bema", "9": "art_hs_seraph", "11": "era_rublev"}, "85": {"5": "era_florence", "6": "art_guariento_full", "7": "era_chartres", "8": "art_reims", "9": "art_lincoln", "12": "art_sanmarco"}, "86": {"3": "era_angelico", "4": "art_botticini_full", "6": "art_cantoria", "7": "art_sistine", "9": "art_reni_full", "10": "p_gabriel", "11": "art_teresa", "12": "era_ponte", "13": "p_michael", "14": "p_raphael", "15": "art_seven_full"}, "49": {"6": "w5_tetramorph"}, "64": {"4": "w5_francis"}, "27": {"4": "w5_kern"}, "7": {"6": "w4_angelus"}, "70": {"7": "w7_delacroix"}, "13": {"5": "w7_delacroix"}};
    var cardCap={"b_home":"The Assumption of the Virgin — Francesco Botticini · c. 1475–76 · National Gallery, London","b_christ":"St Michael the Archangel — Guido Reni · c. 1636 · Santa Maria della Concezione, Rome","b_art":"Angel panel, chapel of the Carrara palace — Guariento di Arpo · 1354 · Musei Civici, Padua","b_hierarchy":"The Seven Archangels — unknown Baroque artist · 17th–18th century","p_gabriel":"St Gabriel, from The Annunciation — Peter Paul Rubens · c. 1609–10","p_michael":"St Michael the Archangel, “Quis sicut Deus” — Master of Calamarca (attrib.), Andean Baroque · c. 1680–1700","p_raphael":"St Raphael, Custos Cordubae — unknown artist, Spanish Baroque · 17th century"};
    if(sh){
     var ml=sh.querySelector(".meta-line"),sm=ml&&/Sheet (\d+) of/.exec(ml.textContent||""),sn=sm?Number(sm[1]):0,cm=cardArt[sn];
@@ -1932,7 +1941,7 @@ var fml=sh.querySelector(".meta-line"),fsm=fml&&/Sheet ([0-9]+) of/.exec(fml.tex
      var fig='<figure class="card-art" data-lbk="'+k+'" tabindex="0" role="button" aria-label="Enlarge: '+e(mm.depicts)+'">'+img(k)+'<figcaption><b>'+e(parts[0])+'</b>'+e(parts.slice(1).join(" — "))+'</figcaption></figure>';
      var top=card.querySelector(".card-top");if(top)top.insertAdjacentHTML("afterend",fig);else card.insertAdjacentHTML("afterbegin",fig);});}
     if(["49","64","27","7","70","13"].indexOf(String(sn))>=0){content.querySelectorAll("tr[data-row]").forEach(function(tr){
-     var k=cm[tr.getAttribute("data-row")];if(!k||!S[k]||!(k.indexOf("w5_")===0||k==="w6_jacob"||k==="w4_angelus"))return;
+     var k=cm[tr.getAttribute("data-row")];if(!k||!S[k]||!(k.indexOf("w5_")===0||k==="w7_delacroix"||k==="w4_angelus"))return;
      var nx=tr.nextElementSibling;if(nx&&nx.classList.contains("w5-row-art"))return;
      var mm=M[k],cap=mm.caption||mm.depicts,parts=cap.split(" — ");
      var fig='<figure class="card-art" data-lbk="'+k+'" tabindex="0" role="button" aria-label="Enlarge: '+e(mm.depicts)+'">'+img(k)+'<figcaption><b>'+e(parts[0])+'</b>'+e(parts.slice(1).join(" — "))+'</figcaption></figure>';
