@@ -447,6 +447,25 @@ html[data-theme="dark"] .cb-art{background:rgba(215,180,110,.18);color:#e6cb91;b
 .tvnt-cite{font-size:12px;color:var(--muted);margin-top:6px;padding-top:5px;border-top:1px dashed var(--line)}
 @media print{.card-portrait,.gloss-pop,.lb-nav{display:none!important}}
 </style>
+
+<style id="wave4-featured-style">
+.ang-banner.ang-featured{display:flex;align-items:center;justify-content:center;gap:28px;padding:18px 24px;line-height:1.4;background:linear-gradient(135deg,#30291f,#211d18);color:#f5efe4;margin-bottom:16px}
+.ang-banner.ang-featured img{display:block;width:auto;height:390px;max-width:58%;object-fit:contain;flex:0 1 auto;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+.ang-banner.ang-featured .ang-banner-cap{position:static;flex:1 1 240px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:12px 8px;background:none;color:#f5efe4;max-width:440px;font-size:15px;line-height:1.5}
+.ang-featured-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#e0c58f}
+.ang-banner.ang-featured .ang-banner-cap b{font-family:"EB Garamond",Georgia,serif;font-size:30px;line-height:1.12;font-weight:600;color:#fff8e9}
+.ang-featured-credit{font-family:"EB Garamond",Georgia,serif;font-size:19px;font-style:italic;color:#e6d8bd}
+.ang-featured-note{color:#e5dfd4}
+.ang-featured-source{font-size:12px;color:#c9beac;margin-top:6px}
+@media(max-width:640px){
+ .ang-banner.ang-featured{flex-direction:column;gap:0;padding:0}
+ .ang-banner.ang-featured img{width:100%;height:auto;max-width:100%;max-height:480px;flex:none;box-shadow:none;background:#211d18}
+ .ang-banner.ang-featured .ang-banner-cap{width:100%;box-sizing:border-box;padding:14px 16px 16px;gap:5px;max-width:none;font-size:13px}
+ .ang-banner.ang-featured .ang-banner-cap b{font-size:24px}
+ .ang-featured-credit{font-size:16px}
+ .ang-featured-source{margin-top:3px;font-size:11px}
+}
+</style>
 </head>
 <body>
 <div class="app">
@@ -1831,7 +1850,7 @@ function renderLb(){
   var k=lbList[lbIdx];if(!k||!M[k])return;
   var m=M[k];
   var cnt=lbList.length>1?'<div class="lb-count">'+(lbIdx+1)+' / '+lbList.length+' · Swipe or use ‹ ›</div>':'';
-  lb.querySelector(".lb-body").innerHTML='<img src="'+S[k]+'" alt="'+e(m.depicts)+'"><div class="lb-cap">'+cnt+'<b>'+e(m.caption?m.caption.split(" — ")[0]:m.depicts)+'</b>'+e(m.artist)+(m.date?" · "+e(m.date):"")+'<br>License: '+e(m.license)+(m.url?' · <a href="'+e(m.url)+'" target="_blank" rel="noopener">Wikimedia Commons file</a>':'')+'</div>';
+  lb.querySelector(".lb-body").innerHTML='<img src="'+S[k]+'" alt="'+e(m.depicts)+'"><div class="lb-cap">'+cnt+'<b>'+e(m.caption?m.caption.split(" — ")[0]:m.depicts)+'</b>'+e(m.artist)+(m.date?" · "+e(m.date):"")+'<br>License: '+e(m.license)+(k.indexOf('w4_')==0?' · '+e(m.title):'')+(m.url?' · <a href="'+e(m.url)+'" target="_blank" rel="noopener">Wikimedia Commons file</a>':'')+'</div>';
   lb.querySelector(".lb-prev").hidden=lbList.length<2;
   lb.querySelector(".lb-next").hidden=lbList.length<2;
 }
@@ -1866,7 +1885,7 @@ function wrap(k,cls,inner){return '<div class="'+cls+'" data-lbk="'+k+'" tabinde
 function linkifyUrls(){var w=document.createTreeWalker(content,NodeFilter.SHOW_TEXT,null),ns=[];while(w.nextNode()){var n=w.currentNode;if((/https?:\/\//.test(n.nodeValue)||/\[[^\]]+\]\(https?:\/\//.test(n.nodeValue))&&!(n.parentElement&&n.parentElement.closest("a")))ns.push(n);}
  ns.forEach(function(n){var t=n.nodeValue,re=/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)|(https?:\/\/[^\s]+)/g,f=document.createDocumentFragment(),last=0,m;while((m=re.exec(t))){f.appendChild(document.createTextNode(t.slice(last,m.index)));var a=document.createElement("a");a.className="cite-link";a.target="_blank";a.rel="noopener noreferrer";if(m[2]){a.href=m[2];a.textContent=m[1];last=m.index+m[0].length;}else{var u=m[3].replace(/[.,;:]+$/,"");a.href=u;a.textContent=u;last=m.index+u.length;}f.appendChild(a);}
  f.appendChild(document.createTextNode(t.slice(last)));n.parentNode.replaceChild(f,n);});}var content=document.getElementById("content"),busy=false;
-function credits(){var r="";Object.keys(M).forEach(function(k){var m=M[k];r+='<tr><td>'+e(m.depicts)+'</td><td>'+e(m.artist)+'</td><td>'+e(m.date)+'</td><td>'+(m.url?'<a href="https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia" target="_blank" rel="noopener">'+e(m.license)+'</a>':e(m.license))+'</td><td>'+(m.url?'<a href="'+e(m.url)+'" target="_blank" rel="noopener">Commons</a>':'—')+'</td></tr>';});
+function credits(){var r="";Object.keys(M).forEach(function(k){var m=M[k];r+='<tr><td>'+e(m.depicts)+'</td><td>'+e(m.artist)+'</td><td>'+e(m.date)+'</td><td>'+(m.url?'<a href="https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia" target="_blank" rel="noopener">'+e(m.license)+'</a>':e(m.license))+'</td><td>'+(m.url?'<a href="'+e(m.url)+'" target="_blank" rel="noopener">Commons</a>':(k.indexOf("w4_")==0?e(m.title):'—'))+'</td></tr>';});
 return '<details class="img-credits" id="img-credits"><summary>Image &amp; Font Credits</summary><div class="tw"><table><thead><tr><th>Image</th><th>Artist</th><th>Date</th><th>License</th><th>Source</th></tr></thead><tbody>'+r+'</tbody></table></div><p>Headings are set in <b>EB Garamond</b> by Georg Duffner and Octavio Pardo, used under the <a href="https://openfontlicense.org" target="_blank" rel="noopener">SIL Open Font License 1.1</a> (subset embedded).</p></details>';}
 function decorate(){if(busy)return;busy=true;try{
  var hero=content.querySelector(".hero");
@@ -1878,7 +1897,13 @@ function decorate(){if(busy)return;busy=true;try{
   var ac=sh.getAttribute("style")||"";var DATA=window.__EXPLORER_DATA__;
   DATA.themes.forEach(function(t){if(!th&&sh.textContent.indexOf(t.name)>=0)th=t.id;});
   var bk="b_"+(th&&M["b_"+th]?th:(th==="front"?"home":"home"));
-  sh.insertAdjacentHTML("beforebegin",wrap(bk,"ang-banner",img(bk)));
+  var featuredSheets={"52": "w4_zechariah", "60": "w4_memling", "39": "w4_bloch", "75": "w4_lyrist", "40": "w4_statue", "70": "w4_angelus"};
+var fml=sh.querySelector(".meta-line"),fsm=fml&&/Sheet ([0-9]+) of/.exec(fml.textContent||"");
+   var fk=fsm&&featuredSheets[fsm[1]];
+   if(fk&&M[fk]&&S[fk]){
+    var fm=M[fk];
+    sh.insertAdjacentHTML("beforebegin",wrap(fk,"ang-banner ang-featured",img(fk)+'<div class="ang-banner-cap"><span class="ang-featured-label">Sacred Art</span><b>'+e(fm.depicts)+'</b><span class="ang-featured-credit">'+e(fm.artist)+(fm.date?" · "+e(fm.date):"")+'</span><span class="ang-featured-note">'+e(fm.note)+'</span><span class="ang-featured-source">From the collection of The Earl of Sodor · Select to enlarge</span></div>'));
+   }else sh.insertAdjacentHTML("beforebegin",wrap(bk,"ang-banner",img(bk)));
   var title=(sh.querySelector("h1,h2")||sh).textContent.toLowerCase();var sc0=content.querySelector(".scope p");if(sc0)sc0.classList.add("ang-intro");
   for(var k in M){if(M[k].kind==="portrait"&&(M[k].kw||[]).some(function(w){return title.indexOf(w)>=0;})){sh.insertAdjacentHTML("afterbegin",wrap(k,"ang-port",img(k)));break;}}}
  
