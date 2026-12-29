@@ -489,6 +489,26 @@ span.w7-detail>img{position:absolute!important;display:block!important;width:183
 .pills{flex-wrap:wrap}
 .pills .pill{max-width:100%;white-space:normal;overflow-wrap:anywhere}
 </style>
+<style id="wave10-table-layout">
+@media screen{
+ #content{min-width:0}
+ #content .notes{grid-template-columns:minmax(0,1fr)}
+ #content .kv{grid-template-columns:minmax(140px,240px) minmax(0,1fr)}
+ #content .notes>*,#content .kv>*{min-width:0;max-width:100%}
+ #content .kv .v{overflow-wrap:anywhere}
+ .table-wrap,.tw,.w10-table-scroll{box-sizing:border-box;max-width:100%;min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+ #content div:has(> .table-wrap),#content div:has(> .w10-table-scroll){min-width:0;max-width:100%}
+ tr.w10-row-art .card-art{position:sticky;left:0;width:min(100%,760px,calc(100vw - 400px));margin:4px 0 8px 0;z-index:4;box-sizing:border-box}
+}
+@media screen and (min-width:900px){
+ .app{grid-template-columns:300px minmax(0,1fr)}
+}
+@media screen and (max-width:899px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ #content .kv{grid-template-columns:minmax(0,1fr)}
+ tr.w10-row-art .card-art{width:min(100%,calc(100vw - 52px))}
+}
+</style>
 </head>
 <body>
 <div class="app">
@@ -1879,7 +1899,7 @@ function renderLb(){
   var k=lbList[lbIdx];if(!k||!M[k])return;
   var m=M[k];
   var cnt=lbList.length>1?'<div class="lb-count">'+(lbIdx+1)+' / '+lbList.length+' · Swipe or use ‹ ›</div>':'';
-  lb.querySelector(".lb-body").innerHTML='<img src="'+S[k]+'" alt="'+e(m.depicts)+'"><div class="lb-cap">'+cnt+'<b>'+e(m.caption?m.caption.split(" — ")[0]:m.depicts)+'</b>'+e(m.artist)+(m.date?" · "+e(m.date):"")+(m.location?" · "+e(m.location):"")+'<br>License: '+e(m.license)+((k.indexOf('w4_')==0||k.indexOf('w5_')==0||k.indexOf('w6_')==0||k.indexOf('w7_')==0)?' · '+e(m.title):'')+(m.url?' · <a href="'+e(m.url)+'" target="_blank" rel="noopener">'+((m.sourceLabel&&m.sourceLabel!=="Wikimedia Commons")?e(m.sourceLabel):"Wikimedia Commons file")+'</a>':'')+'</div>';
+  lb.querySelector(".lb-body").innerHTML='<img src="'+S[k]+'" alt="'+e(m.depicts)+'"><div class="lb-cap">'+cnt+'<b>'+e(m.caption?m.caption.split(" — ")[0]:m.depicts)+'</b>'+e(m.artist)+(m.date?" · "+e(m.date):"")+(m.location?" · "+e(m.location):"")+'<br>License: '+e(m.license)+((k.indexOf('w4_')==0||k.indexOf('w5_')==0||k.indexOf('w6_')==0||k.indexOf('w7_')==0||k.indexOf('w10_')==0)?' · '+e(m.title):'')+(m.url?' · <a href="'+e(m.url)+'" target="_blank" rel="noopener">'+((m.sourceLabel&&m.sourceLabel!=="Wikimedia Commons")?e(m.sourceLabel):"Wikimedia Commons file")+'</a>':'')+'</div>';
   lb.querySelector(".lb-prev").hidden=lbList.length<2;
   lb.querySelector(".lb-next").hidden=lbList.length<2;
 }
@@ -1945,7 +1965,7 @@ var fml=sh.querySelector(".meta-line"),fsm=fml&&/Sheet ([0-9]+) of/.exec(fml.tex
     (ban||sh).insertAdjacentHTML("afterend",'<div class="era-gallery" aria-label="Era artwork gallery">'+cards+'</div>');}
   }
    /* Card artwork: show the matching embedded artwork inside its Reading Card (Sheets 83-86). */
-   var cardArt={"83": {"3": "era_priscilla", "7": "art_junius", "9": "art_bm_michael", "10": "art_pudenziana", "11": "era_smm"}, "84": {"7": "era_sinai", "8": "art_hs_bema", "9": "art_hs_seraph", "11": "era_rublev"}, "85": {"5": "era_florence", "6": "art_guariento_full", "7": "era_chartres", "8": "art_reims", "9": "art_lincoln", "12": "art_sanmarco"}, "86": {"3": "era_angelico", "4": "art_botticini_full", "6": "art_cantoria", "7": "art_sistine", "9": "art_reni_full", "10": "p_gabriel", "11": "art_teresa", "12": "era_ponte", "13": "p_michael", "14": "p_raphael", "15": "art_seven_full"}, "49": {"6": "w5_tetramorph"}, "64": {"4": "w5_francis"}, "27": {"4": "w5_kern"}, "7": {"6": "w4_angelus"}, "70": {"7": "w7_delacroix"}, "13": {"5": "w7_delacroix"}};
+   var cardArt={"83": {"3": "era_priscilla", "7": "art_junius", "9": "art_bm_michael", "10": "art_pudenziana", "11": "era_smm", "8": "w10_sariguzel"}, "84": {"7": "era_sinai", "8": "art_hs_bema", "9": "art_hs_seraph", "11": "era_rublev"}, "85": {"5": "era_florence", "6": "art_guariento_full", "7": "era_chartres", "8": "art_reims", "9": "art_lincoln", "12": "art_sanmarco", "13": "w10_barton"}, "86": {"3": "era_angelico", "4": "art_botticini_full", "6": "art_cantoria", "7": "art_sistine", "9": "art_reni_full", "10": "p_gabriel", "11": "art_teresa", "12": "era_ponte", "13": "p_michael", "14": "p_raphael", "15": "art_seven_full"}, "49": {"6": "w5_tetramorph"}, "64": {"4": "w5_francis"}, "27": {"4": "w5_kern"}, "7": {"6": "w4_angelus"}, "70": {"7": "w7_delacroix"}, "13": {"5": "w7_delacroix"}};
    var cardCap={"b_home":"The Assumption of the Virgin — Francesco Botticini · c. 1475–76 · National Gallery, London","b_christ":"St Michael the Archangel — Guido Reni · c. 1636 · Santa Maria della Concezione, Rome","b_art":"Angel panel, chapel of the Carrara palace — Guariento di Arpo · 1354 · Musei Civici, Padua","b_hierarchy":"The Seven Archangels — unknown Baroque artist · 17th–18th century","p_gabriel":"St Gabriel, from The Annunciation — Peter Paul Rubens · c. 1609–10","p_michael":"St Michael the Archangel, “Quis sicut Deus” — Master of Calamarca (attrib.), Andean Baroque · c. 1680–1700","p_raphael":"St Raphael, Custos Cordubae — unknown artist, Spanish Baroque · 17th century"};
    if(sh){
     var ml=sh.querySelector(".meta-line"),sm=ml&&/Sheet (\d+) of/.exec(ml.textContent||""),sn=sm?Number(sm[1]):0,cm=cardArt[sn];
@@ -1954,12 +1974,12 @@ var fml=sh.querySelector(".meta-line"),fsm=fml&&/Sheet ([0-9]+) of/.exec(fml.tex
      var mm=M[k],cap=mm.caption||cardCap[k]||mm.depicts,parts=cap.split(" — ");
      var fig='<figure class="card-art" data-lbk="'+k+'" tabindex="0" role="button" aria-label="Enlarge: '+e(mm.depicts)+'">'+img(k)+'<figcaption><b>'+e(parts[0])+'</b>'+e(parts.slice(1).join(" — "))+'</figcaption></figure>';
      var top=card.querySelector(".card-top");if(top)top.insertAdjacentHTML("afterend",fig);else card.insertAdjacentHTML("afterbegin",fig);});}
-    if(["49","64","27","7","70","13"].indexOf(String(sn))>=0){content.querySelectorAll("tr[data-row]").forEach(function(tr){
-     var k=cm[tr.getAttribute("data-row")];if(!k||!S[k]||!(k.indexOf("w5_")===0||k==="w7_delacroix"||k==="w4_angelus"))return;
+    if(["49","64","27","7","70","13","83","85"].indexOf(String(sn))>=0){content.querySelectorAll("tr[data-row]").forEach(function(tr){
+     var k=cm[tr.getAttribute("data-row")];if(!k||!S[k]||!(k.indexOf("w5_")===0||k==="w7_delacroix"||k==="w4_angelus"||k.indexOf("w10_")===0))return;
      var nx=tr.nextElementSibling;if(nx&&nx.classList.contains("w5-row-art"))return;
      var mm=M[k],cap=mm.caption||mm.depicts,parts=cap.split(" — ");
      var fig='<figure class="card-art" data-lbk="'+k+'" tabindex="0" role="button" aria-label="Enlarge: '+e(mm.depicts)+'">'+img(k)+'<figcaption><b>'+e(parts[0])+'</b>'+e(parts.slice(1).join(" — "))+'</figcaption></figure>';
-     tr.insertAdjacentHTML("afterend",'<tr class="w5-row-art"><td colspan="'+tr.children.length+'">'+fig+'</td></tr>');});}
+     tr.insertAdjacentHTML("afterend",'<tr class="'+ (k.indexOf("w10_")===0?"w5-row-art w10-row-art":"w5-row-art") +'"><td colspan="'+tr.children.length+'">'+fig+'</td></tr>');});}
    }
 
 
@@ -2271,5 +2291,37 @@ decorate();
 })();
 </script>
 <script>(function(){var d=document.documentElement;try{var a=localStorage.getItem("angelology-theme2");d.setAttribute("data-theme",a||"parchment");}catch(e){d.setAttribute("data-theme","parchment");}var b=document.getElementById("themeBtn");if(b)b.textContent="Theme: "+{parchment:"Parchment",light:"Light",dark:"Dark"}[d.getAttribute("data-theme")];})();</script>
+<script>(function(){
+ var c=document.getElementById("content");if(!c)return;
+ var M=null;
+ function run(){
+  c.querySelectorAll("table").forEach(function(t){
+   if(t.closest(".table-wrap,.tw,.w10-table-scroll"))return;
+   var w=document.createElement("div");w.className="w10-table-scroll";
+   t.parentNode.insertBefore(w,t);w.appendChild(t);
+  });
+  var fs=c.querySelectorAll('figure.card-art[data-lbk^="w10_"]');
+  if(!fs.length)return;
+  if(!M)M=window.__ANG_ART_DATA__||window.__ANG_ART_DATA__;
+  fs.forEach(function(f){
+   var k=f.getAttribute("data-lbk"),m=M[k],cap=f.querySelector("figcaption");
+   if(!m||!cap||cap.querySelector(".w10-source"))return;
+   var s=document.createElement("span");s.className="w10-source";s.style.display="block";
+   function link(url,text){var a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";a.textContent=text;return a;}
+   s.appendChild(document.createTextNode("Source: "));
+   s.appendChild(link(m.url,"Wikimedia Commons"));
+   s.appendChild(document.createTextNode(" · License: "));
+   s.appendChild(link(m.licenseUrl,m.license));
+   cap.appendChild(s);
+  });
+ }
+ ["click","keydown"].forEach(function(ev){
+  document.addEventListener(ev,function(e){
+   if(e.target.closest&&e.target.closest(".w10-source a"))e.stopPropagation();
+  },true);
+ });
+ new MutationObserver(run).observe(c,{childList:true,subtree:true});
+ run();
+})();</script>
 </body>
 </html>
