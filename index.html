@@ -17,7 +17,7 @@
 <meta name="twitter:description" content="Interactive Catholic Angelology reference covering Scripture, the nine choirs, Thomist and scholastic theology, and primary sources. By The Earl of Sodor.">
 <meta name="twitter:image" content="https://robertnorramby1947.github.io/catholic-angelology/og-preview.jpg">
 
-<meta name="description" content="Offline explorer of all 88 sheets of Catholic_Angelology_Mastersheet.xlsx. Prepared for The Earl of Sodor.">
+<meta name="description" content="Offline explorer of all 89 sheets of Catholic_Angelology_Mastersheet.xlsx. Prepared for The Earl of Sodor.">
 <style>
 
 :root {
@@ -446,6 +446,72 @@ html[data-theme="dark"] .cb-art{background:rgba(215,180,110,.18);color:#e6cb91;b
 .tvnt-case-jump{font-family:ui-sans-serif,system-ui,sans-serif;font-size:11.5px;font-weight:600;color:var(--gold);background:none;border:none;padding:0;cursor:pointer;text-decoration:underline}
 .tvnt-cite{font-size:12px;color:var(--muted);margin-top:6px;padding-top:5px;border-top:1px dashed var(--line)}
 @media print{.card-portrait,.gloss-pop,.lb-nav{display:none!important}}
+
+/* === Wave 15: Primary-Source Quote Anthology === */
+.anth-intro { background: var(--card, #fffdf8); border: 1px solid var(--line, #e2d8c8); border-left: 4px solid #5B3A29; border-radius: 10px; padding: 14px 18px; margin: 0 0 16px; font-size: .95rem; line-height: 1.6; }
+.anth-credits { font-size: .82rem; color: var(--muted); margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line, #e2d8c8); }
+.anth-controls { background: var(--card, #fffdf8); border: 1px solid var(--line, #e2d8c8); border-radius: 10px; padding: 12px 14px; margin: 0 0 18px; display: flex; flex-direction: column; gap: 10px; }
+.anth-ctrl-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.anth-ctrl-row input[type="search"], .anth-ctrl-row select { padding: 7px 10px; border: 1px solid var(--line, #e2d8c8); border-radius: 8px; background: var(--paper, #f7f3eb); color: var(--ink, #1c2430); font: inherit; font-size: .9rem; min-width: 180px; }
+.anth-ctrl-row input[type="search"] { flex: 1 1 220px; }
+.anth-btn { padding: 6px 11px; border: 1px solid var(--line, #e2d8c8); border-radius: 8px; background: var(--paper, #f7f3eb); color: var(--ink, #1c2430); font: inherit; font-size: .84rem; cursor: pointer; }
+.anth-btn:hover { border-color: #5B3A29; }
+.anth-topics { display: flex; flex-wrap: wrap; gap: 6px; }
+.anth-topic-pill { padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line, #e2d8c8); background: var(--paper, #f7f3eb); color: var(--ink, #1c2430); font: inherit; font-size: .82rem; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+.anth-topic-pill:hover { border-color: #5B3A29; }
+.anth-topic-pill.active { background: #5B3A29; color: #fff; border-color: #5B3A29; }
+.anth-status { font-size: .84rem; color: var(--muted); margin: 0 0 12px; }
+.anth-section { margin: 0 0 26px; }
+.anth-section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; border-bottom: 2px solid #5B3A29; padding-bottom: 6px; margin: 0 0 14px; }
+.anth-section-head h2 { margin: 0; font-size: 1.25rem; color: var(--ink, #1c2430); }
+.anth-section-count { font-size: .84rem; color: var(--muted); }
+.anth-list { display: flex; flex-direction: column; gap: 14px; }
+.quote-card { background: var(--card, #fffdf8); border: 1px solid var(--line, #e2d8c8); border-radius: 10px; padding: 16px 18px; scroll-margin-top: 76px; }
+.quote-card.highlight { outline: 2px solid #B8860B; box-shadow: 0 0 0 4px rgba(184,134,11,.18); }
+.qc-head { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 10px; }
+.qc-portrait { width: 46px; height: 46px; flex: 0 0 46px; border-radius: 50%; overflow: hidden; border: 1.5px solid var(--line, #e2d8c8); padding: 0; background: var(--paper, #f7f3eb); cursor: pointer; }
+.qc-portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.qc-meta { flex: 1 1 auto; min-width: 0; }
+.qc-top-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
+.qc-author { font-weight: 700; font-size: 1.04rem; color: var(--ink, #1c2430); }
+.qc-author-btn { background: none; border: none; padding: 0; font: inherit; font-weight: 700; font-size: 1.04rem; color: var(--navy, #1B365D); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; cursor: pointer; text-align: left; }
+[data-theme="dark"] .qc-author-btn { color: #93C5FD; }
+.qc-school { font-size: .78rem; padding: 2px 8px; border-radius: 999px; background: rgba(91,58,41,.11); color: var(--ink, #1c2430); border: 1px solid rgba(91,58,41,.25); }
+[data-theme="dark"] .qc-school { background: rgba(180,130,95,.18); border-color: rgba(180,130,95,.35); }
+.qc-qid { margin-left: auto; font-size: .76rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); }
+.qc-work { font-size: .92rem; color: var(--muted); margin-top: 2px; }
+.qc-work em { font-style: italic; color: var(--ink, #1c2430); }
+.anth-en { margin: 10px 0 12px; padding: 10px 14px; border-left: 3px solid #5B3A29; background: rgba(91,58,41,.035); border-radius: 0 6px 6px 0; font-size: 1.03rem; line-height: 1.68; white-space: pre-line; color: var(--ink, #1c2430); }
+[data-theme="dark"] .anth-en { background: rgba(255,255,255,.03); }
+.anth-orig { margin: 8px 0 10px; border: 1px solid var(--line, #e2d8c8); border-radius: 8px; background: var(--paper, #f7f3eb); }
+.anth-orig > summary { padding: 7px 12px; cursor: pointer; font-size: .86rem; font-weight: 600; color: var(--muted); list-style: none; display: flex; align-items: center; gap: 6px; user-select: none; }
+.anth-orig > summary::-webkit-details-marker { display: none; }
+.anth-orig > summary::before { content: "▸"; display: inline-block; transition: transform .15s; font-size: .8rem; }
+.anth-orig[open] > summary::before { transform: rotate(90deg); }
+.anth-orig[open] > summary { border-bottom: 1px solid var(--line, #e2d8c8); color: var(--ink, #1c2430); }
+.anth-orig-text { margin: 0; padding: 10px 14px; font-style: italic; font-size: .95rem; line-height: 1.62; color: var(--ink, #1c2430); }
+.anth-no-orig { font-size: .82rem; color: var(--muted); font-style: italic; margin: 4px 0 8px; }
+.qc-foot { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--line, #e2d8c8); font-size: .82rem; }
+.qc-sources { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; color: var(--muted); }
+.qc-sources a { color: var(--navy, #1B365D); text-decoration: underline; word-break: break-word; }
+[data-theme="dark"] .qc-sources a { color: #93C5FD; }
+.qc-related { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.qc-rel-label { color: var(--muted); font-size: .78rem; margin-right: 2px; }
+.anth-rel { padding: 3px 8px; font-size: .77rem; border-radius: 999px; border: 1px solid var(--line, #e2d8c8); background: var(--paper, #f7f3eb); color: var(--ink, #1c2430); cursor: pointer; font-family: inherit; }
+.anth-rel:hover { border-color: #5B3A29; }
+@media (max-width: 600px) {
+  .quote-card { padding: 13px 14px; }
+  .anth-en { padding: 8px 11px; font-size: .98rem; }
+  .qc-qid { margin-left: 0; }
+}
+@media print {
+  .anth-controls { display: none !important; }
+  .quote-card { break-inside: avoid; page-break-inside: avoid; border: 1px solid #bbb; background: #fff !important; color: #111 !important; }
+  .anth-en, .anth-orig-text, .qc-author, .qc-work, .qc-work em, .anth-orig > summary { color: #111 !important; }
+  .anth-en { background: #faf8f4 !important; }
+  .anth-rel { border: 1px solid #ccc; }
+}
+
 </style>
 
 <style id="wave4-featured-style">
@@ -550,7 +616,7 @@ html[data-theme="dark"] .geo-card h3{color:var(--gold)}
     <div class="side-head">
       <div class="side-kicker">Prepared for The Earl of Sodor</div>
       <div class="side-title">Catholic Angelology Explorer</div>
-      <div class="side-sub">88 sheets · Catholic_Angelology_Mastersheet.xlsx</div>
+      <div class="side-sub">89 sheets · Catholic_Angelology_Mastersheet.xlsx</div>
     </div>
     <div class="side-filter"><input id="sideFilter" type="search" placeholder="Filter sheets…" aria-label="Filter sheets"></div>
     <nav class="side-nav" id="sideNav"></nav>
@@ -560,7 +626,7 @@ html[data-theme="dark"] .geo-card h3{color:var(--gold)}
     <header class="topbar">
       <button class="icon-btn" id="menuBtn" aria-label="Open sheet list">☰</button>
       <div class="search-wrap">
-        <input class="global-search" id="globalSearch" type="search" placeholder="Search all 88 sheets…" aria-label="Search all sheets" autocomplete="off">
+        <input class="global-search" id="globalSearch" type="search" placeholder="Search all 89 sheets…" aria-label="Search all sheets" autocomplete="off">
         <div class="search-panel" id="searchPanel" role="listbox"></div>
       </div>
       <button class="ghost-btn" id="themeBtn" type="button">Light / Dark</button>
@@ -568,7 +634,7 @@ html[data-theme="dark"] .geo-card h3{color:var(--gold)}
     <main class="content" id="content"></main>
   </div>
 </div>
-<script src="data.js?v=14"></script><script src="images.js?v=w14-b7c5f1b4"></script><script id="explorer-data" type="application/json"></script>
+<script src="data.js?v=15"></script><script src="images.js?v=w14-b7c5f1b4"></script><script id="explorer-data" type="application/json"></script>
 <script>
 
 (function () {
@@ -1361,6 +1427,7 @@ html[data-theme="dark"] .geo-card h3{color:var(--gold)}
         else if (b.type === "extras") walk(b.blocks);
         else if (b.type === "kv" || b.type === "heading" || b.type === "prose") n += 1;
         else if (b.type === "sourceNotes") n += b.rows.length;
+        else if (b.type === "anthology") n += (b.quotes || []).length;
       });
     }
     walk(sheet.blocks);
@@ -1427,6 +1494,10 @@ html[data-theme="dark"] .geo-card h3{color:var(--gold)}
         addDoc(sheet, b.r, b.type === "heading" ? "Heading" : "Note", b.text);
       } else if (b.type === "sourceNotes") {
         b.rows.forEach((row) => addDoc(sheet, row.r, "Index note", row.cells.map((c) => c.v).join(" — ")));
+      } else if (b.type === "anthology") {
+        (b.quotes || []).forEach((q) => {
+          addDoc(sheet, q.r, q.qid + " · " + q.author, [q.topic, q.author, q.school, q.work, q.citation, q.english, q.original].filter(Boolean).join(" · "));
+        });
       }
     });
   }
@@ -1635,11 +1706,11 @@ html[data-theme="dark"] .geo-card h3{color:var(--gold)}
     const k = DATA.kpis;
     let html = '<section class="hero"><div class="kicker">Catholic Angelology · Offline explorer</div>';
     html += "<h1>Catholic Angelology Explorer</h1>";
-    html += "<p>All 88 sheets of <em>Catholic_Angelology_Mastersheet.xlsx</em>, searchable and readable on a phone or a computer. Prepared for " + esc(DATA.preparedFor) + ".</p></section>";
+    html += "<p>All " + k.sheets + " sheets of <em>Catholic_Angelology_Mastersheet.xlsx</em>, searchable and readable on a phone or a computer. Prepared for " + esc(DATA.preparedFor) + ".</p></section>";
     html += '<div class="kpi-grid">';
     const cards = [
       [k.sheets, "Sheets in the workbook"],
-      [k.indexedRows.toLocaleString(), "Rows across the 87 indexed sheets"],
+      [k.indexedRows.toLocaleString(), "Rows across the " + k.indexedSheets + " indexed sheets"],
       [k.explicit, "Explicit Scripture verses"],
       [k.possible, "Possible Scripture verses"],
       [k.glossary, "Latin, Greek & Hebrew glossary terms"],
@@ -1649,7 +1720,7 @@ html[data-theme="dark"] .geo-card h3{color:var(--gold)}
       html += '<div class="kpi"><div class="n">' + n + '</div><div class="l">' + esc(l) + "</div></div>";
     });
     html += "</div>";
-    html += '<h2 class="section-title">Seven thematic groups</h2><div class="theme-grid">';
+    html += '<h2 class="section-title">Eight thematic groups</h2><div class="theme-grid">';
     themes.forEach((t) => {
       const legend = (t.legend || "").split("\n").slice(1).join("\n");
       html += '<button class="theme-card" data-theme="' + t.id + '" style="--accent:#' + t.color + '"><h3>' + esc(t.name) + "</h3><p>" + esc(legend) + '</p><div class="count">' + t.count + " sheets · click to list them</div></button>";
@@ -1671,6 +1742,7 @@ html[data-theme="dark"] .geo-card h3{color:var(--gold)}
       "Master Index",
       "Latin Theological Glossary",
       "Theologian Directory",
+      "Primary-Source Quote Anthology",
       "Scripture: Explicit Angel Verses",
       "Scripture: Possible Angel Verses",
       "Scripture Catalog: Method & Notes",
@@ -1684,6 +1756,162 @@ html[data-theme="dark"] .geo-card h3{color:var(--gold)}
     html += "</div>";
     html += '<p class="footer">Prepared for ' + esc(DATA.preparedFor) + " · Source: " + esc(DATA.source) + " · Works offline, with no external libraries.</p>";
     content.innerHTML = html;
+  }
+
+
+  function renderAnthology(sheet) {
+    const block = (sheet.blocks || []).find((b) => b.type === "anthology");
+    if (!block) return "";
+    const quotes = block.quotes || [];
+    const topics = block.topics || [];
+    if (!state.anthTopic) state.anthTopic = "ALL";
+    if (!state.anthAuthor) state.anthAuthor = "ALL";
+    if (typeof state.anthFilter !== "string") state.anthFilter = "";
+
+    const authorsMap = new Map();
+    quotes.forEach((q) => authorsMap.set(q.author, (authorsMap.get(q.author) || 0) + 1));
+    const authorsSorted = [...authorsMap.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+
+    const qToks = tokens(state.anthFilter);
+    const filtered = quotes.filter((q) => {
+      if (state.anthTopic !== "ALL" && q.topic !== state.anthTopic) return false;
+      if (state.anthAuthor !== "ALL" && q.author !== state.anthAuthor) return false;
+      if (qToks.length) {
+        const hay = (q.topic + " " + q.author + " " + q.school + " " + q.work + " " + q.citation + " " + q.english + " " + (q.original || "")).toLowerCase();
+        if (!qToks.every((t) => hay.includes(t))) return false;
+      }
+      return true;
+    });
+
+    const S = window.__ANG_ART_SRC__ || (function(){ try { return JSON.parse(document.getElementById("ang-art-src").textContent); } catch(e){ return {}; } })();
+    const M = window.__ANG_ART_DATA__ || (function(){ try { return JSON.parse(document.getElementById("ang-art-data").textContent); } catch(e){ return {}; } })();
+
+    let html = '<div class="anth-intro">';
+    html += '<p style="margin:0"><strong>Primary-Source Quote Anthology.</strong> ' + quotes.length + ' verbatim passages across ' + topics.length + ' topics from Sacred Scripture, the Church Fathers, Scholastic theologians (Thomist and non-Thomist), Ecumenical Councils, and the Magisterium. The English translation is shown as the main text; expand any original-language box below a quote to read the verified Latin or Greek text. No editorial conclusions are added.</p>';
+    html += '<div class="anth-credits"><strong>Translations &amp; original texts:</strong> Douay-Rheims &amp; Clementine Vulgate (drbo.org); St. Thomas Aquinas, English Dominican Fathers 1920 (newadvent.org) &amp; Corpus Thomisticum; Nicene &amp; Post-Nicene Fathers / Ante-Nicene Fathers (newadvent.org); Pseudo-Dionysius, John Parker 1897 (ccel.org); St. Augustine Latin (The Latin Library); St. Bonaventure (wrootpress.com); Bl. John Duns Scotus (Logic Museum); Ecumenical Councils &amp; Magisterium (papalencyclicals.net, inters.org, vatican.va, preces-latinae.org). <em>Print note:</em> originals print in their current expanded/collapsed state (use "Expand all originals" before printing for a bilingual printout).</div>';
+    html += '</div>';
+
+    html += '<div class="anth-controls">';
+    html += '<div class="anth-ctrl-row">';
+    html += '<input type="search" id="anthSearch" placeholder="Filter passages by word, citation, or Latin/Greek…" value="' + esc(state.anthFilter) + '">';
+    html += '<select id="anthAuthor" aria-label="Filter by author"><option value="ALL">All authors (' + authorsSorted.length + ')</option>';
+    authorsSorted.forEach(([a, c]) => {
+      html += '<option value="' + esc(a) + '"' + (state.anthAuthor === a ? ' selected' : '') + '>' + esc(a) + ' (' + c + ')</option>';
+    });
+    html += '</select>';
+    html += '<button type="button" class="anth-btn" id="anthExpandAll">Expand all originals</button>';
+    html += '<button type="button" class="anth-btn" id="anthCollapseAll">Collapse all originals</button>';
+    if (state.anthTopic !== "ALL" || state.anthAuthor !== "ALL" || state.anthFilter) {
+      html += '<button type="button" class="anth-btn" id="anthReset">Reset filters</button>';
+    }
+    html += '</div>';
+
+    html += '<div class="anth-topics">';
+    html += '<button type="button" class="anth-topic-pill' + (state.anthTopic === "ALL" ? ' active' : '') + '" data-anth-topic="ALL">All Topics (' + quotes.length + ')</button>';
+    topics.forEach((t) => {
+      const cnt = quotes.filter((q) => q.topic === t).length;
+      html += '<button type="button" class="anth-topic-pill' + (state.anthTopic === t ? ' active' : '') + '" data-anth-topic="' + esc(t) + '">' + esc(t) + ' (' + cnt + ')</button>';
+    });
+    html += '</div></div>';
+
+    html += '<div class="anth-status">Showing <strong>' + filtered.length + '</strong> of ' + quotes.length + ' verbatim passages</div>';
+
+    if (!filtered.length) {
+      html += '<div class="scope"><p>No passages match the current filter.</p></div>';
+      return html;
+    }
+
+    const visibleTopics = topics.filter((t) => filtered.some((q) => q.topic === t));
+    visibleTopics.forEach((topic) => {
+      const list = filtered.filter((q) => q.topic === topic);
+      html += '<section class="anth-section" data-topic="' + esc(topic) + '">';
+      html += '<div class="anth-section-head"><h2>' + esc(topic) + '</h2><span class="anth-section-count">' + list.length + ' passage' + (list.length === 1 ? '' : 's') + '</span></div>';
+      html += '<div class="anth-list">';
+      list.forEach((q) => {
+        const isHi = state.highlightRow === q.r;
+        html += '<article class="card quote-card' + (isHi ? ' highlight' : '') + '" id="row-' + q.r + '" data-row="' + q.r + '" data-qid="' + esc(q.qid) + '">';
+        html += '<div class="qc-head">';
+        if (q.portrait && S[q.portrait]) {
+          const depicts = (M[q.portrait] && M[q.portrait].depicts) || q.author;
+          html += '<button type="button" class="qc-portrait" data-lbk="' + esc(q.portrait) + '" title="' + esc(depicts) + '" aria-label="Enlarge portrait: ' + esc(depicts) + '"><img src="' + S[q.portrait] + '" alt="' + esc(depicts) + '" loading="lazy"></button>';
+        }
+        html += '<div class="qc-meta"><div class="qc-top-line">';
+        if (q.authorRow) {
+          html += '<button type="button" class="qc-author-btn" data-sheet="Theologian Directory" data-row="' + q.authorRow + '" title="Open in Theologian Directory">' + esc(q.author) + '</button>';
+        } else {
+          html += '<span class="qc-author">' + esc(q.author) + '</span>';
+        }
+        if (q.school) html += '<span class="qc-school">' + esc(q.school) + '</span>';
+        html += '<span class="qc-qid">' + esc(q.qid) + '</span>';
+        html += '</div>';
+        html += '<div class="qc-work"><em>' + esc(q.work) + '</em> · ' + esc(q.citation) + '</div>';
+        html += '</div></div>';
+
+        html += '<blockquote class="anth-en">' + esc(q.english) + '</blockquote>';
+
+        if (q.original) {
+          const langAttr = /greek/i.test(q.originalLang) ? 'el' : 'la';
+          html += '<details class="anth-orig"><summary>Original ' + esc(q.originalLang || 'Text') + '</summary><blockquote class="anth-orig-text" lang="' + langAttr + '">' + esc(q.original) + '</blockquote></details>';
+        } else {
+          html += '<div class="anth-no-orig">Original text not provided</div>';
+        }
+
+        html += '<div class="qc-foot"><div class="qc-sources">';
+        if (q.enUrl) html += '<a href="' + esc(q.enUrl) + '" target="_blank" rel="noopener noreferrer">English source: ' + esc(q.enLabel || q.enUrl) + '</a>';
+        if (q.original && q.origUrl) html += '<span>·</span><a href="' + esc(q.origUrl) + '" target="_blank" rel="noopener noreferrer">Original source: ' + esc(q.origLabel || q.origUrl) + '</a>';
+        html += '</div>';
+        if (q.related && q.related.length) {
+          html += '<div class="qc-related"><span class="qc-rel-label">Related sheets:</span>';
+          q.related.forEach((rel) => {
+            html += '<button type="button" class="anth-rel" data-sheet="' + esc(rel) + '">' + esc(rel) + '</button>';
+          });
+          html += '</div>';
+        }
+        html += '</div>';
+        html += '</article>';
+      });
+      html += '</div></section>';
+    });
+    return html;
+  }
+
+  function wireAnthology(sheetName) {
+    const inp = $("#anthSearch");
+    if (inp) {
+      inp.addEventListener("input", () => {
+        state.anthFilter = inp.value;
+        const pos = inp.selectionStart;
+        renderSheet(sheetName);
+        const again = $("#anthSearch");
+        if (again) { again.focus(); try { again.setSelectionRange(pos, pos); } catch (e) {} }
+      });
+    }
+    const sel = $("#anthAuthor");
+    if (sel) {
+      sel.addEventListener("change", () => {
+        state.anthAuthor = sel.value;
+        renderSheet(sheetName);
+      });
+    }
+    document.querySelectorAll("[data-anth-topic]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.anthTopic = btn.getAttribute("data-anth-topic");
+        renderSheet(sheetName);
+      });
+    });
+    const expBtn = $("#anthExpandAll");
+    if (expBtn) expBtn.addEventListener("click", () => {
+      document.querySelectorAll("details.anth-orig").forEach((d) => { d.open = true; });
+    });
+    const colBtn = $("#anthCollapseAll");
+    if (colBtn) colBtn.addEventListener("click", () => {
+      document.querySelectorAll("details.anth-orig").forEach((d) => { d.open = false; });
+    });
+    const rstBtn = $("#anthReset");
+    if (rstBtn) rstBtn.addEventListener("click", () => {
+      state.anthTopic = "ALL"; state.anthAuthor = "ALL"; state.anthFilter = "";
+      renderSheet(sheetName);
+    });
   }
 
   function renderSheet(name) {
@@ -1707,15 +1935,19 @@ html[data-theme="dark"] .geo-card h3{color:var(--gold)}
       if (sheet.fault) html += "<p><em>Fault line:</em> " + linkifyCitations(esc(sheet.fault)) + "</p>";
       html += "</div>";
     }
+    if (sheet.kind !== "anthology") {
     html += '<div class="toolbar">';
     html += '<input class="sheet-filter" id="sheetFilter" type="search" placeholder="Filter this sheet…" value="' + esc(state.sheetFilter) + '">';
     html += '<div class="seg" role="group" aria-label="View">';
     html += '<button data-view="table" class="' + (view === "table" ? "on" : "") + '">Table View</button>';
     html += '<button data-view="cards" class="' + (view === "cards" ? "on" : "") + '">Reading Cards View</button>';
     html += "</div></div>";
+    }
 
     const table = primaryTable(sheet);
-    if (sheet.kind === "notes") {
+    if (sheet.kind === "anthology") {
+      html += renderAnthology(sheet);
+    } else if (sheet.kind === "notes") {
       html += renderNotes(sheet.blocks, state.sheetFilter);
     } else if (table) {
       html += renderTable(table, { filter: state.sheetFilter, limit: state.shown, view }).html;
@@ -1733,6 +1965,7 @@ html[data-theme="dark"] .geo-card h3{color:var(--gold)}
     html += '<p class="footer">Prepared for ' + esc(DATA.preparedFor) + " · Source: " + esc(DATA.source) + "</p>";
     content.innerHTML = html;
 
+    if (sheet.kind === "anthology") wireAnthology(name);
     const filter = $("#sheetFilter");
     if (filter) {
       filter.addEventListener("input", () => {
@@ -1758,7 +1991,7 @@ html[data-theme="dark"] .geo-card h3{color:var(--gold)}
     if (h.indexOf("#sheet/") === 0) {
       const rest = decodeURIComponent(h.slice(7));
       const parts = rest.split("/row/");
-      const renamedSheets = {"Explicit references": "Scripture: Explicit Angel Verses", "Possible references": "Scripture: Possible Angel Verses", "Notes": "Scripture Catalog: Method & Notes", "Nine choirs (Pseudo-Dionysius)": "The Nine Choirs (Pseudo-Dionysius)", "Theologians & Models": "Theologians on the Nine Choirs", "Orderings Compared": "Choir Orderings Compared", "Key Debates & Critiques": "Debates over the Choirs", "Angelic Bodies (Theologians)": "Theologians on Angelic Bodies", "Metaphysics of Manifestation": "How Angels Appear in Bodies", "Nine Choirs (Thomist vs Non-T)": "Nine Choirs: Schools Compared", "Seven Angels (Thomist vs Non-T)": "Seven Angels: Schools Compared", "Guardians & Power (Scripture)": "Guardians & Power in Scripture", "Angelic Power Matter (T vs NT)": "Angelic Power over Matter", "Angelic Power Mind (T vs NT)": "Angelic Power over the Mind", "Personal Guardians Offices": "Duties of Guardian Angels", "Guardians Assignment & After": "Guardians: Assignment & Afterlife", "Personal Guardians Special": "Guardians: Special Cases", "Guardians Liturgy & Devotion": "Guardians: Liturgy & Devotion", "Will, Cult & Christ Overview": "Angelic Will & Devotion: Overview", "Cosmic Choirs (T vs NT)": "Choirs in Cosmic Governance", "Elements, Weather & Species": "Angels over Elements & Weather", "Phase 14 Overview (T vs NT)": "Angelic Ministry: Overview", "Phase 15 Overview (T vs NT)": "Nations & Miracles: Overview", "Angels, Mira & True Miracles": "Wonders vs. True Miracles", "Phase 16 Overview (T vs NT)": "Last Things & Revelation: Overview", "Angels in Book of Revelation": "Angels in the Book of Revelation", "Heavenly Communion with Saints": "Angels & Saints in Heaven", "Phase 17 Overview (T vs NT)": "Magisterium & Apparitions: Overview", "Dogma vs Open Debate": "Defined Dogma vs. Open Questions", "Phase 18 Overview (T vs NT)": "Souls, Nature & Heresy: Overview", "Angels vs Separated Souls": "Angels and the Souls of the Dead", "Angelology vs Heresies": "Angels & the Heresies", "Phase 19 Overview (T vs NT)": "Angel of the Lord & Incarnation: Overview", "Malakh YHWH Passage Exegesis": "Angel of the Lord: Key Passages", "Malakh YHWH Theological Shift": "Angel of the Lord: Changing Views", "Angels & Incarnation Mystery": "Angels & the Incarnation", "Phase 20 Overview (T vs NT)": "Prayer & Prophecy: Overview", "Future Contingents & Divination": "Angels, the Future & Divination", "Phase 21 Overview (T vs NT)": "Gospels & Acts: Overview", "Gospels Angelic Exegesis": "Angels in the Gospels", "Acts Angelic Exegesis": "Angels in Acts", "Unnamed NT Angel Identities": "Who Are the Unnamed NT Angels?", "Attributes & Controversies": "Angel Attributes & Art Controversies", "Angels vs. Souls After Death": "Angels and the Souls of the Dead", "00 Master Index": "Master Index", "01 Latin Theological Glossary": "Latin Theological Glossary", "02 Theologian Directory": "Theologian Directory", "Seven Angels vs Nine Choirs": "Seven Angels vs. Nine Choirs", "Thomist vs Non-Thomist Overview": "Thomist vs. Non-Thomist: Overview", "Nine Choirs (T vs NT)": "Nine Choirs: Schools Compared", "Seven Angels (T vs NT)": "Seven Angels: Schools Compared", "Angelic Bodies (Thomist vs NT)": "Angelic Bodies: Schools Compared", "Guardian Angels (T vs NT)": "Guardian Angels: Schools Compared", "Power over Matter (T vs NT)": "Angelic Power over Matter", "Power over the Mind (T vs NT)": "Angelic Power over the Mind", "Creation Timing (T vs NT)": "When Were the Angels Created?", "Creation in Grace (T vs NT)": "Were Angels Created in Grace?", "Angelic Probation (T vs NT)": "Angelic Probation", "Metaphysics Overview (T vs NT)": "Angelic Metaphysics: Overview", "Knowledge & Speech (T vs NT)": "Angelic Knowledge & Speech", "Will, Veneration & Christ Overview": "Angelic Will & Devotion: Overview", "Archangels Overview (T vs NT)": "The Archangels: Overview", "St. Michael (T vs NT)": "St. Michael the Archangel", "St. Gabriel (T vs NT)": "St. Gabriel the Archangel", "St. Raphael (T vs NT)": "St. Raphael the Archangel", "Cosmic Governance Overview": "Cosmic Governance: Overview", "The Choirs in Cosmic Governance (T vs NT)": "Choirs in Cosmic Governance", "Choirs, Illumination & Sacraments Overview": "Angelic Ministry: Overview", "Nations & Miracles Overview": "Nations & Miracles: Overview", "Last Things & Revelation Overview": "Last Things & Revelation: Overview", "Magisterium & Apparitions Overview": "Magisterium & Apparitions: Overview", "Souls, Pure Nature & Heresies Overview": "Souls, Nature & Heresy: Overview", "Angel of the Lord & Incarnation Overview": "Angel of the Lord & Incarnation: Overview", "Prayer, Daniel & Ezekiel Overview": "Prayer & Prophecy: Overview", "Gospels & Acts Overview": "Gospels & Acts: Overview"};
+      const renamedSheets = {"Explicit references": "Scripture: Explicit Angel Verses", "Possible references": "Scripture: Possible Angel Verses", "Notes": "Scripture Catalog: Method & Notes", "Nine choirs (Pseudo-Dionysius)": "The Nine Choirs (Pseudo-Dionysius)", "Theologians & Models": "Theologians on the Nine Choirs", "Orderings Compared": "Choir Orderings Compared", "Key Debates & Critiques": "Debates over the Choirs", "Angelic Bodies (Theologians)": "Theologians on Angelic Bodies", "Metaphysics of Manifestation": "How Angels Appear in Bodies", "Nine Choirs (Thomist vs Non-T)": "Nine Choirs: Schools Compared", "Seven Angels (Thomist vs Non-T)": "Seven Angels: Schools Compared", "Guardians & Power (Scripture)": "Guardians & Power in Scripture", "Angelic Power Matter (T vs NT)": "Angelic Power over Matter", "Angelic Power Mind (T vs NT)": "Angelic Power over the Mind", "Personal Guardians Offices": "Duties of Guardian Angels", "Guardians Assignment & After": "Guardians: Assignment & Afterlife", "Personal Guardians Special": "Guardians: Special Cases", "Guardians Liturgy & Devotion": "Guardians: Liturgy & Devotion", "Will, Cult & Christ Overview": "Angelic Will & Devotion: Overview", "Cosmic Choirs (T vs NT)": "Choirs in Cosmic Governance", "Elements, Weather & Species": "Angels over Elements & Weather", "Phase 14 Overview (T vs NT)": "Angelic Ministry: Overview", "Phase 15 Overview (T vs NT)": "Nations & Miracles: Overview", "Angels, Mira & True Miracles": "Wonders vs. True Miracles", "Phase 16 Overview (T vs NT)": "Last Things & Revelation: Overview", "Angels in Book of Revelation": "Angels in the Book of Revelation", "Heavenly Communion with Saints": "Angels & Saints in Heaven", "Phase 17 Overview (T vs NT)": "Magisterium & Apparitions: Overview", "Dogma vs Open Debate": "Defined Dogma vs. Open Questions", "Phase 18 Overview (T vs NT)": "Souls, Nature & Heresy: Overview", "Angels vs Separated Souls": "Angels and the Souls of the Dead", "Angelology vs Heresies": "Angels & the Heresies", "Phase 19 Overview (T vs NT)": "Angel of the Lord & Incarnation: Overview", "Malakh YHWH Passage Exegesis": "Angel of the Lord: Key Passages", "Malakh YHWH Theological Shift": "Angel of the Lord: Changing Views", "Angels & Incarnation Mystery": "Angels & the Incarnation", "Phase 20 Overview (T vs NT)": "Prayer & Prophecy: Overview", "Future Contingents & Divination": "Angels, the Future & Divination", "Phase 21 Overview (T vs NT)": "Gospels & Acts: Overview", "Gospels Angelic Exegesis": "Angels in the Gospels", "Acts Angelic Exegesis": "Angels in Acts", "Unnamed NT Angel Identities": "Who Are the Unnamed NT Angels?", "Attributes & Controversies": "Angel Attributes & Art Controversies", "Angels vs. Souls After Death": "Angels and the Souls of the Dead", "00 Master Index": "Master Index", "01 Latin Theological Glossary": "Latin Theological Glossary", "02 Theologian Directory": "Theologian Directory", "Seven Angels vs Nine Choirs": "Seven Angels vs. Nine Choirs", "Thomist vs Non-Thomist Overview": "Thomist vs. Non-Thomist: Overview", "Nine Choirs (T vs NT)": "Nine Choirs: Schools Compared", "Seven Angels (T vs NT)": "Seven Angels: Schools Compared", "Angelic Bodies (Thomist vs NT)": "Angelic Bodies: Schools Compared", "Guardian Angels (T vs NT)": "Guardian Angels: Schools Compared", "Power over Matter (T vs NT)": "Angelic Power over Matter", "Power over the Mind (T vs NT)": "Angelic Power over the Mind", "Creation Timing (T vs NT)": "When Were the Angels Created?", "Creation in Grace (T vs NT)": "Were Angels Created in Grace?", "Angelic Probation (T vs NT)": "Angelic Probation", "Metaphysics Overview (T vs NT)": "Angelic Metaphysics: Overview", "Knowledge & Speech (T vs NT)": "Angelic Knowledge & Speech", "Will, Veneration & Christ Overview": "Angelic Will & Devotion: Overview", "Archangels Overview (T vs NT)": "The Archangels: Overview", "St. Michael (T vs NT)": "St. Michael the Archangel", "St. Gabriel (T vs NT)": "St. Gabriel the Archangel", "St. Raphael (T vs NT)": "St. Raphael the Archangel", "Cosmic Governance Overview": "Cosmic Governance: Overview", "The Choirs in Cosmic Governance (T vs NT)": "Choirs in Cosmic Governance", "Choirs, Illumination & Sacraments Overview": "Angelic Ministry: Overview", "Nations & Miracles Overview": "Nations & Miracles: Overview", "Last Things & Revelation Overview": "Last Things & Revelation: Overview", "Magisterium & Apparitions Overview": "Magisterium & Apparitions: Overview", "Souls, Pure Nature & Heresies Overview": "Souls, Nature & Heresy: Overview", "Angel of the Lord & Incarnation Overview": "Angel of the Lord & Incarnation: Overview", "Prayer, Daniel & Ezekiel Overview": "Prayer & Prophecy: Overview", "Gospels & Acts Overview": "Gospels & Acts: Overview", "Quote Anthology": "Primary-Source Quote Anthology"};
       if (Object.prototype.hasOwnProperty.call(renamedSheets, parts[0])) {
         parts[0] = renamedSheets[parts[0]];
         const canonical = "#sheet/" + encodeURIComponent(parts[0]) + (parts[1] ? "/row/" + parts[1] : "");
@@ -1773,6 +2006,7 @@ html[data-theme="dark"] .geo-card h3{color:var(--gold)}
     state.currentSheet = sheetName && byName.has(sheetName) ? sheetName : null;
     state.highlightRow = rowNum || null;
     if (!state.highlightRow) window.scrollTo(0, 0);
+    if (state.currentSheet === "Primary-Source Quote Anthology" && state.highlightRow) { state.anthTopic = "ALL"; state.anthAuthor = "ALL"; state.anthFilter = ""; }
     if (state.currentSheet) {
       if (state.highlightRow) {
         const sheet = byName.get(state.currentSheet);
@@ -1813,7 +2047,7 @@ html[data-theme="dark"] .geo-card h3{color:var(--gold)}
   document.addEventListener("click", (ev) => {
     if (ev.target.closest("input, textarea, select")) return;
     if (ev.target.closest("a.cite-link")) { ev.stopPropagation(); return; }
-    const t = ev.target.closest("button, [data-sheet], [data-home], [data-more], [data-view], [data-theme], [data-sort]");
+    const t = ev.target.closest("button, [data-sheet], [data-home], [data-more], [data-view], .theme-card[data-theme], [data-sort]");
     if (!t) {
       if (!ev.target.closest(".search-wrap")) searchPanel.classList.remove("open");
       return;
