@@ -1926,13 +1926,13 @@ html[data-theme="dark"] .geo-card h3{color:var(--gold)}
     html += '<button class="ghost-btn" data-home="1">← Back to Master Index</button> ';
     html += '<span class="badge" style="background:#' + sheet.color + '">' + esc(sheet.themeName) + "</span>";
     html += "<h1>" + esc(sheet.name) + "</h1>";
-    html += '<div class="meta-line">' + esc(sheet.badge) + " · " + sheetRowCount(sheet) + " browsable entries</div>";
+    html += '<div class="meta-line">' + esc(sheet.kind === "anthology" && sheet.name === "Primary-Source Quote Anthology" ? "Sheet 89 of 89   ·   Primary-Source Quote Anthology" : sheet.badge) + " · " + sheetRowCount(sheet) + " browsable entries</div>";
     html += "</div></div>";
     if (sheet.scope || sheet.fault) {
       html += '<div class="scope">';
       if (sheet.phase) html += "<p><strong>" + linkifyCitations(esc(sheet.phase)) + "</strong></p>";
       if (sheet.scope) html += "<p>" + linkifyCitations(esc(sheet.scope)) + "</p>";
-      if (sheet.fault) html += "<p><em>Fault line:</em> " + linkifyCitations(esc(sheet.fault)) + "</p>";
+      if (sheet.fault) html += (sheet.kind === "anthology" && sheet.name === "Primary-Source Quote Anthology" ? "<p><em>Method:</em> " : "<p><em>Fault line:</em> ") + linkifyCitations(esc(sheet.fault)) + "</p>";
       html += "</div>";
     }
     if (sheet.kind !== "anthology") {
@@ -2707,7 +2707,7 @@ decorate();
     chips.push({k:k,row:rn,title:title});
    });
    if(chips.length>=2){
-    var h='<div class="scene-strip-wrap"><div class="scene-strip-head"><span>Illustrated Scenes on This Sheet ('+chips.length+')</span><span>Select to jump</span></div><div class="scene-strip">';
+    var h='<div class="scene-strip-wrap"><div class="scene-strip-head"><span>'+(sn==="89"?"Authors quoted on this sheet (":"Illustrated Scenes on This Sheet (")+chips.length+')</span><span>Select to jump</span></div><div class="scene-strip">';
     chips.forEach(function(ch){
      h+='<button type="button" class="scene-chip" data-jump-row="'+ch.row+'"><img src="'+S[ch.k]+'" alt="'+ch.title.replace(/"/g,'&quot;')+'" loading="lazy"><b>'+ch.title+'</b></button>';
     });
