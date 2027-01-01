@@ -608,6 +608,27 @@ html[data-theme="dark"] .geo-card h3{color:var(--gold)}
 .geo-card text{font-family:ui-sans-serif,system-ui,sans-serif;fill:var(--ink)}
 .geo-card .geo-sub{fill:var(--muted);font-size:10.5px}
 .geo-card .geo-lbl{font-size:11.5px;font-weight:700}
+
+/* wave16: anthology citation markers */
+.anth-mark{display:inline-block;border:0;background:none;padding:0 1px;margin:0 0 0 1px;cursor:pointer;vertical-align:super;font-size:.68em;line-height:1;color:var(--gold);font-family:"EB Garamond",Georgia,serif;font-weight:600;opacity:.85}
+.anth-mark:hover,.anth-mark:focus-visible,.anth-mark[aria-expanded="true"]{opacity:1;outline:none;text-shadow:0 0 1px var(--gold)}
+.anth-mark .anth-mark-glyph{font-size:1.15em}
+.anth-pop{max-width:min(460px,calc(100vw - 24px));max-height:min(70vh,560px);overflow:auto;z-index:121}
+.anth-pop-cite{font-size:12.5px;color:var(--muted);margin:2px 0 8px;font-style:italic}
+.anth-pop-item{border-top:1px solid color-mix(in srgb,var(--gold) 35%,transparent);padding:8px 0 6px}
+.anth-pop-item:first-of-type{border-top:none;padding-top:2px}
+.anth-pop-meta{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;font-size:12.5px}
+.anth-pop-author{font-weight:700;color:var(--ink)}
+.anth-pop-ref{color:var(--muted)}
+.anth-pop-level{font-family:ui-sans-serif,system-ui,sans-serif;font-size:10.5px;font-weight:600;letter-spacing:.02em;border:1px solid var(--gold);border-radius:999px;padding:0 6px;color:var(--gold);white-space:nowrap}
+.anth-pop-en{margin:4px 0 6px;font-style:italic}
+.anth-pop-open{margin-top:0}
+.qc-cited{margin-top:8px;font-size:13px;line-height:1.6}
+.qc-cited-label{font-weight:600;color:var(--muted);margin-right:4px}
+.qc-cited-link{display:inline-block;margin:2px 4px 2px 0;padding:1px 8px;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);border-radius:999px;background:none;color:var(--ink);font:inherit;font-size:12.5px;cursor:pointer}
+.qc-cited-link:hover,.qc-cited-link:focus-visible{background:color-mix(in srgb,var(--gold) 16%,transparent);outline:none}
+.qc-cited-more{border-style:dashed;color:var(--gold)}
+@media print{.anth-mark,.anth-pop{display:none!important}.qc-cited-more{display:none!important}.qc-cited-extra[hidden]{display:inline!important}}
 </style>
 </head>
 <body>
@@ -634,7 +655,7 @@ html[data-theme="dark"] .geo-card h3{color:var(--gold)}
     <main class="content" id="content"></main>
   </div>
 </div>
-<script src="data.js?v=15"></script><script src="images.js?v=w14-b7c5f1b4"></script><script id="explorer-data" type="application/json"></script>
+<script src="data.js?v=16"></script><script src="images.js?v=w14-b7c5f1b4"></script><script id="explorer-data" type="application/json"></script>
 <script>
 
 (function () {
@@ -2739,5 +2760,182 @@ decorate();
  });
  new MutationObserver(run).observe(c,{childList:true,subtree:true});
  run();
-})();</script></body>
+})();</script><script id="anth-links">
+(function(){
+  "use strict";
+  var DATA = window.__EXPLORER_DATA__ || (function(){ try { return JSON.parse(document.getElementById("explorer-data").textContent); } catch(e){ return null; } })();
+  if (!DATA || !DATA.anthLinks) return;
+  var L = DATA.anthLinks;
+  var ANTH = "Primary-Source Quote Anthology";
+  var content = document.getElementById("content");
+  if (!content) return;
+  var byNum = {}; DATA.sheets.forEach(function(s){ byNum[s.i] = s; });
+  var anthSheet = DATA.sheets.filter(function(s){ return s.kind === "anthology"; })[0];
+  var qById = {}; if (anthSheet) (anthSheet.blocks[0].quotes || []).forEach(function(q){ qById[q.qid] = q; });
+  var LEVEL = { passage: "Same passage", question: "Same question", chapter: "Same chapter", book: "Same book" };
+  function e(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function currentSheet(){
+    var h = location.hash || "";
+    if (h.indexOf("#sheet/") !== 0) return null;
+    var name;
+    try { name = decodeURIComponent(h.slice(7)).split("/row/")[0]; } catch(err) { return null; }
+    for (var i = 0; i < DATA.sheets.length; i++) if (DATA.sheets[i].name === name) return DATA.sheets[i];
+    // renamed titles: fall back to the rendered heading
+    var h1 = content.querySelector(".sheet-head h1");
+    if (h1) for (var j = 0; j < DATA.sheets.length; j++) if (DATA.sheets[j].name === h1.textContent.trim()) return DATA.sheets[j];
+    return null;
+  }
+  function trimEn(t){
+    t = String(t || "");
+    if (t.length <= 420) return t;
+    var cut = t.slice(0, 420); var sp = cut.lastIndexOf(" ");
+    if (sp > 300) cut = cut.slice(0, sp);
+    return cut.replace(/[\s,;:]+$/, "") + " […]";
+  }
+  function visibleText(el, skipSel){
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), nodes = [], text = "";
+    while (w.nextNode()) {
+      var n = w.currentNode, p = n.parentElement;
+      if (p && p.closest(skipSel)) continue;
+      nodes.push({ n: n, start: text.length });
+      text += n.nodeValue;
+    }
+    return { nodes: nodes, text: text };
+  }
+  function makeMarker(entry){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "anth-mark";
+    b.setAttribute("aria-label", "In the Anthology");
+    b.setAttribute("title", "In the Anthology");
+    b.setAttribute("aria-haspopup", "dialog");
+    b.setAttribute("aria-expanded", "false");
+    b.setAttribute("data-anth", JSON.stringify(entry.m));
+    b.innerHTML = '<span class="anth-mark-glyph" aria-hidden="true">\u275D</span>';
+    return b;
+  }
+  function placeMarker(rowEl, entry){
+    var vt = visibleText(rowEl, ".anth-mark,.gloss-pop,script,style");
+    var idx = -1, from = 0;
+    for (var k = 0; k <= (entry.occ || 0); k++) { idx = vt.text.indexOf(entry.cite, from); if (idx < 0) return false; from = idx + entry.cite.length; }
+    var endPos = idx + entry.cite.length;
+    var target = null;
+    for (var i = 0; i < vt.nodes.length; i++) {
+      var nd = vt.nodes[i], len = nd.n.nodeValue.length;
+      if (endPos <= nd.start + len && endPos > nd.start) { target = { n: nd.n, off: endPos - nd.start }; break; }
+    }
+    if (!target) return false;
+    var marker = makeMarker(entry);
+    var node = target.n, off = target.off;
+    var a = node.parentElement && node.parentElement.closest("a");
+    if (a && rowEl.contains(a)) {
+      // if nothing but whitespace follows inside the link, put the marker after the link
+      var after = ""; var w2 = document.createTreeWalker(a, NodeFilter.SHOW_TEXT, null); var seen = false;
+      while (w2.nextNode()) { var t = w2.currentNode; if (t === node) { seen = true; after += t.nodeValue.slice(off); continue; } if (seen) after += t.nodeValue; }
+      if (seen && !after.trim()) { a.parentNode.insertBefore(marker, a.nextSibling); return true; }
+    }
+    if (off < node.nodeValue.length) node.splitText(off);
+    node.parentNode.insertBefore(marker, node.nextSibling);
+    return true;
+  }
+  function citedHtml(qid){
+    var list = (L.cited && L.cited[qid]) || [];
+    if (!list.length) return "";
+    var html = '<div class="qc-cited" data-qid="' + e(qid) + '"><span class="qc-cited-label">Cited on:</span>';
+    list.forEach(function(it, i){
+      var s = byNum[it[0]]; if (!s) return;
+      var extra = i >= 5;
+      html += '<button type="button" class="qc-cited-link' + (extra ? ' qc-cited-extra' : '') + '"' + (extra ? ' hidden' : '') + ' data-sheet="' + e(s.name) + '" data-row="' + it[1] + '" title="' + e(s.name) + ', row ' + it[1] + '">' + it[0] + '. ' + e(s.name) + ' \u00b7 row ' + it[1] + '</button>';
+    });
+    if (list.length > 5) html += '<button type="button" class="qc-cited-link qc-cited-more" aria-expanded="false">+' + (list.length - 5) + ' more</button>';
+    html += '</div>';
+    return html;
+  }
+  var busy = false, lastSheet = null;
+  function decorate(){
+    busy = true;
+    try {
+      var s = currentSheet();
+      if (!s) return;
+      if (s.kind === "anthology") {
+        content.querySelectorAll("article.quote-card[data-qid]").forEach(function(card){
+          if (card.querySelector(".qc-cited")) return;
+          var html = citedHtml(card.getAttribute("data-qid"));
+          if (!html) return;
+          var foot = card.querySelector(".qc-foot") || card;
+          foot.insertAdjacentHTML("beforeend", html);
+        });
+        return;
+      }
+      var sm = L.markers[String(s.i)];
+      if (!sm) return;
+      content.querySelectorAll("[data-row]").forEach(function(rowEl){
+        if (rowEl.querySelector(".anth-mark")) return;
+        if (rowEl.parentElement && rowEl.parentElement.closest("[data-row]")) return;
+        var entry = sm[rowEl.getAttribute("data-row")];
+        if (!entry) return;
+        placeMarker(rowEl, entry);
+      });
+    } finally { busy = false; }
+  }
+  // pop-up (same behaviour as the glossary pop-ups)
+  var pop = document.createElement("div");
+  pop.id = "anthPop"; pop.className = "gloss-pop anth-pop"; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-label", "In the Anthology");
+  document.body.appendChild(pop);
+  var opener = null;
+  function closePop(){ if (!pop.classList.contains("open")) return; pop.classList.remove("open"); if (opener) { opener.setAttribute("aria-expanded", "false"); } opener = null; }
+  function openPop(btn){
+    var ms; try { ms = JSON.parse(btn.getAttribute("data-anth")); } catch(err) { return; }
+    var html = '<div class="gloss-pop-head"><div class="gloss-pop-title">In the Anthology</div><button type="button" class="gloss-pop-close" aria-label="Close">\u00d7</button></div>';
+    ms.forEach(function(m){
+      var q = qById[m[0]]; if (!q) return;
+      html += '<div class="anth-pop-item" data-qid="' + e(q.qid) + '">'
+        + '<div class="anth-pop-meta"><span class="anth-pop-author">' + e(q.author) + '</span><span class="anth-pop-ref">' + e(q.citation) + '</span><span class="anth-pop-level">' + e(LEVEL[m[1]] || m[1]) + '</span></div>'
+        + '<p class="anth-pop-en">\u201c' + e(trimEn(q.english)) + '\u201d</p>'
+        + '<button type="button" class="gloss-pop-link anth-pop-open" data-anth-row="' + q.r + '">Open in Anthology \u2192</button>'
+        + '</div>';
+    });
+    pop.innerHTML = html;
+    pop.classList.add("open");
+    if (opener && opener !== btn) opener.setAttribute("aria-expanded", "false");
+    opener = btn; btn.setAttribute("aria-expanded", "true");
+    var gp = document.getElementById("glossPop"); if (gp) gp.classList.remove("open");
+    var rect = btn.getBoundingClientRect();
+    var pw = Math.min(460, window.innerWidth - 24);
+    var left = Math.min(Math.max(12, rect.left - 8), window.innerWidth - pw - 12);
+    pop.style.left = left + "px";
+    var ph = pop.offsetHeight;
+    var top = rect.bottom + 8;
+    if (top + ph > window.innerHeight - 8) top = Math.max(8, rect.top - ph - 8);
+    pop.style.top = top + "px";
+  }
+  document.addEventListener("click", function(ev){
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var mk = t.closest(".anth-mark");
+    if (mk) { ev.preventDefault(); ev.stopPropagation(); if (opener === mk && pop.classList.contains("open")) closePop(); else openPop(mk); return; }
+    var more = t.closest(".qc-cited-more");
+    if (more) {
+      ev.preventDefault();
+      var box = more.closest(".qc-cited"); var open = more.getAttribute("aria-expanded") === "true";
+      box.querySelectorAll(".qc-cited-extra").forEach(function(x){ if (open) x.setAttribute("hidden", ""); else x.removeAttribute("hidden"); });
+      more.setAttribute("aria-expanded", open ? "false" : "true");
+      more.textContent = open ? "+" + box.querySelectorAll(".qc-cited-extra").length + " more" : "Show fewer";
+      return;
+    }
+    var ob = t.closest(".anth-pop-open");
+    if (ob) {
+      ev.preventDefault();
+      closePop();
+      location.hash = "#sheet/" + encodeURIComponent(ANTH) + "/row/" + ob.getAttribute("data-anth-row");
+      return;
+    }
+    if (t.closest(".gloss-pop-close") || !t.closest("#anthPop")) closePop();
+  }, true);
+  document.addEventListener("keydown", function(ev){ if (ev.key === "Escape") closePop(); });
+  window.addEventListener("hashchange", function(){ closePop(); });
+  new MutationObserver(function(){ if (!busy) decorate(); }).observe(content, { childList: true, subtree: true });
+  decorate();
+})();
+</script>
+</body>
 </html>
