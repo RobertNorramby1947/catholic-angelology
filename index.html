@@ -17,7 +17,7 @@
 <meta name="twitter:description" content="Interactive Catholic Angelology reference covering Scripture, the nine choirs, Thomist and scholastic theology, and primary sources. By The Earl of Sodor.">
 <meta name="twitter:image" content="https://robertnorramby1947.github.io/catholic-angelology/og-preview.jpg">
 
-<meta name="description" content="Offline explorer of all 89 sheets of Catholic_Angelology_Mastersheet.xlsx. Prepared for The Earl of Sodor.">
+<meta name="description" content="Interactive Catholic Angelology reference covering Scripture, the nine choirs, Thomist and scholastic theology, sacred art, and primary sources. Compiled by The Earl of Sodor.">
 <style>
 
 :root {
@@ -576,7 +576,13 @@ span.w7-detail>img{position:absolute!important;display:block!important;width:183
  tr.w10-row-art .card-art{width:min(100%,calc(100vw - 52px))}
 }
 </style>
-<link rel="icon" href="data:,"><style id="wave12-upgrades">
+<link rel="canonical" href="https://robertnorramby1947.github.io/catholic-angelology/">
+<link rel="preload" as="script" href="data.js?v=16">
+<link rel="preload" as="image" href="img/b_home.webp" fetchpriority="high">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+<link rel="icon" href="favicon.ico" sizes="any"><style id="wave12-upgrades">
 /* 1. Compact table-view thumbnails */
 .tbl-thumb{display:inline-flex;align-items:center;gap:8px;margin-top:7px;padding:4px 8px 4px 4px;border:1px solid var(--line);border-radius:8px;background:color-mix(in srgb,var(--card) 85%,var(--gold) 15%);color:var(--ink);font:inherit;font-size:12px;line-height:1.25;text-align:left;cursor:pointer;max-width:100%;vertical-align:top;transition:border-color .15s,transform .15s}
 .tbl-thumb:hover,.tbl-thumb:focus-visible{border-color:var(--gold);transform:translateY(-1px);outline:none}
@@ -643,14 +649,209 @@ article.card[data-row="8"] figure.card-art[data-lbk="w17_charlemagne"] img{objec
 .tbl-thumb[data-lbk="w17_charlemagne"] span.charlemagne-thumb{display:block;position:relative;overflow:hidden;width:46px;height:46px;flex:0 0 46px;border-radius:5px;-webkit-line-clamp:unset}
 .tbl-thumb[data-lbk="w17_charlemagne"] span.charlemagne-thumb>img{position:absolute;display:block;width:130.6283%;height:287.9581%;left:-14.6597%;top:-12.5654%;max-width:none;max-height:none;object-fit:fill;border-radius:0}
 </style>
+<style id="wave21-public-launch">
+/* === Wave 21: Contrast, Accessibility, Tap Targets, Phone Layout, Table View, Performance === */
+:root {
+  --gold-ink: #6e521f;
+  --gold-btn: #735520;
+  --focus: #6e521f;
+}
+html[data-theme="parchment"] {
+  --gold-ink: #6e521f;
+  --gold-btn: #735520;
+  --focus: #5e1414;
+}
+html[data-theme="dark"] {
+  --gold-ink: #e2c285;
+  --gold-btn: #806126;
+  --focus: #f0d59c;
+}
+
+/* Skip link & sr-only */
+.skip-link {
+  position: fixed; top: -100px; left: 12px; z-index: 9999;
+  background: var(--navy); color: #fff; padding: 12px 18px;
+  border-radius: 8px; font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 14px; font-weight: 600; text-decoration: none;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.28);
+}
+.skip-link:focus { top: 12px; outline: 3px solid var(--gold); outline-offset: 2px; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+/* Contrast fixes across all 3 themes */
+.fs-seg button[aria-pressed="true"] { background: var(--gold-btn) !important; color: #ffffff !important; border-color: var(--gold-btn) !important; }
+.triad-label, .choir-icon, .anth-mark, .anth-mark-glyph, .qc-cited-link, .qc-cited-more, .ms-divider { color: var(--gold-ink) !important; }
+.c-badge, .tvnt-case-jump, .theme-card .count { color: var(--gold-ink) !important; }
+button.ang-fig { background: transparent; border: 0; color: var(--ink); font: inherit; cursor: pointer; padding: 4px; display: flex; flex-direction: column; align-items: center; }
+.sheet-link .num { color: #e2c285 !important; }
+.side-kicker { color: #e2c285 !important; }
+.ang-banner.ang-featured { background-color: #1c1611; }
+.ang-banner .ang-banner-cap { background-color: #1c1611; }
+.ang-banner.ang-featured a, .ang-banner .ang-banner-cap a { color: #f0d59c; text-decoration: underline; }
+
+/* Visible focus outlines everywhere */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible,
+[tabindex]:focus-visible, .gloss-term:focus-visible, .tbl-thumb:focus-visible, .scene-chip:focus-visible,
+.anth-mark:focus-visible, .qc-cited-link:focus-visible, #sideFilter:focus-visible, .card-art-btn:focus-visible {
+  outline: 2px solid var(--focus) !important;
+  outline-offset: 2px !important;
+}
+.sidebar #sideFilter:focus-visible, .sidebar button:focus-visible {
+  outline: 2px solid #f0d59c !important;
+  outline-offset: 2px !important;
+}
+
+/* Card-art, era-card, banner inner button (fixes nested interactive) */
+.card-art-btn, .art-trigger {
+  display: block; width: 100%; padding: 0; margin: 0; border: 0;
+  background: transparent; cursor: zoom-in; text-align: inherit; color: inherit; font: inherit;
+}
+.card-art-btn img, .art-trigger img { display: block; width: 100%; }
+figure.card-art { cursor: default; }
+
+/* Search keyboard active state */
+.search-hit.is-active {
+  background: color-mix(in srgb, var(--gold) 24%, transparent);
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+/* Anthology marker enlarged touch hit area without shifting text */
+.anth-mark {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  padding: 0 3px; min-width: 14px; vertical-align: super;
+}
+.anth-mark::after {
+  content: ""; position: absolute; top: -16px; bottom: -16px; left: -16px; right: -16px;
+}
+.qc-sources a {
+  display: inline-block; padding: 6px 0; min-height: 28px; line-height: 1.4;
+}
+
+/* Table view: horizontal scroll inside container + sticky first column + sensible widths */
+.table-wrap {
+  overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%;
+  border: 1px solid var(--line); border-radius: 10px; position: relative;
+}
+table.data { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; }
+table.data th, table.data td { min-width: 200px; max-width: 380px; vertical-align: top; }
+table.data th:first-child, table.data td:first-child {
+  position: sticky; left: 0; z-index: 2;
+  min-width: 165px; max-width: 240px;
+  background: var(--card);
+  box-shadow: 2px 0 6px rgba(0, 0, 0, 0.08);
+}
+table.data thead th:first-child {
+  z-index: 4; background: var(--navy); color: #f6f1e7;
+}
+html[data-theme="dark"] table.data thead th:first-child { background: #243140; color: #f0e6d2; }
+html[data-theme="dark"] table.data td:first-child { background: var(--card); box-shadow: 2px 0 8px rgba(0, 0, 0, 0.35); }
+
+/* Mobile display menu button (hidden on desktop) */
+.display-menu-wrap { position: relative; display: flex; align-items: center; gap: 6px; }
+.display-toggle { display: none; }
+.display-popover { display: flex; align-items: center; gap: 6px; }
+
+/* Reserve banner dimensions to prevent CLS */
+.ang-banner { min-height: 90px; }
+@media (min-width: 768px) {
+  .ang-banner:not(.ang-featured) { min-height: 180px; }
+}
+
+/* Mobile 1-row sticky header, shorter banners, and 44px tap targets */
+@media (max-width: 767px) {
+  .topbar {
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+    padding: 6px 10px !important;
+    min-height: 56px;
+  }
+  .topbar .search-wrap {
+    order: 0 !important;
+    flex: 1 1 auto !important;
+    width: auto !important;
+    min-width: 0;
+  }
+  .topbar .global-search {
+    height: 44px; min-height: 44px; font-size: 15px;
+  }
+  .topbar #menuBtn { order: -1 !important; min-width: 44px !important; width: 44px !important; }
+  .topbar .icon-btn, .display-toggle {
+    display: inline-flex !important; align-items: center; justify-content: center;
+    min-width: 44px !important; min-height: 44px !important; padding: 0 10px; flex-shrink: 0;
+  }
+  .search-panel { position: fixed !important; left: 10px !important; right: 10px !important; top: 58px !important; width: auto !important; max-height: 75vh !important; }
+  .display-popover {
+    display: none;
+    position: absolute; top: calc(100% + 6px); right: 0; z-index: 600;
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 10px; box-shadow: 0 12px 28px rgba(0,0,0,0.22);
+    flex-direction: column; align-items: stretch; gap: 8px; min-width: 196px;
+  }
+  .display-popover.open { display: flex; }
+  .display-popover .fs-seg { display: flex; width: 100%; }
+  .display-popover .fs-seg button { flex: 1; min-height: 44px; min-width: 44px; }
+  .display-popover #themeBtn { width: 100%; min-height: 44px; }
+
+  /* Shorter banners on phones so sheet H1 is visible on first screen */
+  .ang-banner.ang-featured .art-trigger img,
+  .ang-banner.ang-featured > img {
+    max-height: 36vh !important;
+    width: 100% !important;
+    object-fit: cover !important;
+    object-position: center 22% !important;
+  }
+  .ang-banner.ang-featured .ang-banner-cap {
+    flex: 0 0 auto !important;
+    padding: 10px 14px 12px !important;
+    gap: 4px !important;
+  }
+  .ang-banner.ang-featured .ang-banner-cap b { font-size: 18px !important; line-height: 1.2; }
+  .ang-banner.ang-featured .ang-featured-note { font-size: 12.5px !important; }
+  .ang-banner.ang-featured .ang-featured-source { font-size: 11.5px !important; }
+
+  /* 44px touch targets */
+  .sheet-link { min-height: 44px !important; padding: 10px 12px !important; display: flex; align-items: center; }
+  .ghost-btn, .seg button, .pill, .anth-rel, .qc-cited-link, .qc-cited-more, .lb-close, .lb-nav, .gloss-pop-close, .gloss-pop-link, .anth-pop-open {
+    min-height: 44px !important;
+  }
+  .lb-close, .lb-nav, .gloss-pop-close { min-width: 44px !important; }
+  .jump { min-height: 44px !important; display: inline-flex !important; align-items: center; padding: 6px 2px !important; text-align: left; }
+  .gloss-term { padding: 13px 3px; margin: -13px -3px; }
+  .qc-sources a { min-height: 44px; display: inline-flex; align-items: center; padding: 6px 0; }
+  details.img-credits summary, details.anth-orig summary { min-height: 44px; display: flex; align-items: center; }
+  table.data th:first-child, table.data td:first-child { min-width: 145px; max-width: 190px; }
+}
+
+@media (pointer: coarse) {
+  .sheet-link, .ghost-btn, .seg button, .lb-close, .lb-nav, .gloss-pop-close, .jump { min-height: 44px; }
+  .gloss-term { padding: 10px 3px; margin: -10px -3px; }
+}
+
+.ang-banner.ang-featured [data-lbk="w21_michael_met"] img{object-fit:contain!important;object-position:center top!important;background:#211d18}
+@media (min-width:641px){.ang-banner.ang-featured .art-trigger[data-lbk="w21_michael_met"]{flex:0 0 auto;width:auto;max-width:58%}.ang-banner.ang-featured .art-trigger[data-lbk="w21_michael_met"] img{max-width:100%}.ang-banner.ang-featured:has(.art-trigger[data-lbk="w21_michael_met"]) .ang-banner-cap{flex:0 1 440px;width:440px}}
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
 </head>
 <body>
+<a class="skip-link" href="#content">Skip to main content</a>
 <div class="app">
   <aside class="sidebar" id="sidebar" aria-label="Sheets">
     <div class="side-head">
       <div class="side-kicker">Prepared for The Earl of Sodor</div>
       <div class="side-title">Catholic Angelology Explorer</div>
-      <div class="side-sub">89 sheets · Catholic_Angelology_Mastersheet.xlsx</div>
+      <div class="side-sub">89 thematic reference sheets</div>
     </div>
     <div class="side-filter"><input id="sideFilter" type="search" placeholder="Filter sheets…" aria-label="Filter sheets"></div>
     <nav class="side-nav" id="sideNav"></nav>
@@ -658,17 +859,17 @@ article.card[data-row="8"] figure.card-art[data-lbk="w17_charlemagne"] img{objec
   <div class="backdrop" id="backdrop"></div>
   <div class="main">
     <header class="topbar">
-      <button class="icon-btn" id="menuBtn" aria-label="Open sheet list">☰</button>
+      <button class="icon-btn" id="menuBtn" aria-label="Open sheet list" aria-expanded="false" aria-controls="sidebar">☰</button>
       <div class="search-wrap">
-        <input class="global-search" id="globalSearch" type="search" placeholder="Search all 89 sheets…" aria-label="Search all sheets" autocomplete="off">
+        <input class="global-search" id="globalSearch" type="search" placeholder="Search all 89 sheets…" aria-label="Search all sheets" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="searchPanel" aria-autocomplete="list"><div id="searchStatus" class="sr-only" aria-live="polite"></div>
         <div class="search-panel" id="searchPanel" role="listbox"></div>
       </div>
       <button class="ghost-btn" id="themeBtn" type="button">Light / Dark</button>
     </header>
-    <main class="content" id="content"></main>
+    <main class="content" id="content" tabindex="-1"></main>
   </div>
 </div>
-<script src="data.js?v=16"></script><script src="images.js?v=w20-dfadb053"></script><script id="explorer-data" type="application/json"></script>
+<script src="data.js?v=16"></script><script src="images.js?v=w21-4c71ad8b"></script><script id="explorer-data" type="application/json"></script>
 <script>
 
 (function () {
@@ -1446,7 +1647,7 @@ article.card[data-row="8"] figure.card-art[data-lbk="w17_charlemagne"] img{objec
 
   function preferredView() {
     if (state.view) return state.view;
-    return window.matchMedia("(max-width: 767px)").matches ? "cards" : "table";
+    return "cards";
   }
 
   function themeById(id) {
@@ -1499,9 +1700,41 @@ article.card[data-row="8"] figure.card-art[data-lbk="w17_charlemagne"] img{objec
     });
   }
 
+  function syncSidebarInert() {
+    const mobile = window.matchMedia("(max-width: 960px)").matches;
+    const isOpen = sidebar.classList.contains("open");
+    if (mobile) {
+      sidebar.inert = !isOpen;
+      sidebar.setAttribute("aria-hidden", isOpen ? "false" : "true");
+    } else {
+      sidebar.inert = false;
+      sidebar.removeAttribute("aria-hidden");
+    }
+    const mb = $("#menuBtn");
+    if (mb) mb.setAttribute("aria-expanded", String(mobile && isOpen));
+  }
   function openDrawer(open) {
+    const wasOpen = sidebar.classList.contains("open");
     sidebar.classList.toggle("open", open);
     backdrop.classList.toggle("show", open);
+    syncSidebarInert();
+    if (!open && wasOpen && window.matchMedia("(max-width: 960px)").matches) {
+      const mb = $("#menuBtn"); if (mb && mb.focus) mb.focus();
+    }
+  }
+  window.addEventListener("resize", syncSidebarInert);
+  function isHiddenCol(h) {
+    const s = String(h || "").trim();
+    return s === "#" || /^Phase\s+\d+\s+Catalog\s+Status$/i.test(s);
+  }
+  function displayHeader(h) {
+    const s = String(h || "").trim();
+    if (s === "Phase / Theme") return "Theme";
+    if (s === "Rows") return "Entries";
+    return s.replace(/^Phase\s+\d+\s*[—–-]\s*/i, "");
+  }
+  function cleanDisplay(val) {
+    return String(val == null ? "" : val).replace(/\bPhase\s+\d+\s*[—–-]\s*/gi, "").replace(/\bPhase\s+\d+\s+(method notes|workbook)/gi, "$1");
   }
 
   /* ---------- search corpus ---------- */
@@ -1516,8 +1749,10 @@ article.card[data-row="8"] figure.card-art[data-lbk="w17_charlemagne"] img{objec
         const headers = b.headers || (b.header || []).map((c) => c.v);
         b.rows.forEach((row) => {
           const vals = row.v || (row.cells || []).map((c) => c.v);
-          const text = vals.filter(Boolean).join(" · ");
-          addDoc(sheet, row.r, "Row " + row.r, text);
+          const cleanVals = vals.filter((v, ci) => v && !isHiddenCol(headers[ci])).map(cleanDisplay);
+          const text = cleanVals.join(" · ");
+          const lbl = cleanDisplay(titleOfRow(headers, vals)) || sheet.name;
+          addDoc(sheet, row.r, lbl, text);
         });
         addDoc(sheet, b.r || 2, "Columns", headers.join(" · "));
       } else if (b.type === "extras") {
@@ -1559,6 +1794,9 @@ article.card[data-row="8"] figure.card-art[data-lbk="w17_charlemagne"] img{objec
     if (!q) {
       searchPanel.classList.remove("open");
       searchPanel.innerHTML = "";
+      searchInput.setAttribute("aria-expanded", "false");
+      searchInput.removeAttribute("aria-activedescendant");
+      const st = $("#searchStatus"); if (st) st.textContent = "";
       return;
     }
     const toks = tokens(q);
@@ -1577,15 +1815,20 @@ article.card[data-row="8"] figure.card-art[data-lbk="w17_charlemagne"] img{objec
       const sheet = byName.get(name);
       html += '<div class="search-group"><h3><span>' + sheet.i + ". " + esc(name) + "</span><span>" + list.length + "</span></h3>";
       list.slice(0, 6).forEach((h) => {
-        html += '<button class="search-hit" data-sheet="' + esc(name) + '" data-row="' + h.row + '"><div class="where">' + esc(h.label) + '</div><div class="snip">' + highlight(snippet(h.text, toks), toks, true) + "</div></button>";
+        html += '<button type="button" role="option" aria-selected="false" class="search-hit" data-sheet="' + esc(name) + '" data-row="' + h.row + '"><div class="where">' + esc(h.label) + '</div><div class="snip">' + highlight(snippet(h.text, toks), toks, true) + "</div></button>";
       });
       if (list.length > 6) {
-        html += '<button class="search-hit" data-sheet="' + esc(name) + '" data-row=""><div class="where">Open sheet · ' + (list.length - 6) + " more matches</div></button>";
+        html += '<button type="button" role="option" aria-selected="false" class="search-hit" data-sheet="' + esc(name) + '" data-row=""><div class="where">Open sheet · ' + (list.length - 6) + " more matches</div></button>";
       }
       html += "</div>";
     });
     searchPanel.innerHTML = html;
+    searchPanel.querySelectorAll(".search-hit").forEach((el, idx) => { el.id = "sh-" + idx; });
     searchPanel.classList.add("open");
+    searchInput.setAttribute("aria-expanded", "true");
+    searchInput.removeAttribute("aria-activedescendant");
+    const st = $("#searchStatus");
+    if (st) st.textContent = hits.length + " match" + (hits.length === 1 ? "" : "es") + " in " + groups.size + " sheet" + (groups.size === 1 ? "" : "s");
   }
 
   /* ---------- rendering helpers ---------- */
@@ -1636,25 +1879,31 @@ article.card[data-row="8"] figure.card-art[data-lbk="w17_charlemagne"] img{objec
     const view = opts.view;
     let html = "";
     if (block.title) html += '<h2 class="section-title">' + esc(block.title) + "</h2>";
+    const visCols = headers.map((h, ci) => ci).filter((ci) => !isHiddenCol(headers[ci]));
+    const isGloss = state.currentSheet === "Latin Theological Glossary";
     if (view === "table") {
-      html += '<div class="table-wrap"><table class="data"><thead><tr><th class="rownum" data-sort="-1">Row</th>';
-      headers.forEach((h, ci) => {
+      html += '<div class="table-wrap"><table class="data"><thead><tr>';
+      visCols.forEach((ci) => {
+        const h = headers[ci];
         const cls = colClass(h);
         const arrow = state.sortCol === ci ? (state.sortDir === 1 ? " ▲" : state.sortDir === -1 ? " ▼" : "") : "";
-        html += '<th class="' + cls + '" data-sort="' + ci + '">' + esc(h) + arrow + "</th>";
+        html += '<th class="' + cls + '" data-sort="' + ci + '">' + esc(displayHeader(h)) + arrow + "</th>";
       });
       html += "</tr></thead><tbody>";
       visible.forEach((row) => {
         const flash = state.highlightRow === row.r ? " flash" : "";
-        html += '<tr class="' + flash + '" id="row-' + row.r + '" data-row="' + row.r + '"><td class="rownum">' + row.r + "</td>";
-        row.v.forEach((val, ci) => {
+        html += '<tr class="' + flash + '" id="row-' + row.r + '" data-row="' + row.r + '">';
+        visCols.forEach((ci) => {
+          const rawVal = row.v[ci];
+          const val = cleanDisplay(rawVal);
           let cls = colClass(headers[ci] || "");
           if (row.gold && row.gold.indexOf(ci) >= 0) cls = (cls ? cls + " " : "") + "gold";
           let inner = highlight(val, toks);
-          if (block.linkCol === ci && byName.has(val)) {
-            inner = '<button class="jump" data-sheet="' + esc(val) + '">' + highlight(val, toks, true) + "</button>";
+          if (block.linkCol === ci && byName.has(rawVal)) {
+            inner = '<button class="jump" data-sheet="' + esc(rawVal) + '">' + highlight(val, toks, true) + "</button>";
           }
-          html += '<td class="' + cls + '">' + inner + "</td>";
+          const langAttr = (isGloss && ci === 0) ? (/[\u0370-\u03FF\u1F00-\u1FFF]/.test(val) ? ' lang="grc"' : ' lang="la"') : "";
+          html += '<td class="' + cls + '"' + langAttr + '>' + inner + "</td>";
         });
         html += "</tr>";
       });
@@ -1663,28 +1912,31 @@ article.card[data-row="8"] figure.card-art[data-lbk="w17_charlemagne"] img{objec
       html += '<div class="cards">';
       visible.forEach((row) => {
         const flash = state.highlightRow === row.r ? " flash" : "";
-        const title = titleOfRow(headers, row.v);
+        const title = cleanDisplay(titleOfRow(headers, row.v));
         html += '<article class="card' + flash + '" id="row-' + row.r + '" data-row="' + row.r + '">';
-        html += '<div class="card-top"><strong>' + highlight(title, toks) + "</strong><span>Row " + row.r + "</span></div>";
-        row.v.forEach((val, ci) => {
-          if (!val) return;
+        html += '<div class="card-top"><strong>' + highlight(title, toks) + "</strong></div>";
+        visCols.forEach((ci) => {
+          const rawVal = row.v[ci];
+          if (!rawVal) return;
+          const val = cleanDisplay(rawVal);
           let cls = colClass(headers[ci] || "");
           if (row.gold && row.gold.indexOf(ci) >= 0) cls = (cls ? cls + " " : "") + "gold";
           let inner = highlight(val, toks);
-          if (block.linkCol === ci && byName.has(val)) {
-            inner = '<button class="jump" data-sheet="' + esc(val) + '">' + highlight(val, toks, true) + "</button>";
+          if (block.linkCol === ci && byName.has(rawVal)) {
+            inner = '<button class="jump" data-sheet="' + esc(rawVal) + '">' + highlight(val, toks, true) + "</button>";
           }
-          html += '<div class="field ' + cls + '"><div class="k">' + esc(headers[ci] || "") + '</div><div class="v">' + inner + "</div></div>";
+          const langAttr = (isGloss && ci === 0) ? (/[\u0370-\u03FF\u1F00-\u1FFF]/.test(val) ? ' lang="grc"' : ' lang="la"') : "";
+          html += '<div class="field ' + cls + '"><div class="k">' + esc(displayHeader(headers[ci] || "")) + '</div><div class="v"' + langAttr + '>' + inner + "</div></div>";
         });
         html += "</article>";
       });
       html += "</div>";
     }
-    if (!rows.length) html += '<p class="legend-note">No rows on this sheet match the filter.</p>';
+    if (!rows.length) html += '<p class="legend-note">No entries on this sheet match the filter.</p>';
     if (rows.length > visible.length) {
       html += '<div class="morebar"><button class="ghost-btn" data-more="1">Show more · ' + visible.length + " of " + rows.length + "</button></div>";
     } else if (rows.length) {
-      html += '<p class="legend-note">Showing ' + rows.length + " of " + block.rows.length + " rows.</p>";
+      html += '<p class="legend-note">Showing ' + rows.length + " of " + block.rows.length + " entries.</p>";
     }
     return { html, total: rows.length };
   }
@@ -1714,13 +1966,13 @@ article.card[data-row="8"] figure.card-art[data-lbk="w17_charlemagne"] img{objec
         if (filter && !rowMatches([b.text], filter)) return;
         const tag = b.type === "heading" ? "h2" : "p";
         const cls = b.type === "heading" ? "note-h" : "prose";
-        html += "<" + tag + ' class="' + cls + '" id="row-' + b.r + '" data-row="' + b.r + '">' + highlight(b.text, toks) + "</" + tag + ">";
+        html += "<" + tag + ' class="' + cls + '" id="row-' + b.r + '" data-row="' + b.r + '">' + highlight(cleanDisplay(b.text), toks) + "</" + tag + ">";
       } else if (b.type === "kv") {
         const vals = b.cells.map((c) => c.v);
         if (filter && !rowMatches(vals, filter)) return;
         const k = vals[0] || "";
         const v = vals.slice(1).join("\n");
-        html += '<div class="kv" id="row-' + b.r + '" data-row="' + b.r + '"><div class="k">' + highlight(k, toks) + '</div><div class="v">' + highlight(v, toks) + "</div></div>";
+        html += '<div class="kv" id="row-' + b.r + '" data-row="' + b.r + '"><div class="k">' + highlight(cleanDisplay(k), toks) + '</div><div class="v">' + highlight(cleanDisplay(v), toks) + "</div></div>";
       } else if (b.type === "table") {
         html += '<div id="row-' + b.r + '">' + renderLooseTable(b, filter) + "</div>";
       } else if (b.type === "sourceNotes") {
@@ -1739,13 +1991,13 @@ article.card[data-row="8"] figure.card-art[data-lbk="w17_charlemagne"] img{objec
   function renderHome() {
     cancelRowLanding();
     const k = DATA.kpis;
-    let html = '<section class="hero"><div class="kicker">Catholic Angelology · Offline explorer</div>';
+    let html = '<section class="hero"><div class="kicker">Catholic Angelology · Reference Explorer</div>';
     html += "<h1>Catholic Angelology Explorer</h1>";
-    html += "<p>All " + k.sheets + " sheets of <em>Catholic_Angelology_Mastersheet.xlsx</em>, searchable and readable on a phone or a computer. Prepared for " + esc(DATA.preparedFor) + ".</p></section>";
+    html += "<p>All " + k.sheets + " reference sheets covering Scripture, the nine choirs, Thomist and non-Thomist theology, sacred art, and primary sources — searchable and readable on a phone or computer. Compiled by " + esc(DATA.preparedFor) + ".</p></section>";
     html += '<div class="kpi-grid">';
     const cards = [
-      [k.sheets, "Sheets in the workbook"],
-      [k.indexedRows.toLocaleString(), "Rows across the " + k.indexedSheets + " indexed sheets"],
+      [k.sheets, "Thematic reference sheets"],
+      [k.indexedRows.toLocaleString(), "Entries across " + k.indexedSheets + " indexed sheets"],
       [k.explicit, "Explicit Scripture verses"],
       [k.possible, "Possible Scripture verses"],
       [k.glossary, "Latin, Greek & Hebrew glossary terms"],
@@ -1765,7 +2017,7 @@ article.card[data-row="8"] figure.card-art[data-lbk="w17_charlemagne"] img{objec
       const theme = themeById(state.themeFilter);
       html += '<h2 class="section-title" id="theme-sheet-list">' + esc(theme ? theme.name : "Sheets") + ' (' + sheets.filter((s) => s.theme === state.themeFilter).length + ' sheets)</h2><div class="cards">';
       sheets.filter((s) => s.theme === state.themeFilter).forEach((s) => {
-        html += '<article class="card"><div class="card-top"><strong><button class="jump" data-sheet="' + esc(s.name) + '">' + s.i + ". " + esc(s.name) + "</button></strong><span>" + esc(s.phase || "") + "</span></div>";
+        html += '<article class="card"><div class="card-top"><strong><button class="jump" data-sheet="' + esc(s.name) + '">' + esc(s.name) + "</button></strong></div>";
         if (s.scope) html += '<div class="field"><div class="k">Scope</div><div class="v">' + esc(s.scope) + "</div></div>";
         if (s.fault) html += '<div class="field"><div class="k">Key fault line</div><div class="v">' + esc(s.fault) + "</div></div>";
         html += "</article>";
@@ -1789,8 +2041,9 @@ article.card[data-row="8"] figure.card-art[data-lbk="w17_charlemagne"] img{objec
       if (byName.has(name)) html += '<button class="pill" data-sheet="' + esc(name) + '">' + esc(name) + "</button>";
     });
     html += "</div>";
-    html += '<p class="footer">Prepared for ' + esc(DATA.preparedFor) + " · Source: " + esc(DATA.source) + " · Works offline, with no external libraries.</p>";
+    html += '<p class="footer">Compiled by ' + esc(DATA.preparedFor) + " · Catholic Angelology Explorer</p>";
     content.innerHTML = html;
+    if (window.__ANG_DECORATE__) window.__ANG_DECORATE__();
   }
 
 
@@ -1885,7 +2138,7 @@ article.card[data-row="8"] figure.card-art[data-lbk="w17_charlemagne"] img{objec
         html += '<blockquote class="anth-en">' + esc(q.english) + '</blockquote>';
 
         if (q.original) {
-          const langAttr = /greek/i.test(q.originalLang) ? 'el' : 'la';
+          const langAttr = /greek/i.test(q.originalLang) ? 'grc' : 'la';
           html += '<details class="anth-orig"><summary>Original ' + esc(q.originalLang || 'Text') + '</summary><blockquote class="anth-orig-text" lang="' + langAttr + '">' + esc(q.original) + '</blockquote></details>';
         } else {
           html += '<div class="anth-no-orig">Original text not provided</div>';
@@ -2107,16 +2360,15 @@ article.card[data-row="8"] figure.card-art[data-lbk="w17_charlemagne"] img{objec
     }
     const theme = themeById(sheet.theme);
     const view = preferredView();
-    let html = '<div class="sheet-head"><div>';
+    let html = '<div class="sheet-head" data-sheet-num="' + sheet.i + '"><div>';
     html += '<button class="ghost-btn" data-home="1">← Back to Master Index</button> ';
     html += '<span class="badge" style="background:#' + sheet.color + '">' + esc(sheet.themeName) + "</span>";
     html += "<h1>" + esc(sheet.name) + "</h1>";
-    html += '<div class="meta-line">' + esc(sheet.kind === "anthology" && sheet.name === "Primary-Source Quote Anthology" ? "Sheet 89 of 89   ·   Primary-Source Quote Anthology" : sheet.badge) + " · " + sheetRowCount(sheet) + " browsable entries</div>";
+    html += '<div class="meta-line">' + esc(sheet.themeName || sheet.name) + " · " + sheetRowCount(sheet) + " entries</div>";
     html += "</div></div>";
     if (sheet.scope || sheet.fault) {
       html += '<div class="scope">';
-      if (sheet.phase) html += "<p><strong>" + linkifyCitations(esc(sheet.phase)) + "</strong></p>";
-      if (sheet.scope) html += "<p>" + linkifyCitations(esc(sheet.scope)) + "</p>";
+      if (sheet.scope) html += "<p>" + linkifyCitations(esc(cleanDisplay(sheet.scope))) + "</p>";
       if (sheet.fault) html += (sheet.kind === "anthology" && sheet.name === "Primary-Source Quote Anthology" ? "<p><em>Method:</em> " : "<p><em>Fault line:</em> ") + linkifyCitations(esc(sheet.fault)) + "</p>";
       html += "</div>";
     }
@@ -2147,9 +2399,10 @@ article.card[data-row="8"] figure.card-art[data-lbk="w17_charlemagne"] img{objec
     } else {
       html += renderNotes(sheet.blocks, state.sheetFilter);
     }
-    html += '<p class="footer">Prepared for ' + esc(DATA.preparedFor) + " · Source: " + esc(DATA.source) + "</p>";
+    html += '<p class="footer">Compiled by ' + esc(DATA.preparedFor) + " · Catholic Angelology Explorer</p>";
     cancelRowLanding();
     content.innerHTML = html;
+    if (window.__ANG_DECORATE__) window.__ANG_DECORATE__();
 
     if (sheet.kind === "anthology") wireAnthology(name);
     const filter = $("#sheetFilter");
@@ -2193,6 +2446,7 @@ article.card[data-row="8"] figure.card-art[data-lbk="w17_charlemagne"] img{objec
     state.highlightRow = rowNum || null;
     if (!state.highlightRow) window.scrollTo(0, 0);
     if (state.currentSheet === "Primary-Source Quote Anthology" && state.highlightRow) { state.anthTopic = "ALL"; state.anthAuthor = "ALL"; state.anthFilter = ""; }
+    document.title = state.currentSheet ? (state.currentSheet + " · Catholic Angelology Explorer") : "Catholic Angelology Explorer";
     if (state.currentSheet) {
       if (state.highlightRow) {
         const sheet = byName.get(state.currentSheet);
@@ -2291,17 +2545,40 @@ article.card[data-row="8"] figure.card-art[data-lbk="w17_charlemagne"] img{objec
     state.sidebarFilter = ev.target.value;
     renderSidebar();
   });
-  $("#themeBtn").addEventListener("click", () => {
-    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next);
-    try { localStorage.setItem("angelology-theme", next); } catch (e) {}
-  });
+  /* theme cycling handled by 3-theme controller below */
   searchInput.addEventListener("input", () => {
     clearTimeout(searchTimer);
     searchTimer = setTimeout(runSearch, 150);
   });
   searchInput.addEventListener("focus", () => {
     if (searchInput.value.trim()) runSearch();
+  });
+  searchInput.addEventListener("keydown", (ev) => {
+    if (!searchPanel.classList.contains("open")) return;
+    const items = Array.from(searchPanel.querySelectorAll(".search-hit"));
+    if (!items.length) return;
+    const cur = items.findIndex((el) => el.classList.contains("is-active"));
+    if (ev.key === "ArrowDown") {
+      ev.preventDefault();
+      const next = cur < items.length - 1 ? cur + 1 : 0;
+      items.forEach((el, i) => { el.classList.toggle("is-active", i === next); el.setAttribute("aria-selected", String(i === next)); });
+      searchInput.setAttribute("aria-activedescendant", items[next].id);
+      items[next].scrollIntoView({ block: "nearest" });
+    } else if (ev.key === "ArrowUp") {
+      ev.preventDefault();
+      const prev = cur > 0 ? cur - 1 : items.length - 1;
+      items.forEach((el, i) => { el.classList.toggle("is-active", i === prev); el.setAttribute("aria-selected", String(i === prev)); });
+      searchInput.setAttribute("aria-activedescendant", items[prev].id);
+      items[prev].scrollIntoView({ block: "nearest" });
+    } else if (ev.key === "Enter") {
+      ev.preventDefault();
+      const pick = cur >= 0 ? items[cur] : items[0];
+      if (pick) pick.click();
+    } else if (ev.key === "Escape") {
+      searchPanel.classList.remove("open");
+      searchInput.setAttribute("aria-expanded", "false");
+      searchInput.removeAttribute("aria-activedescendant");
+    }
   });
   window.addEventListener("hashchange", route);
   window.addEventListener("keydown", (ev) => {
@@ -2324,7 +2601,8 @@ article.card[data-row="8"] figure.card-art[data-lbk="w17_charlemagne"] img{objec
   } catch (e) {}
 
   renderSidebar();
-  route();
+  syncSidebarInert();
+  window.__ANG_INIT_ROUTE__ = route;
 })();
 
 </script>
@@ -2336,16 +2614,27 @@ var M=window.__ANG_ART_DATA__,S=window.__ANG_ART_SRC__;
 function e(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 var de=document.documentElement,names={parchment:"Parchment",light:"Light",dark:"Dark"},order=["parchment","light","dark"];
 var ob=document.getElementById("themeBtn"),tb=ob.cloneNode(false);ob.parentNode.replaceChild(tb,ob);
-function lab(){tb.textContent="Theme: "+names[de.getAttribute("data-theme")]||"Parchment";tb.setAttribute("aria-label","Change theme (current: "+names[de.getAttribute("data-theme")]+")");}
+function lab(){var t=de.getAttribute("data-theme")||"parchment";var lbl="Theme: "+(names[t]||"Parchment");tb.textContent=lbl;tb.setAttribute("aria-label",lbl+" (switch theme)");}
 var t0=de.getAttribute("data-theme");if(!names[t0]){de.setAttribute("data-theme","parchment");}
 lab();
 tb.addEventListener("click",function(){var i=order.indexOf(de.getAttribute("data-theme"));var n=order[(i+1)%3];de.setAttribute("data-theme",n);try{localStorage.setItem("angelology-theme2",n);localStorage.setItem("angelology-theme",n==="dark"?"dark":"light");}catch(x){}lab();});
+var dmWrap=document.createElement("div");dmWrap.className="display-menu-wrap";
+var dmBtn=document.createElement("button");dmBtn.type="button";dmBtn.className="icon-btn display-toggle";dmBtn.id="displayMenuBtn";dmBtn.textContent="Aa";dmBtn.setAttribute("aria-label","Aa · Display settings");dmBtn.setAttribute("aria-expanded","false");dmBtn.setAttribute("aria-controls","displayMenu");
+var dmPop=document.createElement("div");dmPop.className="display-popover";dmPop.id="displayMenu";
 var fs=document.createElement("div");fs.className="fs-seg";fs.setAttribute("role","group");fs.setAttribute("aria-label","Text size");
-[["sm","A−"],["md","A"],["lg","A+"]].forEach(function(p){var b=document.createElement("button");b.type="button";b.textContent=p[1];b.dataset.fs=p[0];b.setAttribute("aria-label","Text size "+p[0]);fs.appendChild(b);});
-tb.parentNode.insertBefore(fs,tb);
+[["sm","A−","A− (smaller text)"],["md","A","A (default text)"],["lg","A+","A+ (larger text)"]].forEach(function(p){var b=document.createElement("button");b.type="button";b.textContent=p[1];b.dataset.fs=p[0];b.setAttribute("aria-label",p[2]);fs.appendChild(b);});
+tb.parentNode.insertBefore(dmWrap,tb);
+dmWrap.appendChild(dmBtn);dmWrap.appendChild(dmPop);dmPop.appendChild(fs);dmPop.appendChild(tb);
+dmBtn.addEventListener("click",function(ev){ev.stopPropagation();var o=dmPop.classList.toggle("open");dmBtn.setAttribute("aria-expanded",String(o));});
+document.addEventListener("click",function(ev){if(!ev.target.closest(".display-menu-wrap")&&dmPop.classList.contains("open")){dmPop.classList.remove("open");dmBtn.setAttribute("aria-expanded","false");}});
+document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&dmPop.classList.contains("open")){dmPop.classList.remove("open");dmBtn.setAttribute("aria-expanded","false");dmBtn.focus();}});
 function fsu(){Array.prototype.forEach.call(fs.children,function(b){b.setAttribute("aria-pressed",String(b.dataset.fs===(de.getAttribute("data-font-size")||"md")));});}
 fs.addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;de.setAttribute("data-font-size",b.dataset.fs);try{localStorage.setItem("angelology-fs",b.dataset.fs);}catch(x){}fsu();});fsu();
-function img(k,cls){var m=M[k];out='<img src="'+S[k]+'" alt="'+e(m.depicts)+'" loading="lazy" data-lb="'+k+'"'+(cls?' class="'+cls+'"':'')+'>';return k==="w7_delacroix"?'<span class="w7-detail">'+out+'</span>':out;}
+function licDeed(m){if(!m||!m.license)return "";if(m.licenseUrl)return m.licenseUrl;var l=m.license;var mm=/^CC BY(?:-SA)?\s+([0-9.]+)(?:\s+([A-Z]{2}))?/i.exec(l);if(mm){var kind=/BY-SA/i.test(l)?"by-sa":"by";var cc=mm[2]?mm[2].toLowerCase()+"/":"";return "https://creativecommons.org/licenses/"+kind+"/"+mm[1]+"/"+cc;}if(/^CC0/i.test(l))return "https://creativecommons.org/publicdomain/zero/1.0/";return "";}
+function licLink(m){if(!m||!m.license)return "";var u=licDeed(m);return u?'<a href="'+e(u)+'" target="_blank" rel="noopener noreferrer">'+e(m.license)+'</a>':e(m.license);}
+function trapFocus(box,ev){if(ev.key!=="Tab")return;var f=Array.prototype.slice.call(box.querySelectorAll('a[href],button:not([disabled]):not([hidden]),input:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])')).filter(function(el){var r=el.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(el).visibility!=="hidden";});if(!f.length)return;var first=f[0],lastEl=f[f.length-1];if(ev.shiftKey&&document.activeElement===first){ev.preventDefault();lastEl.focus();}else if(!ev.shiftKey&&document.activeElement===lastEl){ev.preventDefault();first.focus();}}
+window.__ANG_TRAP_FOCUS__=trapFocus;
+function img(k,cls,eager){var m=M[k];var load=eager?'loading="eager" fetchpriority="high"':'loading="lazy"';var out='<img src="'+S[k]+'" alt="'+e(m.depicts)+'" '+load+' data-lb="'+k+'"'+(cls?' class="'+cls+'"':'')+'>';return k==="w7_delacroix"?'<span class="w7-detail">'+out+'</span>':out;}
 var lb=document.createElement("div");lb.className="lightbox";lb.setAttribute("role","dialog");lb.setAttribute("aria-modal","true");lb.setAttribute("aria-label","Image viewer");
 lb.innerHTML='<div class="lb-box"><button class="lb-close" type="button" aria-label="Close">×</button><button class="lb-nav lb-prev" type="button" aria-label="Previous image">‹</button><button class="lb-nav lb-next" type="button" aria-label="Next image">›</button><div class="lb-body"></div></div>';document.body.appendChild(lb);
 var last=null,lbList=[],lbIdx=0,lbTouchX=0;
@@ -2353,7 +2642,7 @@ function renderLb(){
   var k=lbList[lbIdx];if(!k||!M[k])return;
   var m=M[k];
   var cnt=lbList.length>1?'<div class="lb-count">'+(lbIdx+1)+' / '+lbList.length+' · Swipe or use ‹ ›</div>':'';
-  lb.querySelector(".lb-body").innerHTML='<img src="'+S[k]+'" alt="'+e(m.depicts)+'"><div class="lb-cap">'+cnt+'<b>'+e(m.caption?m.caption.split(" — ")[0]:m.depicts)+'</b>'+e(m.artist)+(m.date?" · "+e(m.date):"")+(m.location?" · "+e(m.location):"")+'<br>License: '+e(m.license)+((k.indexOf('w4_')==0||k.indexOf('w5_')==0||k.indexOf('w6_')==0||k.indexOf('w7_')==0||k.indexOf('w10_')==0||k.indexOf('w11_')==0||k.indexOf('w12_')==0||k.indexOf('w17_')==0||k.indexOf('w18_')==0||k.indexOf('w19_')==0||k.indexOf('w20_')==0)?' · '+e(m.title):'')+(m.url?' · <a href="'+e(m.url)+'" target="_blank" rel="noopener">'+((m.sourceLabel&&m.sourceLabel!=="Wikimedia Commons")?e(m.sourceLabel):"Wikimedia Commons file")+'</a>':'')+'</div>';
+  lb.querySelector(".lb-body").innerHTML='<img src="'+S[k]+'" alt="'+e(m.depicts)+'"><div class="lb-cap">'+cnt+'<b>'+e(m.caption?m.caption.split(" — ")[0]:m.depicts)+'</b>'+e(m.artist)+(m.date?" · "+e(m.date):"")+(m.location?" · "+e(m.location):"")+'<br>License: '+licLink(m)+((k.indexOf('w4_')==0||k.indexOf('w5_')==0||k.indexOf('w6_')==0||k.indexOf('w7_')==0||k.indexOf('w10_')==0||k.indexOf('w11_')==0||k.indexOf('w12_')==0||k.indexOf('w17_')==0||k.indexOf('w18_')==0||k.indexOf('w19_')==0||k.indexOf('w20_')==0||k.indexOf('w21_')==0)?' · '+e(m.title):'')+(m.url?' · <a href="'+e(m.url)+'" target="_blank" rel="noopener">'+((m.sourceLabel&&m.sourceLabel!=="Wikimedia Commons")?e(m.sourceLabel):"Wikimedia Commons file")+'</a>':'')+'</div>';
   lb.querySelector(".lb-prev").hidden=lbList.length<2;
   lb.querySelector(".lb-next").hidden=lbList.length<2;
 }
@@ -2364,9 +2653,9 @@ function open(k){
   document.querySelectorAll("#content [data-lbk]").forEach(function(el){var kk=el.getAttribute("data-lbk");if(kk&&M[kk]&&S[kk]&&!seen[kk]){seen[kk]=1;arr.push(kk);}});
   if(!seen[k]&&M[k]&&S[k])arr.unshift(k);
   lbList=arr;lbIdx=Math.max(0,lbList.indexOf(k));
-  renderLb();lb.classList.add("open");lb.querySelector(".lb-close").focus();
+  renderLb();lb.classList.add("open");var appEl=document.querySelector(".app");if(appEl)appEl.inert=true;lb.querySelector(".lb-close").focus();
 }
-function close(){lb.classList.remove("open");if(last&&last.focus)last.focus();}
+function close(){lb.classList.remove("open");var appEl=document.querySelector(".app");if(appEl)appEl.inert=false;if(last&&last.focus)last.focus();}
 lb.addEventListener("click",function(ev){
   if(ev.target.closest(".lb-prev")){stepLb(-1);return;}
   if(ev.target.closest(".lb-next")){stepLb(1);return;}
@@ -2379,60 +2668,62 @@ document.addEventListener("keydown",function(ev){
     if(ev.key==="Escape")close();
     else if(ev.key==="ArrowLeft"){ev.preventDefault();stepLb(-1);}
     else if(ev.key==="ArrowRight"){ev.preventDefault();stepLb(1);}
+    else trapFocus(lb,ev);
     return;
   }
   if((ev.key==="Enter"||ev.key===" ")&&ev.target.dataset&&ev.target.dataset.lbk){ev.preventDefault();open(ev.target.dataset.lbk);}
 });
-document.addEventListener("click",function(ev){var t=ev.target.closest("[data-lbk]");if(!t)return;ev.preventDefault();ev.stopPropagation();open(t.dataset.lbk);},true);
+document.addEventListener("click",function(ev){if(ev.target.closest("a"))return;var t=ev.target.closest("[data-lbk]");if(!t)return;ev.preventDefault();ev.stopPropagation();open(t.dataset.lbk);},true);
 function wrap(k,cls,inner){return '<div class="'+cls+'" data-lbk="'+k+'" tabindex="0" role="button" aria-label="Enlarge: '+e(M[k].depicts)+'">'+inner+'</div>';}
 function linkifyUrls(){var w=document.createTreeWalker(content,NodeFilter.SHOW_TEXT,null),ns=[];while(w.nextNode()){var n=w.currentNode;if((/https?:\/\//.test(n.nodeValue)||/\[[^\]]+\]\(https?:\/\//.test(n.nodeValue))&&!(n.parentElement&&n.parentElement.closest("a")))ns.push(n);}
  ns.forEach(function(n){var t=n.nodeValue,re=/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)|(https?:\/\/[^\s]+)/g,f=document.createDocumentFragment(),last=0,m;while((m=re.exec(t))){f.appendChild(document.createTextNode(t.slice(last,m.index)));var a=document.createElement("a");a.className="cite-link";a.target="_blank";a.rel="noopener noreferrer";if(m[2]){a.href=m[2];a.textContent=m[1];last=m.index+m[0].length;}else{var u=m[3].replace(/[.,;:]+$/,"");a.href=u;a.textContent=u;last=m.index+u.length;}f.appendChild(a);}
  f.appendChild(document.createTextNode(t.slice(last)));n.parentNode.replaceChild(f,n);});}var content=document.getElementById("content"),busy=false;
-function credits(){var r="";Object.keys(M).forEach(function(k){var m=M[k];r+='<tr><td>'+e(m.depicts)+'</td><td>'+e(m.artist)+'</td><td>'+e(m.date)+'</td><td>'+(m.url?'<a href="https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia" target="_blank" rel="noopener">'+e(m.license)+'</a>':e(m.license))+'</td><td>'+(m.url?'<a href="'+e(m.url)+'" target="_blank" rel="noopener">'+e(m.sourceLabel||"Commons")+'</a>':(k.indexOf("w4_")==0?e(m.title):'—'))+'</td></tr>';});
+function credits(){var r="";Object.keys(M).forEach(function(k){var m=M[k];r+='<tr><td>'+e(m.depicts)+'</td><td>'+e(m.artist)+'</td><td>'+e(m.date)+'</td><td>'+licLink(m)+'</td><td>'+(m.url?'<a href="'+e(m.url)+'" target="_blank" rel="noopener">'+e(m.sourceLabel||"Commons")+'</a>':(k.indexOf("w4_")==0?e(m.title):'—'))+'</td></tr>';});
 return '<details class="img-credits" id="img-credits"><summary>Image &amp; Font Credits</summary><div class="tw"><table><thead><tr><th>Image</th><th>Artist</th><th>Date</th><th>License</th><th>Source</th></tr></thead><tbody>'+r+'</tbody></table></div><p>Headings are set in <b>EB Garamond</b> by Georg Duffner and Octavio Pardo, used under the <a href="https://openfontlicense.org" target="_blank" rel="noopener">SIL Open Font License 1.1</a> (subset embedded).</p></details>';}
+window.__ANG_DECORATE__=decorate;
 function decorate(){if(busy)return;busy=true;try{
  var hero=content.querySelector(".hero");
- if(hero&&!content.querySelector(".ang-banner")){hero.insertAdjacentHTML("beforebegin",wrap("b_home","ang-banner",img("b_home")));
-  var g="";Object.keys(M).forEach(function(k){if(M[k].kind==="portrait")g+=wrap(k,"ang-fig",img(k)+e(M[k].depicts.split(/[,(]/)[0]));});
+ if(hero&&!content.querySelector(".ang-banner")){hero.insertAdjacentHTML("beforebegin",'<div class="ang-banner"><button type="button" class="art-trigger" data-lbk="b_home" aria-label="Enlarge: '+e(M.b_home.depicts)+'">'+img("b_home","",true)+'</button></div>');
+  var g="";Object.keys(M).forEach(function(k){if(M[k].kind==="portrait")g+='<button type="button" class="ang-fig" data-lbk="'+k+'" aria-label="Enlarge: '+e(M[k].depicts)+'"><img src="'+S[k]+'" alt="" loading="lazy">'+e(M[k].depicts.split(/[,(]/)[0])+'</button>';});
   hero.insertAdjacentHTML("afterend",'<div class="ms-divider" aria-hidden="true">✠ ❦ ✠</div><h2 class="section-title">Angels &amp; Authorities in Sacred Art</h2><div class="ang-gallery">'+g+'</div>');}
  var sh=content.querySelector(".sheet-head");
  if(sh&&!content.querySelector(".ang-banner")){var nm=(sh.textContent||"").toLowerCase(),th=null;
   var ac=sh.getAttribute("style")||"";var DATA=window.__EXPLORER_DATA__;
   DATA.themes.forEach(function(t){if(!th&&sh.textContent.indexOf(t.name)>=0)th=t.id;});
   var bk="b_"+(th&&M["b_"+th]?th:(th==="front"?"home":"home"));
-  var featuredSheets={"52": "w4_zechariah", "60": "w4_memling", "39": "w4_bloch", "75": "w4_lyrist", "40": "w4_statue", "70": "w7_delacroix", "41": "w5_michael", "42": "w5_berruguete", "24": "w5_cavarozzi", "13": "w12_lot_sodom", "20": "w12_tobias_pollaiuolo", "43": "w12_tobias_titian", "49": "w12_ezekiel_vision", "58": "w12_memling_michael", "59": "w12_rebel_angels", "64": "w12_joan", "76": "w12_daniel_vision", "79": "w12_gloria", "80": "w12_peter_prison", "81": "w12_gethsemane", "7": "w17_guariento_choirs", "27": "w17_murillo_guardian", "28": "w17_blake_morning_stars", "44": "w17_giovanni_spheres", "47": "w17_durer_winds", "51": "w17_raphael_disputa", "62": "w17_trent", "84": "w17_ravenna_michael", "85": "era_florence", "87": "w17_overbeck_annunciation"};
-var fml=sh.querySelector(".meta-line"),fsm=fml&&/Sheet ([0-9]+) of/.exec(fml.textContent||"");
+  var featuredSheets={"52": "w4_zechariah", "60": "w4_memling", "39": "w4_bloch", "75": "w4_lyrist", "40": "w21_michael_met", "70": "w7_delacroix", "41": "w5_michael", "42": "w5_berruguete", "24": "w5_cavarozzi", "13": "w12_lot_sodom", "20": "w12_tobias_pollaiuolo", "43": "w12_tobias_titian", "49": "w12_ezekiel_vision", "58": "w12_memling_michael", "59": "w12_rebel_angels", "64": "w12_joan", "76": "w12_daniel_vision", "79": "w12_gloria", "80": "w12_peter_prison", "81": "w12_gethsemane", "7": "w17_guariento_choirs", "27": "w17_murillo_guardian", "28": "w17_blake_morning_stars", "44": "w17_giovanni_spheres", "47": "w17_durer_winds", "51": "w17_raphael_disputa", "62": "w17_trent", "84": "w17_ravenna_michael", "85": "era_florence", "87": "w17_overbeck_annunciation"};
+var fnum=sh.getAttribute("data-sheet-num"),fsm=fnum?[fnum,fnum]:null;
    var fk=fsm&&featuredSheets[fsm[1]];
    if(fk&&M[fk]&&S[fk]){
     var fm=M[fk];
-    sh.insertAdjacentHTML("beforebegin",wrap(fk,"ang-banner ang-featured",img(fk)+'<div class="ang-banner-cap"><span class="ang-featured-label">Sacred Art</span><b>'+e(fm.depicts)+'</b><span class="ang-featured-credit">'+e(fm.artist)+(fm.date?" · "+e(fm.date):"")+'</span><span class="ang-featured-note">'+e(fm.note||fm.location||"")+'</span><span class="ang-featured-source">'+e(fm.title)+' · Select to enlarge</span></div>'));
-   }else sh.insertAdjacentHTML("beforebegin",wrap(bk,"ang-banner",img(bk)));
+    var fLic=licDeed(fm)?' · License: '+licLink(fm):(fm.license?' · '+e(fm.license):'');var fSrc=fm.url?'<a href="'+e(fm.url)+'" target="_blank" rel="noopener noreferrer">'+e(fm.sourceLabel||"Wikimedia Commons")+'</a>':e(fm.title||"");sh.insertAdjacentHTML("beforebegin",'<div class="ang-banner ang-featured"><button type="button" class="art-trigger" data-lbk="'+fk+'" aria-label="Enlarge: '+e(fm.depicts)+'">'+img(fk,"",true)+'</button><div class="ang-banner-cap"><span class="ang-featured-label">Sacred Art</span><b>'+e(fm.depicts)+'</b><span class="ang-featured-credit">'+e(fm.artist)+(fm.date?" · "+e(fm.date):"")+'</span>'+(fm.note?'<span class="ang-featured-note">'+e(fm.note)+'</span>':'')+'<span class="ang-featured-source">'+(fSrc?fSrc+fLic:'Tap artwork to enlarge')+'</span></div></div>');
+   }else sh.insertAdjacentHTML("beforebegin",'<div class="ang-banner"><button type="button" class="art-trigger" data-lbk="'+bk+'" aria-label="Enlarge: '+e(M[bk].depicts)+'">'+img(bk,"",true)+'</button></div>');
   var title=(sh.querySelector("h1,h2")||sh).textContent.toLowerCase();if(fsm&&(fsm[1]==="17"||fsm[1]==="18"||fsm[1]==="19"))title+=" thomist";var sc0=content.querySelector(".scope p");if(sc0)sc0.classList.add("ang-intro");
   for(var k in M){if(M[k].kind==="portrait"&&(M[k].kw||[]).some(function(w){return title.indexOf(w)>=0;})){if(!(k==="p_guardian"&&fsm&&(fsm[1]==="21"||fsm[1]==="25"||fsm[1]==="26")))sh.insertAdjacentHTML("afterbegin",wrap(k,"ang-port",img(k)));break;}}}
  
   if(sh&&!content.querySelector(".era-gallery")){
-   var eraMap={"Early Christian Angelic Art":["w17_ravenna_michael","era_sinai"],"Byzantine Angel Iconography":["art_sanmarco","w10_sariguzel"],"Medieval Angel Iconography":["w4_angelus","w5_tetramorph"],"Renaissance & Baroque Angels":["w17_angelico_coronation","w19_leonardo_annunciation"]};
+   var eraMap={"Early Christian Angelic Art":["w17_ravenna_michael","era_sinai"],"Byzantine Angel Iconography":["art_sanmarco","w10_sariguzel"],"Medieval Angel Iconography":["w21_dominions_collaert","w5_tetramorph"],"Renaissance & Baroque Angels":["w17_angelico_coronation","w19_leonardo_annunciation"]};
    var ht=(sh.textContent||"");
    var ek=null;Object.keys(eraMap).forEach(function(nm){if(!ek&&ht.indexOf(nm)>=0)ek=eraMap[nm];});
-   if(ek){var cards=ek.map(function(k){var mm=M[k];return wrap(k,"era-card",img(k)+'<div class="era-cap"><b>'+e(mm.caption.split(" — ")[0])+'</b>'+e(mm.caption.split(" — ").slice(1).join(" — "))+'</div>');}).join("");
+   if(ek){var cards=ek.map(function(k){var mm=M[k];var eLic=licDeed(mm)?'<span class="w10-source" style="display:block">'+(mm.url?'Source: <a href="'+e(mm.url)+'" target="_blank" rel="noopener noreferrer">'+e(mm.sourceLabel||"Wikimedia Commons")+'</a> · ':'')+'License: '+licLink(mm)+'</span>':'';return '<div class="era-card"><button type="button" class="art-trigger" data-lbk="'+k+'" aria-label="Enlarge: '+e(mm.depicts)+'">'+img(k)+'</button><div class="era-cap"><b>'+e(mm.caption.split(" — ")[0])+'</b>'+e(mm.caption.split(" — ").slice(1).join(" — "))+eLic+'</div></div>';}).join("");
     var ban=content.querySelector(".ang-banner");
     (ban||sh).insertAdjacentHTML("afterend",'<div class="era-gallery" aria-label="Era artwork gallery">'+cards+'</div>');}
   }
    /* Card artwork: show the matching embedded artwork inside its Reading Card (Sheets 83-86). */
-   var cardArt={"83": {"3": "era_priscilla", "7": "art_junius", "9": "art_bm_michael", "10": "art_pudenziana", "11": "era_smm", "8": "w10_sariguzel"}, "84": {"7": "era_sinai", "8": "art_hs_bema", "9": "w20_hagia_seraph", "11": "era_rublev", "4": "w19_ravenna_gabriel", "10": "w17_synaxis_michael", "3": "w19_gelati_michael", "6": "art_bm_michael", "13": "w19_hermeneia"}, "85": {"5": "era_florence", "6": "art_guariento_full", "7": "era_chartres", "8": "art_reims", "9": "art_lincoln", "12": "art_sanmarco", "13": "w10_barton"}, "86": {"3": "era_angelico", "4": "art_botticini_full", "6": "art_cantoria", "7": "art_sistine", "9": "art_reni_full", "10": "p_gabriel", "11": "art_teresa", "12": "era_ponte", "13": "p_michael", "14": "p_raphael", "15": "art_seven_full", "5": "w19_sciuti_cherub"}, "49": {"3": "w12_eden_expulsion", "6": "w5_tetramorph", "8": "w19_holbein_ezekiel", "10": "w20_hagia_seraph", "4": "w19_mercy_seat"}, "64": {"4": "w5_francis", "5": "w12_aquinas_cord", "6": "w19_merson_joan", "7": "w12_frances_rome", "8": "art_teresa", "9": "w12_gargano"}, "27": {"4": "w5_kern"}, "7": {"6": "w4_angelus", "3": "w20_hagia_seraph", "4": "w5_tetramorph", "9": "w19_principalities", "10": "w5_michael", "11": "w5_cavarozzi", "5": "w19_thrones", "7": "w19_virtues", "8": "w19_powers"}, "70": {"7": "w19_rembrandt_jacob", "3": "w11_hagar", "4": "w11_mamre", "5": "w11_isaac", "6": "w11_ladder", "8": "w11_bush", "9": "w11_pillar", "10": "w11_balaam", "11": "w11_gideon", "12": "w11_manoah", "13": "w11_david", "14": "w11_zechariah", "15": "w11_incarnation"}, "13": {"3": "w11_mamre", "4": "w19_lot_monreale", "5": "w7_delacroix", "6": "w11_manoah", "7": "w12_elijah_angel", "8": "w12_raphael_leaving", "10": "w20_hagia_seraph", "11": "w12_ezekiel_vision", "12": "w12_daniel_vision", "14": "w12_tomb", "16": "w12_peter_prison"}, "69": {"5": "w11_mamre"}, "79": {"3": "w4_zechariah", "4": "w5_berruguete", "5": "w12_joseph_dream", "6": "w12_flight_egypt", "7": "w12_shepherds", "8": "w19_luini_shepherds", "9": "w12_desert_angels", "10": "w12_bethesda", "11": "w12_gethsemane", "12": "w19_berruguete_agony", "13": "w4_bloch", "14": "w12_tomb"}, "80": {"3": "w12_ascension", "4": "w12_apostles_prison", "7": "w19_galle_peter", "8": "w19_decaisne_guardian", "5": "w19_philip", "6": "w19_cornelius", "9": "w19_herod"}, "59": {"3": "w12_seven_trumpets", "4": "w19_getty_censer", "5": "w12_mighty_angel", "6": "w19_floris_war", "7": "w5_michael", "8": "w12_seven_bowls", "9": "w12_binding_satan", "10": "w12_four_winds", "11": "w19_rev14", "12": "w19_john_angel"}, "76": {"6": "w12_ancient_days", "8": "w19_solimena_daniel", "9": "w12_daniel_vision", "16": "w12_ezekiel_tau", "17": "w12_ezekiel_vision", "18": "w19_measuring_man"}, "43": {"3": "w12_tobias_pollaiuolo", "4": "w12_bethesda", "7": "w18_raphael_dujardin", "9": "w17_raphael_bilivert", "10": "w12_raphael_leaving", "13": "w17_raphael_lastman", "5": "w17_raphael_strozzi", "6": "w17_raphael_botticini", "11": "w17_raphael_verrocchio", "12": "w17_raphael_lippi", "15": "w17_raphael_dore", "17": "w17_raphael_cordoba", "8": "w18_raphael_parrocel", "14": "w18_raphael_vanloo"}, "41": {"9": "w12_rebel_angels", "11": "w17_bouguereau_soul", "12": "w12_memling_michael", "3": "w17_raphael_michael", "8": "w17_reni_michael", "13": "w17_castel_michael", "10": "w19_abildgaard_moses"}, "42": {"7": "w12_daniel_vision", "8": "w4_zechariah", "9": "era_angelico", "11": "w19_leonardo_annunciation", "4": "w12_joseph_dream", "12": "w17_millet_angelus"}, "52": {"3": "w12_sinai_moses"}, "58": {"6": "w12_purgatory", "7": "w12_resurrection_flesh", "9": "w19_angelico_judgment", "3": "w17_bouguereau_soul"}, "81": {"3": "w12_joseph_dream", "4": "w12_shepherds", "5": "w12_desert_angels", "6": "w12_bethesda", "7": "w19_procaccini_agony", "8": "w4_bloch", "9": "w12_tomb", "10": "w12_ascension", "11": "w12_peter_prison", "12": "w19_herod"}, "78": {"3": "w4_zechariah", "4": "w12_joseph_dream", "5": "w12_gloria", "6": "w12_desert_angels", "7": "w12_bethesda", "8": "w12_gethsemane", "11": "w12_tomb", "12": "w12_ascension", "13": "w12_peter_prison"}, "74": {"8": "w12_ancient_days", "9": "w12_daniel_vision", "10": "w12_ezekiel_tau", "5": "w17_raphael_bilivert", "11": "w19_measuring_man"}, "57": {"4": "w12_purgatory", "5": "w12_resurrection_flesh", "6": "w12_memling_michael", "8": "w12_seven_trumpets", "9": "w12_mighty_angel", "10": "w12_rebel_angels", "11": "w12_binding_satan", "3": "w17_bouguereau_soul"}, "61": {"9": "w12_aquinas_cord", "10": "w12_gargano", "3": "w17_lateran4", "6": "w17_nicaea2"}, "14": {"9": "w17_nicaea2", "11": "w17_lateran4"}, "20": {"3": "w17_guercino_guardian", "5": "w17_raphael_verrocchio", "9": "w17_rubens_sennacherib"}, "24": {"3": "w17_guercino_guardian", "7": "w17_murillo_guardian"}, "25": {"7": "w17_bouguereau_soul", "8": "w12_purgatory"}, "26": {"3": "era_angelico", "10": "w12_eden_expulsion"}, "28": {"3": "w17_michelangelo_light", "4": "w17_blake_morning_stars", "10": "w12_rebel_angels", "11": "w17_lateran4", "12": "w17_vatican1b"}, "29": {"6": "w17_dore_empyrean"}, "38": {"3": "w5_michael", "4": "w5_berruguete", "5": "w12_tobias_pollaiuolo", "8": "w17_charlemagne"}, "39": {"4": "w12_gloria", "5": "w12_desert_angels", "6": "w12_gethsemane", "7": "w12_ascension", "8": "w17_angelico_coronation", "10": "w17_titian_assumption", "9": "w19_vierge_anges"}, "40": {"3": "w17_raphael_botticini", "13": "w17_raphael_lastman"}, "47": {"3": "w19_duvet_winds"}, "51": {"6": "w19_eucharist_angels", "8": "w17_verrocchio_baptism"}, "54": {"4": "w12_daniel_vision", "8": "w17_durer_candlesticks"}, "60": {"11": "w17_angelico_heaven"}, "62": {"3": "w17_nicaea1", "7": "w17_charlemagne", "8": "w17_nicaea2", "9": "w17_lateran4", "11": "w19_florence_council", "12": "w17_vatican1b"}, "75": {"7": "w17_raphael_bilivert", "8": "w12_seven_trumpets", "9": "w11_zechariah"}, "82": {"4": "w17_nicaea2", "14": "w17_trent", "16": "w17_charlemagne", "3": "w19_mercy_seat"}, "87": {"3": "w19_overbeck_music", "4": "w17_beuron_angel", "10": "w17_denis_annunciation"}, "88": {"7": "art_bm_michael", "8": "era_angelico", "9": "w12_memling_michael", "10": "w17_raphael_verrocchio", "13": "w17_sistine_putti", "11": "w19_censer_met", "14": "art_seven_full"}, "36": {"13": "w19_regina_angelorum"}};
+   var cardArt={"83": {"3": "era_priscilla", "7": "art_junius", "9": "art_bm_michael", "10": "art_pudenziana", "11": "era_smm", "8": "w10_sariguzel"}, "84": {"7": "era_sinai", "8": "art_hs_bema", "9": "w20_hagia_seraph", "11": "era_rublev", "4": "w19_ravenna_gabriel", "10": "w17_synaxis_michael", "3": "w19_gelati_michael", "6": "art_bm_michael", "13": "w19_hermeneia"}, "85": {"5": "era_florence", "6": "art_guariento_full", "7": "era_chartres", "8": "art_reims", "9": "art_lincoln", "12": "art_sanmarco", "13": "w10_barton"}, "86": {"3": "era_angelico", "4": "art_botticini_full", "6": "art_cantoria", "7": "art_sistine", "9": "art_reni_full", "10": "p_gabriel", "11": "art_teresa", "12": "era_ponte", "13": "p_michael", "14": "p_raphael", "15": "art_seven_full", "5": "w19_sciuti_cherub"}, "49": {"3": "w12_eden_expulsion", "6": "w5_tetramorph", "8": "w19_holbein_ezekiel", "10": "w20_hagia_seraph", "4": "w19_mercy_seat"}, "64": {"4": "w5_francis", "5": "w12_aquinas_cord", "6": "w19_merson_joan", "7": "w12_frances_rome", "8": "art_teresa", "9": "w12_gargano"}, "27": {"4": "w5_kern"}, "7": {"6": "w21_dominions_collaert", "3": "w20_hagia_seraph", "4": "w5_tetramorph", "9": "w19_principalities", "10": "w5_michael", "11": "w5_cavarozzi", "5": "w19_thrones", "7": "w19_virtues", "8": "w19_powers"}, "70": {"7": "w19_rembrandt_jacob", "3": "w11_hagar", "4": "w11_mamre", "5": "w11_isaac", "6": "w11_ladder", "8": "w11_bush", "9": "w11_pillar", "10": "w11_balaam", "11": "w11_gideon", "12": "w11_manoah", "13": "w11_david", "14": "w11_zechariah", "15": "w11_incarnation"}, "13": {"3": "w11_mamre", "4": "w19_lot_monreale", "5": "w7_delacroix", "6": "w11_manoah", "7": "w12_elijah_angel", "8": "w12_raphael_leaving", "10": "w20_hagia_seraph", "11": "w12_ezekiel_vision", "12": "w12_daniel_vision", "14": "w12_tomb", "16": "w12_peter_prison"}, "69": {"5": "w11_mamre"}, "79": {"3": "w4_zechariah", "4": "w5_berruguete", "5": "w12_joseph_dream", "6": "w12_flight_egypt", "7": "w12_shepherds", "8": "w19_luini_shepherds", "9": "w12_desert_angels", "10": "w12_bethesda", "11": "w12_gethsemane", "12": "w19_berruguete_agony", "13": "w4_bloch", "14": "w12_tomb"}, "80": {"3": "w12_ascension", "4": "w12_apostles_prison", "7": "w19_galle_peter", "8": "w19_decaisne_guardian", "5": "w19_philip", "6": "w19_cornelius", "9": "w19_herod"}, "59": {"3": "w12_seven_trumpets", "4": "w19_getty_censer", "5": "w12_mighty_angel", "6": "w19_floris_war", "7": "w5_michael", "8": "w12_seven_bowls", "9": "w12_binding_satan", "10": "w12_four_winds", "11": "w19_rev14", "12": "w19_john_angel"}, "76": {"6": "w12_ancient_days", "8": "w19_solimena_daniel", "9": "w12_daniel_vision", "16": "w12_ezekiel_tau", "17": "w12_ezekiel_vision", "18": "w19_measuring_man"}, "43": {"3": "w12_tobias_pollaiuolo", "4": "w12_bethesda", "7": "w18_raphael_dujardin", "9": "w17_raphael_bilivert", "10": "w12_raphael_leaving", "13": "w17_raphael_lastman", "5": "w17_raphael_strozzi", "6": "w17_raphael_botticini", "11": "w17_raphael_verrocchio", "12": "w17_raphael_lippi", "15": "w17_raphael_dore", "17": "w17_raphael_cordoba", "8": "w18_raphael_parrocel", "14": "w18_raphael_vanloo"}, "41": {"9": "w12_rebel_angels", "11": "w17_bouguereau_soul", "12": "w12_memling_michael", "3": "w17_raphael_michael", "8": "w17_reni_michael", "13": "w17_castel_michael", "10": "w19_abildgaard_moses"}, "42": {"7": "w12_daniel_vision", "8": "w4_zechariah", "9": "era_angelico", "11": "w19_leonardo_annunciation", "4": "w12_joseph_dream", "12": "w17_millet_angelus"}, "52": {"3": "w12_sinai_moses"}, "58": {"6": "w12_purgatory", "7": "w12_resurrection_flesh", "9": "w19_angelico_judgment", "3": "w17_bouguereau_soul"}, "81": {"3": "w12_joseph_dream", "4": "w12_shepherds", "5": "w12_desert_angels", "6": "w12_bethesda", "7": "w19_procaccini_agony", "8": "w4_bloch", "9": "w12_tomb", "10": "w12_ascension", "11": "w12_peter_prison", "12": "w19_herod"}, "78": {"3": "w4_zechariah", "4": "w12_joseph_dream", "5": "w12_gloria", "6": "w12_desert_angels", "7": "w12_bethesda", "8": "w12_gethsemane", "11": "w12_tomb", "12": "w12_ascension", "13": "w12_peter_prison"}, "74": {"8": "w12_ancient_days", "9": "w12_daniel_vision", "10": "w12_ezekiel_tau", "5": "w17_raphael_bilivert", "11": "w19_measuring_man"}, "57": {"4": "w12_purgatory", "5": "w12_resurrection_flesh", "6": "w12_memling_michael", "8": "w12_seven_trumpets", "9": "w12_mighty_angel", "10": "w12_rebel_angels", "11": "w12_binding_satan", "3": "w17_bouguereau_soul"}, "61": {"9": "w12_aquinas_cord", "10": "w12_gargano", "3": "w17_lateran4", "6": "w17_nicaea2"}, "14": {"9": "w17_nicaea2", "11": "w17_lateran4"}, "20": {"3": "w17_guercino_guardian", "5": "w17_raphael_verrocchio", "9": "w17_rubens_sennacherib"}, "24": {"3": "w17_guercino_guardian", "7": "w17_murillo_guardian"}, "25": {"7": "w17_bouguereau_soul", "8": "w12_purgatory"}, "26": {"3": "era_angelico", "10": "w12_eden_expulsion"}, "28": {"3": "w17_michelangelo_light", "4": "w17_blake_morning_stars", "10": "w12_rebel_angels", "11": "w17_lateran4", "12": "w17_vatican1b"}, "29": {"6": "w17_dore_empyrean"}, "38": {"3": "w5_michael", "4": "w5_berruguete", "5": "w12_tobias_pollaiuolo", "8": "w17_charlemagne"}, "39": {"4": "w12_gloria", "5": "w12_desert_angels", "6": "w12_gethsemane", "7": "w12_ascension", "8": "w17_angelico_coronation", "10": "w17_titian_assumption", "9": "w19_vierge_anges"}, "40": {"3": "w17_raphael_botticini", "13": "w17_raphael_lastman"}, "47": {"3": "w19_duvet_winds"}, "51": {"6": "w19_eucharist_angels", "8": "w17_verrocchio_baptism"}, "54": {"4": "w12_daniel_vision", "8": "w17_durer_candlesticks"}, "60": {"11": "w17_angelico_heaven"}, "62": {"3": "w17_nicaea1", "7": "w17_charlemagne", "8": "w17_nicaea2", "9": "w17_lateran4", "11": "w19_florence_council", "12": "w17_vatican1b"}, "75": {"7": "w17_raphael_bilivert", "8": "w12_seven_trumpets", "9": "w11_zechariah"}, "82": {"4": "w17_nicaea2", "14": "w17_trent", "16": "w17_charlemagne", "3": "w19_mercy_seat"}, "87": {"3": "w19_overbeck_music", "4": "w17_beuron_angel", "10": "w17_denis_annunciation"}, "88": {"7": "art_bm_michael", "8": "era_angelico", "9": "w12_memling_michael", "10": "w17_raphael_verrocchio", "13": "w17_sistine_putti", "11": "w19_censer_met", "14": "art_seven_full"}, "36": {"13": "w19_regina_angelorum"}};
    var cardCap={"b_home":"The Assumption of the Virgin — Francesco Botticini · c. 1475–76 · National Gallery, London","b_christ":"St Michael the Archangel — Guido Reni · c. 1636 · Santa Maria della Concezione, Rome","b_art":"Angel panel, chapel of the Carrara palace — Guariento di Arpo · 1354 · Musei Civici, Padua","b_hierarchy":"The Seven Archangels — unknown Baroque artist · 17th–18th century","p_gabriel":"St Gabriel, from The Annunciation — Peter Paul Rubens · c. 1609–10","p_michael":"St Michael the Archangel, “Quis sicut Deus” — Master of Calamarca (attrib.), Andean Baroque · c. 1680–1700","p_raphael":"St Raphael, Custos Cordubae — unknown artist, Spanish Baroque · 17th century"};
    if(sh){
-    var ml=sh.querySelector(".meta-line"),sm=ml&&/Sheet (\d+) of/.exec(ml.textContent||""),sn=sm?Number(sm[1]):0,cm=cardArt[sn];
+    var sn=Number(sh.getAttribute("data-sheet-num")||0),cm=cardArt[sn];
     if(cm){content.querySelectorAll("article.card[data-row]").forEach(function(card){
      var k=cm[card.getAttribute("data-row")];if(!k||!S[k]||card.querySelector(".card-art"))return;
      var mm=M[k],cap=mm.caption||cardCap[k]||mm.depicts,parts=cap.split(" — ");
-     var fig='<figure class="card-art" data-lbk="'+k+'" tabindex="0" role="button" aria-label="Enlarge: '+e(mm.depicts)+'">'+img(k)+'<figcaption><b>'+e(parts[0])+'</b>'+e(parts.slice(1).join(" — "))+'</figcaption></figure>';
+     var fig='<figure class="card-art" data-art-key="'+k+'"><button type="button" class="card-art-btn" data-lbk="'+k+'" aria-label="Enlarge: '+e(mm.depicts)+'">'+img(k)+'</button><figcaption><b>'+e(parts[0])+'</b>'+e(parts.slice(1).join(" — "))+'</figcaption></figure>';
      var top=card.querySelector(".card-top");if(top)top.insertAdjacentHTML("afterend",fig);else card.insertAdjacentHTML("afterbegin",fig);});}
     if(cm){content.querySelectorAll("tr[data-row]").forEach(function(tr){
      var k=cm[tr.getAttribute("data-row")];if(!k||!S[k]||tr.querySelector(".tbl-thumb"))return;
      var mm=M[k],cap=mm.caption||cardCap[k]||mm.depicts,titleTxt=cap.split(" — ")[0];
-     var td=tr.children[2]||tr.children[1]||tr.children[0];if(!td)return;
-     var btn='<button type="button" class="tbl-thumb" data-lbk="'+k+'" aria-label="View artwork: '+e(mm.depicts)+'" title="'+e(cap)+'"><img src="'+S[k]+'" alt="'+e(mm.depicts)+'" loading="lazy"><span>'+e(titleTxt)+'</span></button>';
+     var td=tr.children[0];if(!td)return;
+     var btn='<button type="button" class="tbl-thumb" data-lbk="'+k+'" aria-label="View artwork: '+e(mm.depicts)+'" title="'+e(cap)+'"><img src="'+S[k]+'" alt="" loading="lazy"><span>'+e(titleTxt)+'</span></button>';
      td.insertAdjacentHTML("beforeend",btn);
      if(sn===38&&k==="w17_charlemagne"&&tr.getAttribute("data-row")==="8"){
       var faceImg=td.lastElementChild.querySelector("img"),faceWrap=document.createElement("span");
@@ -2448,7 +2739,7 @@ var fml=sh.querySelector(".meta-line"),fsm=fml&&/Sheet ([0-9]+) of/.exec(fml.tex
    (function tuneBanner(){
      var ban = content.querySelector(".ang-banner");
      if (!ban || ban.querySelector(".ang-banner-cap")) return;
-     var bk = ban.getAttribute("data-lbk");
+     var bk = ban.getAttribute("data-lbk") || (ban.querySelector("[data-lbk]") && ban.querySelector("[data-lbk]").getAttribute("data-lbk"));
      var mm = bk && M[bk];
      var themeObj = null;
      if (sh) {
@@ -2458,7 +2749,7 @@ var fml=sh.querySelector(".meta-line"),fsm=fml&&/Sheet ([0-9]+) of/.exec(fml.tex
      var tagTxt = themeObj ? themeObj.name : "Catholic Angelology Explorer";
      ban.style.setProperty("--banner-accent", accent);
      if (mm) {
-       ban.insertAdjacentHTML("beforeend", '<div class="ang-banner-cap"><span class="ang-banner-tag">'+e(tagTxt)+'</span><span class="ang-banner-txt">'+e(mm.depicts)+(mm.artist ? " · "+e(mm.artist) : "")+'</span></div>');
+       var bLic = licDeed(mm) ? ' · ' + licLink(mm) : ''; ban.insertAdjacentHTML("beforeend", '<div class="ang-banner-cap"><span class="ang-banner-tag">'+e(tagTxt)+'</span><span class="ang-banner-txt">'+e(mm.depicts)+(mm.artist ? " · "+e(mm.artist) : "")+bLic+'</span></div>');
      }
    })();
 
@@ -2466,7 +2757,7 @@ var fml=sh.querySelector(".meta-line"),fsm=fml&&/Sheet ([0-9]+) of/.exec(fml.tex
    var cardPortraits = {"3":{"3":"p_justin","4":"p_irenaeus","5":"p_tertullian","7":"p_origen","9":"p_hilary","10":"p_basil","12":"p_ambrose","13":"p_chrysostom","14":"p_jerome","15":"p_augustine","17":"p_dionys","18":"p_gregory","19":"p_damascene","20":"p_bede","22":"p_bernard","23":"p_lombard","24":"p_albert","25":"p_bonaventure","26":"p_aquinas","27":"p_scotus","31":"p_cajetan","33":"p_bellarmine","34":"p_suarez","35":"p_lapide","38":"p_benedict14","39":"p_alphonsus","6":"p_hippolytus","8":"p_eusebius","11":"p_nazianzen","16":"p_theodoret","21":"p_anselm","29":"p_ockham","30":"p_gerson","36":"p_petavius","37":"p_vasquez","41":"p_franzelin","42":"p_scheeben"},"8":{"3":"p_augustine","4":"p_gregory","6":"p_damascene","8":"p_bernard","9":"p_lombard","10":"p_albert","11":"p_bonaventure","12":"p_aquinas","13":"p_scotus","16":"p_suarez","17":"p_petavius","15":"p_ockham","18":"p_scheeben","5":"p_isidore","7":"p_hugh"},"9":{"13":"p_dionys"},"10":{"5":"p_dionys","10":"p_dionys"},"11":{"6":"p_suarez"},"12":{"4":"p_chrysostom","5":"p_jerome","6":"p_dionys","7":"p_gregory","8":"p_lombard","9":"p_bernard","10":"p_bonaventure","11":"p_aquinas","12":"p_suarez","13":"p_lapide","14":"p_bellarmine","16":"p_basil","15":"p_petavius","3":"p_clement"},"14":{"3":"p_tertullian","4":"p_origen","5":"p_basil","6":"p_hilary","7":"p_augustine","8":"p_damascene","10":"p_lombard","12":"p_albert","13":"p_bonaventure","14":"p_aquinas","15":"p_scotus","16":"p_suarez","17":"p_scheeben"},"17":{"4":"p_dionys"},"27":{"3":"p_bernard"},"30":{"4":"p_aquinas","5":"p_augustine"},"46":{"5":"p_aquinas","6":"p_albert","7":"p_bonaventure","8":"p_scotus","10":"p_suarez","11":"p_bellarmine","9":"p_buridan"},"48":{"7":"p_augustine"},"50":{"7":"p_augustine","12":"p_benedict14","10":"p_gerson","11":"p_ignatius"},"55":{"9":"p_benedict14"},"61":{"8":"p_benedict14"},"64":{"5":"p_aquinas","4":"p_francis","6":"p_joan","7":"p_frances","8":"p_teresa"},"67":{"5":"p_aquinas","6":"p_cajetan","8":"p_suarez"},"71":{"6":"p_augustine","8":"p_aquinas"},"72":{"6":"p_dionys"},"73":{"7":"p_suarez","9":"p_aquinas","10":"p_suarez"},"82":{"8":"p_damascene","9":"p_aquinas","10":"p_aquinas","11":"p_aquinas","12":"p_aquinas","19":"p_dionys","22":"p_bellarmine","23":"p_benedict14","15":"p_borromeo","20":"p_molanus","21":"p_paleotti"},"83":{"12":"p_chrysostom"}};
    var curSheetNum = 0;
    if (sh) {
-     var pml = sh.querySelector(".meta-line"), psm = pml && /Sheet (\d+) of/.exec(pml.textContent||"");
+     var pnum = sh.getAttribute("data-sheet-num"), psm = pnum ? [pnum, pnum] : null;
      curSheetNum = psm ? Number(psm[1]) : 0;
      var pm = cardPortraits[String(curSheetNum)];
      if (pm) {
@@ -2617,7 +2908,7 @@ var fml=sh.querySelector(".meta-line"),fsm=fml&&/Sheet ([0-9]+) of/.exec(fml.tex
        { title: "3. Timing of the Fall & Angelic Probation (Two Instants vs. Mora)", sheet: rProb.sh, t: rProb.v[2], tc: rProb.v[3], nt: rProb.v[4], ntc: rProb.v[5] },
        { title: "4. Identity of the Malakh YHWH (Created Angel vs. Logos-Theophany)", sheet: rMal.sh, t: rMal.v[3], tc: rMal.v[5], nt: (rMalNT ? rMalNT.v[4] : rMal.v[4]), ntc: (rMalNT ? rMalNT.v[5] : rMal.v[5]) }
      ];
-     var htmlT = '<section class="tvnt-showcase" aria-label="Thomist vs Non-Thomist Disputed Questions"><h3>Key Disputed Questions: Thomist vs. Non-Thomist Side-by-Side</h3><p class="tvnt-showcase-sub">Neutral comparison of major Catholic scholastic and patristic schools drawn directly from workbook citations.</p>';
+     var htmlT = '<section class="tvnt-showcase" aria-label="Thomist vs Non-Thomist Disputed Questions"><h3>Key Disputed Questions: Thomist vs. Non-Thomist Side-by-Side</h3><p class="tvnt-showcase-sub">Neutral comparison of major Catholic scholastic and patristic schools drawn directly from primary-source citations.</p>';
      cases.forEach(function(c){
        htmlT += '<div class="tvnt-case"><div class="tvnt-case-title"><span>' + e(c.title) + '</span><button type="button" class="tvnt-case-jump" data-jump-sheet="' + e(c.sheet) + '">Open ' + e(c.sheet) + ' →</button></div>';
        htmlT += '<div class="tvnt-grid"><div class="tvnt-col tvnt-col-t"><div class="tvnt-col-head">Thomist Position (Aquinas)</div><div>' + e(c.t) + '</div><div class="tvnt-cite">' + e(c.tc) + '</div></div>';
@@ -2682,15 +2973,25 @@ var fml=sh.querySelector(".meta-line"),fsm=fml&&/Sheet ([0-9]+) of/.exec(fml.tex
      // Ensure popover element exists once
      if (!document.getElementById("glossPop")) {
        var pop = document.createElement("div");
-       pop.id = "glossPop"; pop.className = "gloss-pop"; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-label", "Glossary definition");
+       pop.id = "glossPop"; pop.className = "gloss-pop"; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-modal", "true"); pop.setAttribute("aria-label", "Glossary definition");
        document.body.appendChild(pop);
+       var gOpener = null;
+       function closeGloss(restore) {
+         if (!pop.classList.contains("open")) return;
+         pop.classList.remove("open");
+         if (gOpener) { gOpener.setAttribute("aria-expanded", "false"); if (restore && gOpener.focus) gOpener.focus(); }
+         gOpener = null;
+       }
        document.addEventListener("click", function(ev){
          var gt = ev.target.closest(".gloss-term");
          if (gt) {
            ev.preventDefault(); ev.stopPropagation();
+           if (gOpener === gt && pop.classList.contains("open")) { closeGloss(true); return; }
            var ent = G.entries[gt.getAttribute("data-gid")];
            if (!ent) return;
-           pop.innerHTML = '<div class="gloss-pop-head"><div class="gloss-pop-title">' + e(ent.term) + '</div><button type="button" class="gloss-pop-close" aria-label="Close">×</button></div>'
+           if (gOpener) gOpener.setAttribute("aria-expanded", "false");
+           gOpener = gt; gt.setAttribute("aria-expanded", "true");
+           pop.innerHTML = '<div class="gloss-pop-head"><div class="gloss-pop-title" lang="la">' + e(ent.term) + '</div><button type="button" class="gloss-pop-close" aria-label="Close">×</button></div>'
              + '<p class="gloss-pop-def">' + e(ent.def) + '</p>'
              + (ent.thomist ? '<div class="gloss-pop-sub"><b>Thomist:</b> ' + e(ent.thomist) + '</div>' : '')
              + (ent.nonthomist ? '<div class="gloss-pop-sub"><b>Non-Thomist:</b> ' + e(ent.nonthomist) + '</div>' : '')
@@ -2701,13 +3002,17 @@ var fml=sh.querySelector(".meta-line"),fsm=fml&&/Sheet ([0-9]+) of/.exec(fml.tex
            var left = Math.min(Math.max(12, rect.left), window.innerWidth - Math.min(420, window.innerWidth - 24) - 12);
            pop.style.left = left + "px";
            pop.style.top = Math.min(top, window.innerHeight - 220) + "px";
+           var cb = pop.querySelector(".gloss-pop-close"); if (cb) cb.focus();
            return;
          }
-         if (ev.target.closest(".gloss-pop-close") || !ev.target.closest("#glossPop")) {
-           pop.classList.remove("open");
-         }
+         if (ev.target.closest(".gloss-pop-close")) { closeGloss(true); }
+         else if (!ev.target.closest("#glossPop")) { closeGloss(false); }
        });
-       document.addEventListener("keydown", function(ev){ if (ev.key === "Escape") pop.classList.remove("open"); });
+       document.addEventListener("keydown", function(ev){
+         if (!pop.classList.contains("open")) return;
+         if (ev.key === "Escape") closeGloss(true);
+         else if (window.__ANG_TRAP_FOCUS__) window.__ANG_TRAP_FOCUS__(pop, ev);
+       });
      }
      // Annotate first occurrence of each glossary term per card
      content.querySelectorAll("article.card[data-row]").forEach(function(card){
@@ -2731,7 +3036,7 @@ var fml=sh.querySelector(".meta-line"),fsm=fml&&/Sheet ([0-9]+) of/.exec(fml.tex
          var frag = document.createDocumentFragment();
          if (m.index > 0) frag.appendChild(document.createTextNode(txt.slice(0, m.index)));
          var btn = document.createElement("button");
-         btn.type = "button"; btn.className = "gloss-term"; btn.setAttribute("data-gid", gid);
+         btn.type = "button"; btn.className = "gloss-term"; btn.setAttribute("data-gid", gid); btn.setAttribute("aria-expanded", "false"); btn.setAttribute("lang", /[\u0370-\u03FF\u1F00-\u1FFF]/.test(m[1]) ? "grc" : "la");
          btn.textContent = m[1];
          frag.appendChild(btn);
          var rest = txt.slice(m.index + m[0].length);
@@ -2745,7 +3050,7 @@ var fml=sh.querySelector(".meta-line"),fsm=fml&&/Sheet ([0-9]+) of/.exec(fml.tex
  if(!content.querySelector("#img-credits"))content.insertAdjacentHTML("beforeend",credits());
 }finally{busy=false;}}
 new MutationObserver(function(){if(!busy){busy=true;setTimeout(function(){busy=false;decorate();},0);}}).observe(content,{childList:true});
-decorate();
+if(window.__ANG_INIT_ROUTE__){window.__ANG_INIT_ROUTE__();}else{decorate();}
 })();
 </script>
 <script>(function(){var d=document.documentElement;try{var a=localStorage.getItem("angelology-theme2");d.setAttribute("data-theme",a||"parchment");}catch(e){d.setAttribute("data-theme","parchment");}var b=document.getElementById("themeBtn");if(b)b.textContent="Theme: "+{parchment:"Parchment",light:"Light",dark:"Dark"}[d.getAttribute("data-theme")];})();</script>
@@ -2758,11 +3063,11 @@ decorate();
    var w=document.createElement("div");w.className="w10-table-scroll";
    t.parentNode.insertBefore(w,t);w.appendChild(t);
   });
-  var fs=c.querySelectorAll('figure.card-art[data-lbk^="w10_"]');
+  var fs=c.querySelectorAll('figure.card-art[data-art-key^="w10_"],figure.card-art[data-lbk^="w10_"]');
   if(!fs.length)return;
   if(!M)M=window.__ANG_ART_DATA__||window.__ANG_ART_DATA__;
   fs.forEach(function(f){
-   var k=f.getAttribute("data-lbk"),m=M[k],cap=f.querySelector("figcaption");
+   var k=f.getAttribute("data-art-key")||f.getAttribute("data-lbk"),m=M[k],cap=f.querySelector("figcaption");
    if(!m||!cap||cap.querySelector(".w10-source"))return;
    var s=document.createElement("span");s.className="w10-source";s.style.display="block";
    function link(url,text){var a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";a.textContent=text;return a;}
@@ -2824,7 +3129,7 @@ decorate();
   return null;
  }
  function tobitSvg(){
-  return '<section class="geo-card" id="w12-geo-43"><h3>Biblical &amp; Devotional Geography in Sheet 43</h3><p>Key locations mentioned in this sheet for St. Raphael (Book of Tobit, John 5:4, and the 1578 Córdoba devotion).</p><svg viewBox="0 0 820 220" role="img" aria-label="Diagram of St. Raphael locations mentioned in Sheet 43">'
+  return '<section class="geo-card" id="w12-geo-43"><h2>Biblical &amp; Devotional Geography: St. Raphael</h2><p>Key locations mentioned in this sheet for St. Raphael (Book of Tobit, John 5:4, and the 1578 Córdoba devotion).</p><svg viewBox="0 0 820 220" role="img" aria-label="Diagram of St. Raphael locations mentioned in Sheet 43">'
   +'<defs><marker id="arr43" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1l8 4-8 4z" fill="var(--gold)"/></marker></defs>'
   +'<rect x="6" y="6" width="808" height="208" rx="10" fill="none" stroke="var(--line)" stroke-dasharray="4 4"/>'
   +'<path d="M 110 105 C 175 72, 215 72, 275 82 C 365 96, 445 102, 525 102 L 668 102" fill="none" stroke="var(--gold)" stroke-width="2.2" marker-end="url(#arr43)"/>'
@@ -2837,7 +3142,7 @@ decorate();
   +'</svg></section>';
  }
  function saintsSvg(){
-  return '<section class="geo-card" id="w12-geo-64"><h3>Timeline of Pre-1900 Angelic Apparition Sites (Sheet 64)</h3><p>Historical sites explicitly named in Sheet 64, ordered chronologically.</p><svg viewBox="0 0 840 190" role="img" aria-label="Chronological timeline of apparition sites in Sheet 64">'
+  return '<section class="geo-card" id="w12-geo-64"><h2>Timeline of Pre-1900 Angelic Apparition Sites</h2><p>Historical sites explicitly named in Sheet 64, ordered chronologically.</p><svg viewBox="0 0 840 190" role="img" aria-label="Chronological timeline of apparition sites in Sheet 64">'
   +'<line x1="40" y1="95" x2="800" y2="95" stroke="var(--gold)" stroke-width="2.5"/>'
   +'<g><circle cx="70" cy="95" r="6" fill="var(--gold)"/><text x="70" y="68" text-anchor="middle" class="geo-lbl">c. 490–493</text><text x="70" y="122" text-anchor="middle" class="geo-lbl">Monte Gargano</text><text x="70" y="137" text-anchor="middle" class="geo-sub">Apulia · St. Michael</text></g>'
   +'<g><circle cx="195" cy="95" r="6" fill="var(--gold)"/><text x="195" y="68" text-anchor="middle" class="geo-lbl">Sept 1224</text><text x="195" y="122" text-anchor="middle" class="geo-lbl">Mount La Verna</text><text x="195" y="137" text-anchor="middle" class="geo-sub">St. Francis · Seraph</text></g>'
@@ -2850,7 +3155,7 @@ decorate();
  }
  function run(){
   var sh=c.querySelector(".sheet-head");if(!sh)return;
-  var ml=sh.querySelector(".meta-line"),sm=ml&&/Sheet (\d+) of/.exec(ml.textContent||""),sn=sm?sm[1]:"";
+  var sn=sh.getAttribute("data-sheet-num")||"";
   if(!sn)return;
   if(!M)M=window.__ANG_ART_DATA__||window.__ANG_ART_DATA__;
   if(!S)S=window.__ANG_ART_SRC__||window.__ANG_ART_SRC__;
@@ -2892,11 +3197,12 @@ decorate();
   }
 
   // Source link on w12_ cards
-  c.querySelectorAll('figure.card-art[data-lbk^="w12_"],figure.card-art[data-lbk^="w17_"],figure.card-art[data-lbk^="w18_"],figure.card-art[data-lbk^="w19_"],figure.card-art[data-lbk^="w20_"]').forEach(function(f){
-   var m=M[f.getAttribute("data-lbk")],cap=f.querySelector("figcaption");
+  c.querySelectorAll('figure.card-art[data-art-key^="w12_"],figure.card-art[data-art-key^="w17_"],figure.card-art[data-art-key^="w18_"],figure.card-art[data-art-key^="w19_"],figure.card-art[data-art-key^="w20_"],figure.card-art[data-art-key^="w21_"]').forEach(function(f){
+   var ak=f.getAttribute("data-art-key")||f.getAttribute("data-lbk");
+   var m=M[ak],cap=f.querySelector("figcaption");
    if(!m||!cap||cap.querySelector(".w10-source"))return;
    var s=document.createElement("span");s.className="w10-source";s.style.display="block";
-   var a=document.createElement("a");a.href=m.url;a.target="_blank";a.rel="noopener";a.textContent=(f.getAttribute("data-lbk").indexOf("w18_")==0&&m.sourceLabel)?m.sourceLabel:"Wikimedia Commons";
+   var a=document.createElement("a");a.href=m.url;a.target="_blank";a.rel="noopener";a.textContent=(ak.indexOf("w18_")==0&&m.sourceLabel)?m.sourceLabel:"Wikimedia Commons";
    s.appendChild(document.createTextNode("Source: "));s.appendChild(a);
    if(m.licenseUrl){
     s.appendChild(document.createTextNode(" · License: "));
@@ -2909,7 +3215,7 @@ decorate();
   // Episode badges on scene sheets
   if(SCENE_SHEETS[sn]){
    c.querySelectorAll("tr[data-row]").forEach(function(tr){
-    var td=tr.children[2]||tr.children[1];
+    var td=tr.children[0];
     if(!td||td.querySelector(".ep-badge"))return;
     var kind=classify(td.textContent||"");if(!kind)return;
     td.insertAdjacentHTML("afterbegin",'<span class="ep-badge ep-'+kind+'">'+ICONS[kind]+LABELS[kind]+'</span><br>');
@@ -2935,7 +3241,7 @@ decorate();
    if(chips.length>=2){
     var h='<div class="scene-strip-wrap"><div class="scene-strip-head"><span>'+(sn==="89"?"Authors quoted on this sheet (":"Illustrated Scenes on This Sheet (")+chips.length+')</span><span>Select to jump</span></div><div class="scene-strip">';
     chips.forEach(function(ch){
-     h+='<button type="button" class="scene-chip" data-jump-row="'+ch.row+'"><img src="'+S[ch.k]+'" alt="'+ch.title.replace(/"/g,'&quot;')+'" loading="lazy"><b>'+ch.title+'</b></button>';
+     h+='<button type="button" class="scene-chip" data-jump-row="'+ch.row+'"><img src="'+S[ch.k]+'" alt="" loading="lazy"><b>'+ch.title+'</b></button>';
     });
     h+='</div></div>';
     var anchor=c.querySelector(".scope")||sh;
@@ -3042,6 +3348,31 @@ decorate();
     node.parentNode.insertBefore(marker, node.nextSibling);
     return true;
   }
+  function rowLabelFor(sheet, rowNum){
+    var blks = sheet && sheet.blocks || [];
+    for (var bi = 0; bi < blks.length; bi++) {
+      var b = blks[bi];
+      if (b.type === "table") {
+        var hdrs = b.headers || [];
+        for (var ri = 0; ri < (b.rows || []).length; ri++) {
+          var row = b.rows[ri];
+          if (row.r === rowNum) {
+            var vals = row.v || [];
+            var pick = "";
+            for (var ci = 0; ci < vals.length; ci++) {
+              var hh = String(hdrs[ci] || "").trim();
+              if (hh === "#" || /^Phase\s+\d+\s+Catalog\s+Status$/i.test(hh)) continue;
+              if (vals[ci] && String(vals[ci]).trim()) { pick = String(vals[ci]).trim(); break; }
+            }
+            pick = pick.replace(/\bPhase\s+\d+\s*[—–-]\s*/gi, "");
+            if (pick.length > 44) pick = pick.slice(0, 42).trim() + "…";
+            return pick;
+          }
+        }
+      }
+    }
+    return "";
+  }
   function citedHtml(qid){
     var list = (L.cited && L.cited[qid]) || [];
     if (!list.length) return "";
@@ -3049,7 +3380,9 @@ decorate();
     list.forEach(function(it, i){
       var s = byNum[it[0]]; if (!s) return;
       var extra = i >= 5;
-      html += '<button type="button" class="qc-cited-link' + (extra ? ' qc-cited-extra' : '') + '"' + (extra ? ' hidden' : '') + ' data-sheet="' + e(s.name) + '" data-row="' + it[1] + '" title="' + e(s.name) + ', row ' + it[1] + '">' + it[0] + '. ' + e(s.name) + ' \u00b7 row ' + it[1] + '</button>';
+      var rl = rowLabelFor(s, it[1]);
+      var txt = rl ? (s.name + ' · ' + rl) : s.name;
+      html += '<button type="button" class="qc-cited-link' + (extra ? ' qc-cited-extra' : '') + '"' + (extra ? ' hidden' : '') + ' data-sheet="' + e(s.name) + '" data-row="' + it[1] + '" title="' + e(txt) + '">' + e(txt) + '</button>';
     });
     if (list.length > 5) html += '<button type="button" class="qc-cited-link qc-cited-more" aria-expanded="false">+' + (list.length - 5) + ' more</button>';
     html += '</div>';
@@ -3084,10 +3417,10 @@ decorate();
   }
   // pop-up (same behaviour as the glossary pop-ups)
   var pop = document.createElement("div");
-  pop.id = "anthPop"; pop.className = "gloss-pop anth-pop"; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-label", "In the Anthology");
+  pop.id = "anthPop"; pop.className = "gloss-pop anth-pop"; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-modal", "true"); pop.setAttribute("aria-label", "In the Anthology");
   document.body.appendChild(pop);
   var opener = null;
-  function closePop(){ if (!pop.classList.contains("open")) return; pop.classList.remove("open"); if (opener) { opener.setAttribute("aria-expanded", "false"); } opener = null; }
+  function closePop(restore){ if (!pop.classList.contains("open")) return; pop.classList.remove("open"); if (opener) { opener.setAttribute("aria-expanded", "false"); if (restore && opener.focus) opener.focus(); } opener = null; }
   function openPop(btn){
     var ms; try { ms = JSON.parse(btn.getAttribute("data-anth")); } catch(err) { return; }
     var html = '<div class="gloss-pop-head"><div class="gloss-pop-title">In the Anthology</div><button type="button" class="gloss-pop-close" aria-label="Close">\u00d7</button></div>';
@@ -3112,6 +3445,7 @@ decorate();
     var top = rect.bottom + 8;
     if (top + ph > window.innerHeight - 8) top = Math.max(8, rect.top - ph - 8);
     pop.style.top = top + "px";
+    var cb = pop.querySelector(".gloss-pop-close"); if (cb) cb.focus();
   }
   document.addEventListener("click", function(ev){
     var t = ev.target;
@@ -3134,9 +3468,9 @@ decorate();
       location.hash = "#sheet/" + encodeURIComponent(ANTH) + "/row/" + ob.getAttribute("data-anth-row");
       return;
     }
-    if (t.closest(".gloss-pop-close") || !t.closest("#anthPop")) closePop();
+    if (t.closest(".gloss-pop-close")) closePop(true); else if (!t.closest("#anthPop")) closePop(false);
   }, true);
-  document.addEventListener("keydown", function(ev){ if (ev.key === "Escape") closePop(); });
+  document.addEventListener("keydown", function(ev){ if (!pop.classList.contains("open")) return; if (ev.key === "Escape") closePop(true); else if (window.__ANG_TRAP_FOCUS__) window.__ANG_TRAP_FOCUS__(pop, ev); });
   window.addEventListener("hashchange", function(){ closePop(); });
   new MutationObserver(function(){ if (!busy) decorate(); }).observe(content, { childList: true, subtree: true });
   decorate();

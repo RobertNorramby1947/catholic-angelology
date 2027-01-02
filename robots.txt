@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://robertnorramby1947.github.io/catholic-angelology/sitemap.xml
