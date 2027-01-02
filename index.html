@@ -896,7 +896,7 @@ details.img-credits { scroll-margin-top: 90px; }
   width: 100% !important;
   max-width: 100% !important;
   height: auto !important;
-  aspect-ratio: 1800 / 1036;
+  aspect-ratio: 900 / 518;
   max-height: 36vh !important;
   object-fit: cover !important;
   object-position: center 50% !important;
@@ -933,15 +933,15 @@ html[data-font-size="lg"] .about-page .about-banner .art-trigger img { max-heigh
 .about-page .about-banner-frame { container-type: inline-size; width: 100%; flex: 0 0 auto; }
 @supports (width: 1cqi) {
   .about-page .about-banner .art-trigger {
-    height: min(36vh, calc(100cqi * 1036 / 1800)) !important;
+    height: min(36vh, calc(100cqi * 518 / 900)) !important;
     overflow: hidden;
   }
   .about-page .about-banner .art-trigger img {
-    height: min(36vh, calc(100cqi * 1036 / 1800)) !important;
+    height: min(36vh, calc(100cqi * 518 / 900)) !important;
   }
   html[data-font-size="lg"] .about-page .about-banner .art-trigger,
   html[data-font-size="lg"] .about-page .about-banner .art-trigger img {
-    height: min(calc(36vh / 1.14), calc(100cqi * 1036 / 1800)) !important;
+    height: min(calc(36vh / 1.14), calc(100cqi * 518 / 900)) !important;
   }
 }
 @media (min-width: 641px) {
@@ -974,6 +974,10 @@ html[data-font-size="lg"] .about-page .about-banner .art-trigger img { max-heigh
   .about-page .ang-banner.about-banner .ang-featured-source { grid-column: 1 / -1; }
 }
 </style>
+<style id="wave26-full-length-cards">
+.card-art img[data-lb="p_raphael"],
+.card-art img[data-lb="p_michael"] { max-height: 480px; }
+</style>
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to main content</a>
@@ -1001,7 +1005,7 @@ html[data-font-size="lg"] .about-page .about-banner .art-trigger img { max-heigh
     <footer class="site-footer" id="site-footer"><div class="site-footer-inner"><span>© 2027 The Earl of Sodor. All rights reserved.</span> <span class="footer-sep" aria-hidden="true">·</span> <span>Independent Catholic Angelology reference</span> <span class="footer-sep" aria-hidden="true">·</span> <span>Built with Grok Bot</span> <span class="footer-sep" aria-hidden="true">·</span> <a href="https://x.com/NEMonarchist" target="_blank" rel="noopener">@NEMonarchist on X</a> <span class="footer-sep" aria-hidden="true">·</span> <a href="#about" data-site-nav="about">About &amp; Credits</a> <span class="footer-sep" aria-hidden="true">·</span> <a href="#image-credits" data-site-nav="image-credits">Image Credits</a></div></footer>
   </div>
 </div>
-<script src="data.js?v=16"></script><script src="images.js?v=w25-2c9b7141"></script><script id="explorer-data" type="application/json"></script>
+<script src="data.js?v=16"></script><script src="images.js?v=w26-21b1e5dd"></script><script id="explorer-data" type="application/json"></script>
 <script>
 
 (function () {
@@ -2875,7 +2879,7 @@ window.__ANG_ABOUT_BANNER__=function(){
  var alt="Baroque painting of the seven archangels standing on clouds, with Saint Michael in armor holding a red banner at the center";
  var fLic=licDeed(m)?' · License: '+licLink(m):(m.license?' · '+e(m.license):'');
  var fSrc=m.url?'<a href="'+e(m.url)+'" target="_blank" rel="noopener noreferrer">'+e(m.sourceLabel||"Wikimedia Commons")+'</a>':e(m.title||"");
- return '<div class="ang-banner ang-featured about-banner"><div class="about-banner-frame"><button type="button" class="art-trigger" data-lbk="'+k+'" aria-label="Enlarge: '+e(alt)+'"><img src="'+e(S[k])+'" alt="'+e(alt)+'" width="1800" height="1036" loading="eager" fetchpriority="high" decoding="async" data-lb="'+k+'"></button></div><div class="ang-banner-cap"><span class="ang-featured-label">Sacred Art</span><b>'+e(m.depicts)+'</b><span class="ang-featured-credit">'+e(m.artist)+(m.date?" · "+e(m.date):"")+'</span><span class="ang-featured-source">'+(fSrc?fSrc+fLic:'Tap artwork to enlarge')+'</span></div></div>';
+ return '<div class="ang-banner ang-featured about-banner"><div class="about-banner-frame"><button type="button" class="art-trigger" data-lbk="'+k+'" aria-label="Enlarge: '+e(alt)+'"><img src="'+e(S[k])+'" alt="'+e(alt)+'" width="900" height="518" loading="eager" fetchpriority="high" decoding="async" data-lb="'+k+'"></button></div><div class="ang-banner-cap"><span class="ang-featured-label">Sacred Art</span><b>'+e(m.depicts)+'</b><span class="ang-featured-credit">'+e(m.artist)+(m.date?" · "+e(m.date):"")+'</span><span class="ang-featured-source">'+(fSrc?fSrc+fLic:'Tap artwork to enlarge')+'</span></div></div>';
 };
 window.__ANG_DECORATE__=decorate;
 function decorate(){if(busy)return;busy=true;try{
