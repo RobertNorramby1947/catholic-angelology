@@ -844,6 +844,50 @@ html[data-theme="dark"] table.data td:first-child { background: var(--card); box
   }
 }
 </style>
+<style id="wave23-about-footer">
+.sidebar a.about-link { color: var(--sidebar-ink); text-decoration: none; margin: 0 0 12px; }
+.sidebar .home-link { margin-bottom: 2px; }
+.sidebar .about-link .home-icon { color: #e2c285; flex: none; font-size: 16px; line-height: 1; margin-right: 8px; }
+.sidebar a.about-link:focus-visible { outline: 2px solid #f0d59c !important; outline-offset: 2px !important; }
+.main > .content { flex: 1 0 auto; }
+.about-page { max-width: 880px; margin: 0 auto; color: var(--ink); overflow-wrap: break-word; }
+.about-head { background: linear-gradient(135deg, #1B365D 0%, #274a78 62%, #3d5d86 100%); color: #f8f3e8; border-radius: 18px; border-bottom: 3px solid var(--gold); padding: 26px; box-shadow: var(--shadow); margin-bottom: 18px; }
+html[data-theme="parchment"] .about-head { background: linear-gradient(135deg, #3b1a14 0%, #5e1414 62%, #7a1c1c 100%); }
+html[data-theme="dark"] .about-head { background: linear-gradient(135deg, #0d1624 0%, #182536 62%, #243140 100%); }
+.about-page h1, .about-page h2 { font-family: "EB Garamond", "Palatino Linotype", Palatino, Georgia, serif; }
+.about-page h1 { margin: 0; font-size: clamp(34px, 5vw, 48px); font-weight: 600; line-height: 1.1; }
+.about-section { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 24px; margin: 0 0 14px; box-shadow: var(--shadow); }
+.about-page h2 { margin: 0 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); color: var(--navy); font-size: 28px; line-height: 1.2; }
+html[data-theme="dark"] .about-page h2 { color: var(--gold-ink); }
+.about-page p, .about-page li { font-size: 17px; line-height: 1.65; }
+.about-page p { margin: 0 0 10px; }
+.about-section > :last-child { margin-bottom: 0; }
+.about-page ul { margin: 0; padding-left: 1.3em; }
+.about-page li + li { margin-top: 6px; }
+.about-page li::marker { color: var(--gold-ink); }
+.about-page code { font: inherit; font-weight: 600; color: var(--gold-ink); }
+.about-page a, .site-footer a { text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; vertical-align: middle; box-sizing: border-box; }
+html[data-font-size="sm"] .about-page a { min-height: 50px; min-width: 50px; }
+.site-footer { width: 100%; max-width: 1400px; padding: 14px 22px max(18px, env(safe-area-inset-bottom)); color: var(--muted); font-family: ui-sans-serif, system-ui, sans-serif; font-size: 13px; }
+.site-footer-inner { border-top: 1px solid var(--gold); padding-top: 10px; display: flex; flex-wrap: wrap; align-items: center; column-gap: 8px; row-gap: 0; line-height: 1.5; }
+.site-footer a { padding: 6px 4px; font-weight: 600; box-sizing: border-box; min-height: 44px !important; min-width: 44px !important; }
+.site-footer .footer-sep { color: var(--gold-ink); }
+.site-footer a:hover, .about-page a:hover { text-decoration-thickness: 2px; }
+details.img-credits { scroll-margin-top: 90px; }
+@media (max-width: 600px) {
+  .about-head { padding: 20px 18px; border-radius: 14px; margin-bottom: 12px; }
+  .about-section { padding: 14px 16px; border-radius: 10px; margin-bottom: 10px; }
+  .about-page h2 { font-size: 24px; }
+  .about-page p, .about-page li { font-size: 16px; line-height: 1.6; }
+  .about-page ul { padding-left: 1.2em; }
+  .site-footer { padding: 6px 12px max(16px, env(safe-area-inset-bottom)); font-size: 13px; }
+  .site-footer-inner { justify-content: center; text-align: center; column-gap: 6px; }
+}
+@media print {
+  .about-head { background: none; color: #000; box-shadow: none; padding: 0 0 10px; }
+  .about-section { box-shadow: none; }
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to main content</a>
@@ -868,6 +912,7 @@ html[data-theme="dark"] table.data td:first-child { background: var(--card); box
       <button class="ghost-btn" id="themeBtn" type="button">Light / Dark</button>
     </header>
     <main class="content" id="content" tabindex="-1"></main>
+    <footer class="site-footer" id="site-footer"><div class="site-footer-inner"><span>© 2027 The Earl of Sodor. All rights reserved.</span> <span class="footer-sep" aria-hidden="true">·</span> <span>Independent Catholic Angelology reference</span> <span class="footer-sep" aria-hidden="true">·</span> <span>Built with Grok Bot</span> <span class="footer-sep" aria-hidden="true">·</span> <a href="https://x.com/NEMonarchist" target="_blank" rel="noopener">@NEMonarchist on X</a> <span class="footer-sep" aria-hidden="true">·</span> <a href="#about" data-site-nav="about">About &amp; Credits</a> <span class="footer-sep" aria-hidden="true">·</span> <a href="#image-credits" data-site-nav="image-credits">Image Credits</a></div></footer>
   </div>
 </div>
 <script src="data.js?v=16"></script><script src="images.js?v=w21-4c71ad8b"></script><script id="explorer-data" type="application/json"></script>
@@ -1679,6 +1724,7 @@ html[data-theme="dark"] table.data td:first-child { background: var(--card); box
     const q = state.sidebarFilter.trim().toLowerCase();
     const nav = $("#sideNav");
     let html = '<button class="sheet-link home-link" data-home="1"><span class="home-icon" aria-hidden="true">⌂</span><span>Overview dashboard</span></button>';
+    html += '<a class="sheet-link about-link" href="#about" data-site-nav="about"><span class="home-icon" aria-hidden="true">✠</span><span>About &amp; Credits</span></a>';
     themes.forEach((theme) => {
       const list = sheets.filter((s) => s.theme === theme.id && (!q || s.name.toLowerCase().includes(q) || (s.phase || "").toLowerCase().includes(q)));
       if (!list.length) return;
@@ -1695,6 +1741,12 @@ html[data-theme="dark"] table.data td:first-child { background: var(--card); box
   function markActive() {
     const hash = location.hash || "#home";
     document.querySelectorAll(".sheet-link").forEach((btn) => {
+      if (btn.classList.contains("about-link")) {
+        const on = hash === "#about" || hash === "#image-credits";
+        btn.classList.toggle("active", on);
+        if (on) btn.setAttribute("aria-current", "page"); else btn.removeAttribute("aria-current");
+        return;
+      }
       const name = btn.getAttribute("data-sheet");
       const active = name ? hash.indexOf("#sheet/") === 0 && decodeURIComponent(hash.slice(7).split("/row/")[0]) === name : hash === "#home" || hash === "";
       btn.classList.toggle("active", !!active);
@@ -2458,11 +2510,43 @@ html[data-theme="dark"] table.data td:first-child { background: var(--card); box
         }
       }
       renderSheet(state.currentSheet);
+    } else if (location.hash === "#about" || location.hash === "#image-credits") {
+      content.innerHTML = ABOUT_HTML;
+      document.title = (location.hash === "#image-credits" ? "Image & Font Credits" : "About & Credits") + " · Catholic Angelology Explorer";
     } else {
       renderHome();
     }
     markActive();
     openDrawer(false);
+    if (location.hash === "#image-credits") revealImageCredits();
+  }
+
+  const ABOUT_HTML = "<article class=\"about-page\" aria-labelledby=\"about-title\"><div class=\"about-head\"><h1 id=\"about-title\">About &amp; Credits<\/h1><\/div><section class=\"about-section\"><h2>Purpose and Scope<\/h2><p>The <strong>Catholic Angelology Explorer<\/strong> is an independent reference guide to Catholic teaching and theological reflection on the holy angels. Across 89 thematic sheets and a Primary-Source Quote Anthology, it gathers Scriptural passages, patristic witnesses, scholastic debates, magisterial statements, liturgical traditions, and sacred art.<\/p><p>Where Catholic theologians disagree, especially Thomists and non-Thomist schools such as the Franciscans, Scotists, and Jesuits, the site presents each view with its sources and takes no side. Defined dogma is kept separate from theological opinion.<\/p><\/section><section class=\"about-section\"><h2>How to Use This Site<\/h2><ul><li><strong>Browse by theme:<\/strong> Open the sheet list (☰ on phones, or the left sidebar on desktop) to browse all 89 sheets grouped into eight thematic areas, or filter sheet titles by keyword.<\/li><li><strong>Search everything:<\/strong> Use the search bar at the top of any page (or press <code>/<\/code> or <code>Ctrl+K<\/code>) to search across all sheets, Scripture catalogs, glossary terms, theologians, and primary-source quotes.<\/li><li><strong>Reading Cards &amp; Table View:<\/strong> Every sheet opens in Reading Cards view for comfortable reading on phones and computers. Switch to Table View whenever you want to compare columns side by side.<\/li><li><strong>Inline definitions and primary sources:<\/strong> Dotted-underlined Latin terms open a quick glossary definition. Gold <code>❝<\/code> markers open the matching passage in the Quote Anthology, where English translations are paired with collapsible Latin or Greek originals.<\/li><li><strong>Sacred art:<\/strong> Select any artwork, banner, or theologian portrait to inspect it full-screen in the lightbox, together with its artist, date, location, and source.<\/li><li><strong>Display preferences:<\/strong> Use the <strong>Aa<\/strong> menu to adjust text size and switch between <strong>Parchment<\/strong>, <strong>Light<\/strong>, and <strong>Dark<\/strong> themes.<\/li><\/ul><\/section><section class=\"about-section\"><h2>Credit<\/h2><p>Compiled and edited by <strong>The Earl of Sodor<\/strong>. Built with Grok Bot, an AI assistant, under his direction.<\/p><\/section><section class=\"about-section\"><h2>Sources and Method<\/h2><ul><li><strong>Sacred Scripture:<\/strong> Scriptural catalogs use the <em>New American Bible, Revised Edition<\/em> (NABRE) as the base index text, with Douay-Rheims and Clementine Vulgate texts in the Quote Anthology and inline links to verified public Bible editions.<\/li><li><strong>Primary theological sources:<\/strong> Citations link where available to public digital editions of the Church Fathers, St. Thomas Aquinas (<em>Summa Theologiae<\/em>, <em>Sententiae<\/em>, <em>De Malo<\/em>, <em>De Spiritualibus Creaturis<\/em>), St. Bonaventure, Bl. John Duns Scotus, Francisco Suárez, and ecumenical councils.<\/li><li><strong>Neutral presentation:<\/strong> Entries summarize what each authority or school teaches and point directly to the underlying texts so readers can verify every claim for themselves.<\/li><\/ul><\/section><section class=\"about-section\"><h2>Image Credits and Licensing<\/h2><p>Artworks and portraits on this site are drawn primarily from public-domain historical collections via Wikimedia Commons and museum archives, supplemented by select photographs licensed under Creative Commons (<strong>CC BY<\/strong> and <strong>CC BY-SA<\/strong>).<\/p><ul><li>A complete table of all artworks, artists, dates, licenses, and source links is available in the <a href=\"#image-credits\" data-site-nav=\"image-credits\"><strong>Image &amp; Font Credits<\/strong><\/a> section.<\/li><li>Photographs licensed under <strong>CC BY<\/strong> or <strong>CC BY-SA<\/strong> remain subject to their respective Creative Commons licenses; each carries its photographer credit and a direct link to the license deed.<\/li><li>Headings are set in <strong>EB Garamond<\/strong> (Georg Duffner and Octavio Pardo), used under the SIL Open Font License 1.1.<\/li><\/ul><\/section><section class=\"about-section\"><h2>Site Text License<\/h2><p>© 2027 The Earl of Sodor. All rights reserved. Quoted primary sources remain in the public domain or under their editions' terms; images retain their individual licenses as credited.<\/p><\/section><section class=\"about-section\"><h2>Disclaimer<\/h2><p>This site is an independent lay reference project and is <strong>not<\/strong> an official publication of the Catholic Church, the Holy See, or any diocese or religious institute. It carries no <em>nihil obstat<\/em> or <em>imprimatur<\/em>. For authoritative Catholic teaching, please consult the Magisterium of the Church, the <em>Catechism of the Catholic Church<\/em>, and approved ecclesiastical sources. Research and drafting were AI-assisted and reviewed by the editor; please check citations against the linked sources.<\/p><\/section><section class=\"about-section\"><h2>Contact &amp; Corrections<\/h2><p>Found a broken link, a typo, or a citation that could be improved? Please reach The Earl of Sodor on X at <a href=\"https://x.com/NEMonarchist\" target=\"_blank\" rel=\"noopener\">@NEMonarchist<\/a>.<!-- CONTACT EMAIL GOES HERE --><\/p><\/section><\/article>";
+
+  function revealImageCredits(attempt) {
+    attempt = attempt || 0;
+    if (window.__ANG_DECORATE__ && !document.getElementById("img-credits")) window.__ANG_DECORATE__();
+    const el = document.getElementById("img-credits");
+    if (!el) {
+      if (attempt < 20) setTimeout(() => { if (location.hash === "#image-credits") revealImageCredits(attempt + 1); }, 50);
+      return;
+    }
+    el.open = true;
+    const tw = el.querySelector(".tw");
+    if (tw) {
+      tw.setAttribute("tabindex", "0");
+      tw.setAttribute("role", "region");
+      tw.setAttribute("aria-label", "Image and font credits table");
+    }
+    const scroll = () => {
+      const top = document.querySelector(".topbar");
+      const offset = (top ? top.getBoundingClientRect().height : 0) + 12;
+      window.scrollTo({ top: Math.max(0, window.scrollY + el.getBoundingClientRect().top - offset), behavior: "instant" });
+      const summary = el.querySelector("summary");
+      if (summary) summary.focus({ preventScroll: true });
+    };
+    scroll();
+    requestAnimationFrame(() => { if (location.hash === "#image-credits" && el.isConnected) scroll(); });
   }
 
   function route() {
@@ -2484,6 +2568,20 @@ html[data-theme="dark"] table.data td:first-child { background: var(--card); box
     try { history.pushState(null, "", hash); } catch (e) { try { location.hash = hash; } catch (e2) {} }
     renderLocation(name, row || null);
   }
+
+  document.addEventListener("click", (ev) => {
+    if (!(ev.target instanceof Element)) return;
+    const navLink = ev.target.closest("a[data-site-nav]");
+    if (!navLink || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    ev.preventDefault();
+    const hash = "#" + navLink.getAttribute("data-site-nav");
+    if (location.hash !== hash) {
+      try { history.pushState(null, "", hash); } catch (e) { location.hash = hash; return; }
+    }
+    searchPanel.classList.remove("open");
+    route();
+    if (hash === "#about") content.focus({ preventScroll: true });
+  }, true);
 
   document.addEventListener("click", (ev) => {
     if (ev.target.closest("input, textarea, select")) return;
