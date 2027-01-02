@@ -888,6 +888,92 @@ details.img-credits { scroll-margin-top: 90px; }
   .about-section { box-shadow: none; }
 }
 </style>
+<style id="wave24-about-banner">
+.about-page .about-banner { background-color: #1c1611; }
+.about-page .about-banner .art-trigger { width: 100%; }
+.about-page .about-banner .art-trigger img {
+  display: block;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 640 / 368;
+  max-height: 36vh !important;
+  object-fit: cover !important;
+  object-position: center 50% !important;
+  background: #211d18;
+  box-shadow: none !important;
+}
+.about-page .ang-banner.about-banner.ang-featured {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  min-height: 0;
+}
+.about-page .ang-banner.about-banner .ang-banner-cap {
+  width: 100%;
+  max-width: none;
+  gap: 4px;
+  padding: 10px 16px;
+}
+@media (min-width: 641px) {
+  .about-page .ang-banner.about-banner .ang-banner-cap {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 14px;
+  }
+  .about-page .ang-banner.about-banner .ang-banner-cap b { font-size: 24px; }
+  .about-page .about-banner .ang-featured-source { margin: 0 0 0 auto; }
+}
+html[data-font-size="lg"] .about-page .about-banner .art-trigger img { max-height: calc(36vh / 1.14) !important; }
+</style>
+<style id="wave24-about-banner-size">
+.about-page .ang-banner.about-banner .ang-banner-cap { flex: 0 0 auto; }
+.about-page .about-banner-frame { container-type: inline-size; width: 100%; flex: 0 0 auto; }
+@supports (width: 1cqi) {
+  .about-page .about-banner .art-trigger {
+    height: min(36vh, calc(100cqi * 368 / 640)) !important;
+    overflow: hidden;
+  }
+  .about-page .about-banner .art-trigger img {
+    height: min(36vh, calc(100cqi * 368 / 640)) !important;
+  }
+  html[data-font-size="lg"] .about-page .about-banner .art-trigger,
+  html[data-font-size="lg"] .about-page .about-banner .art-trigger img {
+    height: min(calc(36vh / 1.14), calc(100cqi * 368 / 640)) !important;
+  }
+}
+@media (min-width: 641px) {
+  .about-page .about-banner .ang-featured-source { margin: 0; }
+}
+</style>
+<style id="wave24-about-stability">
+.main > .content:empty { min-height: 100vh; }
+.about-page .ang-banner.about-banner .ang-banner-cap > * { margin: 0; }
+.about-page .ang-banner.about-banner .ang-featured-label { line-height: 16px; }
+.about-page .ang-banner.about-banner .ang-banner-cap b { line-height: 30px; }
+.about-page .ang-banner.about-banner .ang-featured-credit { line-height: 24px; }
+.about-page .ang-banner.about-banner .ang-featured-source { line-height: 18px; }
+@media (min-width: 641px) {
+  .about-page .ang-banner.about-banner .ang-banner-cap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+    padding: 10px 16px;
+  }
+}
+@media (min-width: 1000px) {
+  .about-page .ang-banner.about-banner .ang-banner-cap {
+    grid-template-columns: auto auto minmax(0, 1fr);
+    align-items: baseline;
+    column-gap: 14px;
+    row-gap: 2px;
+  }
+  .about-page .ang-banner.about-banner .ang-banner-cap > * { white-space: nowrap; }
+  .about-page .ang-banner.about-banner .ang-featured-source { grid-column: 1 / -1; }
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to main content</a>
@@ -2512,6 +2598,10 @@ details.img-credits { scroll-margin-top: 90px; }
       renderSheet(state.currentSheet);
     } else if (location.hash === "#about" || location.hash === "#image-credits") {
       content.innerHTML = ABOUT_HTML;
+      if (window.__ANG_ABOUT_BANNER__) {
+        const aboutHead = content.querySelector(".about-page");
+        aboutHead.insertAdjacentHTML("afterbegin", window.__ANG_ABOUT_BANNER__());
+      }
       document.title = (location.hash === "#image-credits" ? "Image & Font Credits" : "About & Credits") + " · Catholic Angelology Explorer";
     } else {
       renderHome();
@@ -2779,8 +2869,18 @@ function linkifyUrls(){var w=document.createTreeWalker(content,NodeFilter.SHOW_T
  f.appendChild(document.createTextNode(t.slice(last)));n.parentNode.replaceChild(f,n);});}var content=document.getElementById("content"),busy=false;
 function credits(){var r="";Object.keys(M).forEach(function(k){var m=M[k];r+='<tr><td>'+e(m.depicts)+'</td><td>'+e(m.artist)+'</td><td>'+e(m.date)+'</td><td>'+licLink(m)+'</td><td>'+(m.url?'<a href="'+e(m.url)+'" target="_blank" rel="noopener">'+e(m.sourceLabel||"Commons")+'</a>':(k.indexOf("w4_")==0?e(m.title):'—'))+'</td></tr>';});
 return '<details class="img-credits" id="img-credits"><summary>Image &amp; Font Credits</summary><div class="tw"><table><thead><tr><th>Image</th><th>Artist</th><th>Date</th><th>License</th><th>Source</th></tr></thead><tbody>'+r+'</tbody></table></div><p>Headings are set in <b>EB Garamond</b> by Georg Duffner and Octavio Pardo, used under the <a href="https://openfontlicense.org" target="_blank" rel="noopener">SIL Open Font License 1.1</a> (subset embedded).</p></details>';}
+window.__ANG_ABOUT_BANNER__=function(){
+ var k="art_seven_full",m=M[k];
+ if(!m||!S[k])return "";
+ var alt="Baroque painting of the seven archangels standing on clouds, with Saint Michael in armor holding a red banner at the center";
+ var fLic=licDeed(m)?' · License: '+licLink(m):(m.license?' · '+e(m.license):'');
+ var fSrc=m.url?'<a href="'+e(m.url)+'" target="_blank" rel="noopener noreferrer">'+e(m.sourceLabel||"Wikimedia Commons")+'</a>':e(m.title||"");
+ return '<div class="ang-banner ang-featured about-banner"><div class="about-banner-frame"><button type="button" class="art-trigger" data-lbk="'+k+'" aria-label="Enlarge: '+e(alt)+'"><img src="'+e(S[k])+'" alt="'+e(alt)+'" width="640" height="368" loading="eager" fetchpriority="high" decoding="async" data-lb="'+k+'"></button></div><div class="ang-banner-cap"><span class="ang-featured-label">Sacred Art</span><b>'+e(m.depicts)+'</b><span class="ang-featured-credit">'+e(m.artist)+(m.date?" · "+e(m.date):"")+'</span><span class="ang-featured-source">'+(fSrc?fSrc+fLic:'Tap artwork to enlarge')+'</span></div></div>';
+};
 window.__ANG_DECORATE__=decorate;
 function decorate(){if(busy)return;busy=true;try{
+ var aboutPage=content.querySelector(".about-page");
+ if(aboutPage&&!aboutPage.querySelector(".about-banner"))aboutPage.insertAdjacentHTML("afterbegin",window.__ANG_ABOUT_BANNER__());
  var hero=content.querySelector(".hero");
  if(hero&&!content.querySelector(".ang-banner")){hero.insertAdjacentHTML("beforebegin",'<div class="ang-banner"><button type="button" class="art-trigger" data-lbk="b_home" aria-label="Enlarge: '+e(M.b_home.depicts)+'">'+img("b_home","",true)+'</button></div>');
   var g="";Object.keys(M).forEach(function(k){if(M[k].kind==="portrait")g+='<button type="button" class="ang-fig" data-lbk="'+k+'" aria-label="Enlarge: '+e(M[k].depicts)+'"><img src="'+S[k]+'" alt="" loading="lazy">'+e(M[k].depicts.split(/[,(]/)[0])+'</button>';});
