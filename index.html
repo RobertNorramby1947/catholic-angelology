@@ -106,15 +106,16 @@ html[data-theme="dark"] a { color: #d7c39a; }
 }
 .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; box-shadow: 0 0 0 2px rgba(255,255,255,.15); }
 .sheet-link {
-  display: grid; grid-template-columns: 28px 1fr; gap: 6px;
+  display: flex; align-items: center; gap: 0;
   width: 100%; text-align: left;
   background: transparent; color: inherit; border: 0;
-  border-radius: 8px; padding: 6px 8px;
+  border-radius: 8px; padding: 8px 10px;
+  min-height: 44px; box-sizing: border-box;
   font-family: ui-sans-serif, system-ui, sans-serif; font-size: 13px;
 }
 .sheet-link:hover, .sheet-link.active { background: rgba(176,141,87,.22); }
-.sheet-link .num { color: var(--gold); font-variant-numeric: tabular-nums; }
-.home-link { margin: 4px 8px 8px; }
+.home-link .home-icon { color: var(--gold); flex: none; font-size: 16px; line-height: 1; margin-right: 8px; }
+.home-link { margin: 4px 0 8px; }
 .main { min-width: 0; display: flex; flex-direction: column; }
 .topbar {
   position: sticky; top: 0; z-index: 20;
@@ -549,7 +550,7 @@ span.w7-detail>img{position:absolute!important;display:block!important;width:183
 }
 </style>
 <style id="wave8-title-layout">
-.sheet-link{min-width:0;height:auto;align-items:start;line-height:1.35}
+.sheet-link{min-width:0;height:auto;align-items:center;line-height:1.35}
 .sheet-link>span:last-child{min-width:0;white-space:normal;overflow-wrap:anywhere}
 .sheet-head>div{min-width:0;max-width:100%}
 .sheet-head h1,.sheet-head .meta-line{overflow-wrap:anywhere}
@@ -686,7 +687,7 @@ html[data-theme="dark"] {
 .triad-label, .choir-icon, .anth-mark, .anth-mark-glyph, .qc-cited-link, .qc-cited-more, .ms-divider { color: var(--gold-ink) !important; }
 .c-badge, .tvnt-case-jump, .theme-card .count { color: var(--gold-ink) !important; }
 button.ang-fig { background: transparent; border: 0; color: var(--ink); font: inherit; cursor: pointer; padding: 4px; display: flex; flex-direction: column; align-items: center; }
-.sheet-link .num { color: #e2c285 !important; }
+.home-link .home-icon { color: #e2c285 !important; }
 .side-kicker { color: #e2c285 !important; }
 .ang-banner.ang-featured { background-color: #1c1611; }
 .ang-banner .ang-banner-cap { background-color: #1c1611; }
@@ -1677,13 +1678,13 @@ html[data-theme="dark"] table.data td:first-child { background: var(--card); box
   function renderSidebar() {
     const q = state.sidebarFilter.trim().toLowerCase();
     const nav = $("#sideNav");
-    let html = '<button class="sheet-link home-link" data-home="1"><span class="num">⌂</span><span>Overview dashboard</span></button>';
+    let html = '<button class="sheet-link home-link" data-home="1"><span class="home-icon" aria-hidden="true">⌂</span><span>Overview dashboard</span></button>';
     themes.forEach((theme) => {
-      const list = sheets.filter((s) => s.theme === theme.id && (!q || s.name.toLowerCase().includes(q) || String(s.i).includes(q) || (s.phase || "").toLowerCase().includes(q)));
+      const list = sheets.filter((s) => s.theme === theme.id && (!q || s.name.toLowerCase().includes(q) || (s.phase || "").toLowerCase().includes(q)));
       if (!list.length) return;
       html += '<div class="theme-block"><div class="theme-label"><span class="dot" style="background:#' + theme.color + '"></span><span>' + esc(theme.short) + " · " + list.length + "</span></div>";
       list.forEach((s) => {
-        html += '<button class="sheet-link" data-sheet="' + esc(s.name) + '"><span class="num">' + s.i + '</span><span>' + esc(s.name) + "</span></button>";
+        html += '<button class="sheet-link" data-sheet="' + esc(s.name) + '"><span>' + esc(s.name) + "</span></button>";
       });
       html += "</div>";
     });
